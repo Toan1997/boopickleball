@@ -1,0 +1,17 @@
+1.0.3
+- Fixed Becca Membership plugin installation/activation
+
+1.0.2
+- Updated Becca Core plugin to 1.0.2
+- Updated Swiper direction classes to work on both swiper version 5.x and 8.x
+
+1.0.1
+- Updated Revolution Slider plugin to 6.6.13
+- Updated Becca Core plugin to 1.0.1
+- Updated Swiper to 8.4.5
+- Updated Swiper direction classes
+- Fixed Icon widget warning
+- Fixed Info Section widget
+- Fixed Testimonials Preview Slider
+- Fixed product search widget not searching for products
+- Improved Google Maps API with callback function

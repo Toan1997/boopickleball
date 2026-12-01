@@ -1,0 +1,867 @@
+{
+    "dup_type": "lite",
+    "created": "2023-07-26 16:17:52",
+    "version_dup": "1.5.5.1",
+    "version_wp": "6.2.2",
+    "version_db": "10.5.6",
+    "version_php": "8.0.26",
+    "version_os": "Linux",
+    "blogname": "Odinbi",
+    "exportOnlyDB": 0,
+    "secure_on": false,
+    "secure_pass": "$2a$08$rRU0RAgoisjeObS4TKN45.XCbrbDcnlI4QW6pXi0.wIShYiujCd3.",
+    "dbhost": null,
+    "dbname": null,
+    "dbuser": null,
+    "cpnl_host": null,
+    "cpnl_user": null,
+    "cpnl_pass": null,
+    "cpnl_enable": null,
+    "wp_tableprefix": "wp_odinbi",
+    "mu_mode": 0,
+    "mu_generation": 0,
+    "mu_siteadmins": [
+        "admin"
+    ],
+    "subsites": [
+        {
+            "id": 1,
+            "domain": "web.odinbi.app",
+            "path": "\/",
+            "blogname": "Odinbi",
+            "blog_prefix": "wp_odinbi",
+            "filteredTables": [],
+            "adminUsers": [
+                {
+                    "ID": "1",
+                    "user_login": "AdmOdinbi",
+                    "id": "1"
+                }
+            ],
+            "fullHomeUrl": "https:\/\/web.odinbi.app",
+            "fullSiteUrl": "https:\/\/web.odinbi.app",
+            "uploadPath": "wp-content\/uploads",
+            "fullUploadPath": "\/www\/wwwroot\/web.odinbi.app\/wp-content\/uploads",
+            "fullUploadSafePath": "\/www\/wwwroot\/web.odinbi.app\/wp-content\/uploads",
+            "fullUploadUrl": "https:\/\/web.odinbi.app\/wp-content\/uploads",
+            "filteredPaths": []
+        }
+    ],
+    "main_site_id": 1,
+    "mu_is_filtered": false,
+    "license_limit": 0,
+    "license_type": 0,
+    "dbInfo": {
+        "buildMode": "MYSQLDUMP",
+        "charSetList": [
+            "utf8mb4"
+        ],
+        "collationList": [
+            "utf8mb4_general_ci",
+            "utf8mb4_unicode_520_ci"
+        ],
+        "engineList": [
+            "InnoDB"
+        ],
+        "isTablesUpperCase": 0,
+        "isNameUpperCase": 0,
+        "name": "web_odinbi_db",
+        "tablesBaseCount": 37,
+        "tablesFinalCount": 37,
+        "muFilteredTableCount": 0,
+        "tablesRowCount": 8774,
+        "tablesSizeOnDisk": 20365312,
+        "tablesList": {
+            "wp_odinbicommentmeta": {
+                "inaccurateRows": 0,
+                "insertedRows": 0,
+                "size": 49152
+            },
+            "wp_odinbicomments": {
+                "inaccurateRows": 45,
+                "insertedRows": 45,
+                "size": 131072
+            },
+            "wp_odinbictf_feeds": {
+                "inaccurateRows": 0,
+                "insertedRows": 0,
+                "size": 32768
+            },
+            "wp_odinbictf_feeds_posts": {
+                "inaccurateRows": 0,
+                "insertedRows": 0,
+                "size": 49152
+            },
+            "wp_odinbictf_feed_caches": {
+                "inaccurateRows": 0,
+                "insertedRows": 0,
+                "size": 32768
+            },
+            "wp_odinbictf_feed_locator": {
+                "inaccurateRows": 0,
+                "insertedRows": 0,
+                "size": 49152
+            },
+            "wp_odinbictf_posts": {
+                "inaccurateRows": 0,
+                "insertedRows": 0,
+                "size": 16384
+            },
+            "wp_odinbiduplicator_packages": {
+                "inaccurateRows": 1,
+                "insertedRows": 1,
+                "size": 65536
+            },
+            "wp_odinbie_events": {
+                "inaccurateRows": 10,
+                "insertedRows": 10,
+                "size": 32768
+            },
+            "wp_odinbilinks": {
+                "inaccurateRows": 0,
+                "insertedRows": 0,
+                "size": 32768
+            },
+            "wp_odinbioptions": {
+                "inaccurateRows": 391,
+                "insertedRows": 400,
+                "size": 3588096
+            },
+            "wp_odinbipostmeta": {
+                "inaccurateRows": 6612,
+                "insertedRows": 6673,
+                "size": 9486336
+            },
+            "wp_odinbiposts": {
+                "inaccurateRows": 985,
+                "insertedRows": 1061,
+                "size": 4964352
+            },
+            "wp_odinbirevslider_css": {
+                "inaccurateRows": 109,
+                "insertedRows": 109,
+                "size": 147456
+            },
+            "wp_odinbirevslider_css_bkp": {
+                "inaccurateRows": 47,
+                "insertedRows": 47,
+                "size": 32768
+            },
+            "wp_odinbirevslider_layer_animations": {
+                "inaccurateRows": 0,
+                "insertedRows": 0,
+                "size": 16384
+            },
+            "wp_odinbirevslider_layer_animations_bkp": {
+                "inaccurateRows": 0,
+                "insertedRows": 0,
+                "size": 16384
+            },
+            "wp_odinbirevslider_navigations": {
+                "inaccurateRows": 0,
+                "insertedRows": 1,
+                "size": 16384
+            },
+            "wp_odinbirevslider_navigations_bkp": {
+                "inaccurateRows": 0,
+                "insertedRows": 0,
+                "size": 16384
+            },
+            "wp_odinbirevslider_sliders": {
+                "inaccurateRows": 22,
+                "insertedRows": 22,
+                "size": 393216
+            },
+            "wp_odinbirevslider_sliders_bkp": {
+                "inaccurateRows": 0,
+                "insertedRows": 0,
+                "size": 32768
+            },
+            "wp_odinbirevslider_slides": {
+                "inaccurateRows": 20,
+                "insertedRows": 25,
+                "size": 540672
+            },
+            "wp_odinbirevslider_slides_bkp": {
+                "inaccurateRows": 0,
+                "insertedRows": 0,
+                "size": 32768
+            },
+            "wp_odinbirevslider_static_slides": {
+                "inaccurateRows": 22,
+                "insertedRows": 22,
+                "size": 32768
+            },
+            "wp_odinbirevslider_static_slides_bkp": {
+                "inaccurateRows": 0,
+                "insertedRows": 0,
+                "size": 32768
+            },
+            "wp_odinbisbi_feeds": {
+                "inaccurateRows": 0,
+                "insertedRows": 0,
+                "size": 32768
+            },
+            "wp_odinbisbi_feed_caches": {
+                "inaccurateRows": 0,
+                "insertedRows": 0,
+                "size": 32768
+            },
+            "wp_odinbisbi_instagram_feeds_posts": {
+                "inaccurateRows": 0,
+                "insertedRows": 0,
+                "size": 49152
+            },
+            "wp_odinbisbi_instagram_feed_locator": {
+                "inaccurateRows": 0,
+                "insertedRows": 0,
+                "size": 49152
+            },
+            "wp_odinbisbi_instagram_posts": {
+                "inaccurateRows": 0,
+                "insertedRows": 0,
+                "size": 16384
+            },
+            "wp_odinbisbi_sources": {
+                "inaccurateRows": 0,
+                "insertedRows": 0,
+                "size": 49152
+            },
+            "wp_odinbitermmeta": {
+                "inaccurateRows": 0,
+                "insertedRows": 0,
+                "size": 49152
+            },
+            "wp_odinbiterms": {
+                "inaccurateRows": 47,
+                "insertedRows": 53,
+                "size": 49152
+            },
+            "wp_odinbiterm_relationships": {
+                "inaccurateRows": 388,
+                "insertedRows": 388,
+                "size": 32768
+            },
+            "wp_odinbiterm_taxonomy": {
+                "inaccurateRows": 47,
+                "insertedRows": 53,
+                "size": 49152
+            },
+            "wp_odinbiusermeta": {
+                "inaccurateRows": 28,
+                "insertedRows": 28,
+                "size": 49152
+            },
+            "wp_odinbiusers": {
+                "inaccurateRows": 0,
+                "insertedRows": 1,
+                "size": 65536
+            }
+        },
+        "varLowerCaseTables": "0",
+        "dbEngine": "MariaDB",
+        "version": "10.5.6",
+        "versionComment": "Source distribution",
+        "viewCount": 0,
+        "procCount": 0,
+        "funcCount": 0,
+        "triggerList": []
+    },
+    "packInfo": {
+        "packageId": 3,
+        "packageName": "20230726_odinbi",
+        "packageHash": "308579b-26161752",
+        "secondaryHash": "8dcb4f4-26161752"
+    },
+    "fileInfo": {
+        "dirCount": 2858,
+        "fileCount": 12634,
+        "size": 488159987
+    },
+    "wpInfo": {
+        "version": "6.2.2",
+        "is_multisite": false,
+        "network_id": 1,
+        "targetRoot": "\/www\/wwwroot\/web.odinbi.app",
+        "targetPaths": [
+            "\/www\/wwwroot\/web.odinbi.app"
+        ],
+        "adminUsers": [
+            {
+                "ID": "1",
+                "user_login": "AdmOdinbi",
+                "id": "1"
+            }
+        ],
+        "configs": {
+            "defines": {
+                "ABSPATH": {
+                    "value": "\/www\/wwwroot\/web.odinbi.app\/",
+                    "inWpConfig": true
+                },
+                "DB_CHARSET": {
+                    "value": "utf8mb4",
+                    "inWpConfig": true
+                },
+                "DB_COLLATE": {
+                    "value": "",
+                    "inWpConfig": true
+                },
+                "AUTH_KEY": {
+                    "value": "Z[G*-#GYJSf)N^*iAVXN#2B?JcQ<W{Vh# )OH2yT{F%W$%=H2Jt`h_@E0?J]<Lqc",
+                    "inWpConfig": true
+                },
+                "SECURE_AUTH_KEY": {
+                    "value": "4c.{HjM1O(9y2.W:RM5OH7RQW:3GJ>*$< ;@;i{&v9+1wEG=L`79zJF;}p%d3i^W",
+                    "inWpConfig": true
+                },
+                "LOGGED_IN_KEY": {
+                    "value": "WzY*$M9O=J3+g`3>ZwM>XNv=-hSf7;Kh83hm,O(mkN&{N5@q[O%fUK;`O309LLlp",
+                    "inWpConfig": true
+                },
+                "NONCE_KEY": {
+                    "value": "o]RWpA(=ub6xN~Q=nw`42-u6t^A-c.{{|~9H`v5Jnucs3SgD]d*CL?qi<<B|=FAr",
+                    "inWpConfig": true
+                },
+                "AUTH_SALT": {
+                    "value": "ZPWrBjilb&1w)YOh$TRvqc1=|IIV=c>JP6n7s^cFSSW1%Xf[1)SgB5f&GNh)]W96",
+                    "inWpConfig": true
+                },
+                "SECURE_AUTH_SALT": {
+                    "value": "Qg\/[jv6UR\/7<IV=8T<Zb&Ya1yrk5EmmdS~<p+rg3lJ<f}1%2Jl= 6(2s-mj,qVuB",
+                    "inWpConfig": true
+                },
+                "LOGGED_IN_SALT": {
+                    "value": "G4<reC>W.\/2X #iym<o3Yr7l8Y+W$BFP-h:fRFMQ~oq=6iiM_g38Jo0,wUQL\/>D;",
+                    "inWpConfig": true
+                },
+                "NONCE_SALT": {
+                    "value": "6@hY? cB)[T:hg+$Sjd:p9UC!OzOZ{|lRr9L>M4N6I8W(fYGBj)norvGd0{xa[X(",
+                    "inWpConfig": true
+                },
+                "WP_SITEURL": {
+                    "value": "https:\/\/web.odinbi.app\/",
+                    "inWpConfig": true
+                },
+                "WP_CONTENT_DIR": {
+                    "value": "\/www\/wwwroot\/web.odinbi.app\/wp-content",
+                    "inWpConfig": false
+                },
+                "WP_CONTENT_URL": {
+                    "value": "https:\/\/web.odinbi.app\/wp-content",
+                    "inWpConfig": false
+                },
+                "WP_PLUGIN_DIR": {
+                    "value": "\/www\/wwwroot\/web.odinbi.app\/wp-content\/plugins",
+                    "inWpConfig": false
+                },
+                "WP_PLUGIN_URL": {
+                    "value": "https:\/\/web.odinbi.app\/wp-content\/plugins",
+                    "inWpConfig": false
+                },
+                "PLUGINDIR": {
+                    "value": "wp-content\/plugins",
+                    "inWpConfig": false
+                },
+                "AUTOSAVE_INTERVAL": {
+                    "value": 60,
+                    "inWpConfig": false
+                },
+                "WP_POST_REVISIONS": {
+                    "value": true,
+                    "inWpConfig": false
+                },
+                "COOKIE_DOMAIN": {
+                    "value": false,
+                    "inWpConfig": false
+                },
+                "MULTISITE": {
+                    "value": false,
+                    "inWpConfig": false
+                },
+                "WP_DEBUG": {
+                    "value": false,
+                    "inWpConfig": true
+                },
+                "SCRIPT_DEBUG": {
+                    "value": false,
+                    "inWpConfig": false
+                },
+                "WP_DEBUG_LOG": {
+                    "value": false,
+                    "inWpConfig": false
+                },
+                "WP_DEBUG_DISPLAY": {
+                    "value": true,
+                    "inWpConfig": false
+                },
+                "WP_MEMORY_LIMIT": {
+                    "value": "2048M",
+                    "inWpConfig": true
+                },
+                "WP_MAX_MEMORY_LIMIT": {
+                    "value": "1G",
+                    "inWpConfig": false
+                },
+                "WP_CACHE": {
+                    "value": false,
+                    "inWpConfig": false
+                },
+                "WP_LANG_DIR": {
+                    "value": "\/www\/wwwroot\/web.odinbi.app\/wp-content\/languages",
+                    "inWpConfig": false
+                },
+                "WP_CRON_LOCK_TIMEOUT": {
+                    "value": 60,
+                    "inWpConfig": false
+                },
+                "COOKIEPATH": {
+                    "value": "\/",
+                    "inWpConfig": false
+                },
+                "SITECOOKIEPATH": {
+                    "value": "\/",
+                    "inWpConfig": false
+                },
+                "ADMIN_COOKIE_PATH": {
+                    "value": "\/wp-admin",
+                    "inWpConfig": false
+                },
+                "PLUGINS_COOKIE_PATH": {
+                    "value": "\/wp-content\/plugins",
+                    "inWpConfig": false
+                },
+                "TEMPLATEPATH": {
+                    "value": "\/www\/wwwroot\/web.odinbi.app\/wp-content\/themes\/becca",
+                    "inWpConfig": false
+                },
+                "STYLESHEETPATH": {
+                    "value": "\/www\/wwwroot\/web.odinbi.app\/wp-content\/themes\/becca-child",
+                    "inWpConfig": false
+                },
+                "EMPTY_TRASH_DAYS": {
+                    "value": 30,
+                    "inWpConfig": false
+                },
+                "FORCE_SSL_ADMIN": {
+                    "value": true,
+                    "inWpConfig": false
+                },
+                "WPMU_PLUGIN_DIR": {
+                    "value": "\/www\/wwwroot\/web.odinbi.app\/wp-content\/mu-plugins",
+                    "inWpConfig": false
+                },
+                "WPMU_PLUGIN_URL": {
+                    "value": "https:\/\/web.odinbi.app\/wp-content\/mu-plugins",
+                    "inWpConfig": false
+                },
+                "MUPLUGINDIR": {
+                    "value": "wp-content\/mu-plugins",
+                    "inWpConfig": false
+                }
+            },
+            "realValues": {
+                "siteUrl": "https:\/\/web.odinbi.app",
+                "homeUrl": "https:\/\/web.odinbi.app",
+                "loginUrl": "https:\/\/web.odinbi.app\/wp-login.php",
+                "contentUrl": "https:\/\/web.odinbi.app\/wp-content",
+                "uploadBaseUrl": "https:\/\/web.odinbi.app\/wp-content\/uploads",
+                "pluginsUrl": "https:\/\/web.odinbi.app\/wp-content\/plugins",
+                "mupluginsUrl": "https:\/\/web.odinbi.app\/wp-content\/mu-plugins",
+                "themesUrl": "https:\/\/web.odinbi.app\/wp-content\/themes",
+                "originalPaths": {
+                    "home": "\/www\/wwwroot\/web.odinbi.app",
+                    "abs": "\/www\/wwwroot\/web.odinbi.app",
+                    "wpconfig": "\/www\/wwwroot\/web.odinbi.app",
+                    "wpcontent": "\/www\/wwwroot\/web.odinbi.app\/wp-content",
+                    "uploads": "\/www\/wwwroot\/web.odinbi.app\/wp-content\/uploads",
+                    "plugins": "\/www\/wwwroot\/web.odinbi.app\/wp-content\/plugins",
+                    "muplugins": "\/www\/wwwroot\/web.odinbi.app\/wp-content\/mu-plugins",
+                    "themes": "\/www\/wwwroot\/web.odinbi.app\/wp-content\/themes"
+                },
+                "archivePaths": {
+                    "home": "\/www\/wwwroot\/web.odinbi.app",
+                    "abs": "\/www\/wwwroot\/web.odinbi.app",
+                    "wpconfig": "\/www\/wwwroot\/web.odinbi.app",
+                    "wpcontent": "\/www\/wwwroot\/web.odinbi.app\/wp-content",
+                    "uploads": "\/www\/wwwroot\/web.odinbi.app\/wp-content\/uploads",
+                    "plugins": "\/www\/wwwroot\/web.odinbi.app\/wp-content\/plugins",
+                    "muplugins": "\/www\/wwwroot\/web.odinbi.app\/wp-content\/mu-plugins",
+                    "themes": "\/www\/wwwroot\/web.odinbi.app\/wp-content\/themes"
+                }
+            }
+        },
+        "plugins": {
+            "akismet\/akismet.php": {
+                "slug": "akismet\/akismet.php",
+                "name": "Akismet Anti-Spam: Spam Protection",
+                "version": "5.1",
+                "pluginURI": "https:\/\/akismet.com\/",
+                "author": "Automattic - Anti Spam Team",
+                "authorURI": "https:\/\/automattic.com\/wordpress-plugins\/",
+                "description": "Used by millions, Akismet is quite possibly the best way in the world to <strong>protect your blog from spam<\/strong>. Akismet anti spam keeps your site protected even while you sleep. To get started: activate the Akismet plugin and then go to your Akismet Settings page to set up your API key.",
+                "title": "Akismet Anti-Spam: Spam Protection",
+                "networkActive": false,
+                "active": false,
+                "mustUse": false,
+                "dropIns": false
+            },
+            "becca-core\/class-beccacore.php": {
+                "slug": "becca-core\/class-beccacore.php",
+                "name": "Becca Core",
+                "version": "1.0.2",
+                "pluginURI": "https:\/\/qodeinteractive.com",
+                "author": "Qode Interactive",
+                "authorURI": "https:\/\/qodeinteractive.com",
+                "description": "Plugin that adds portfolio post type, shortcodes and other modules",
+                "title": "Becca Core",
+                "networkActive": false,
+                "active": true,
+                "mustUse": false,
+                "dropIns": false
+            },
+            "becca-membership\/class-beccamembership.php": {
+                "slug": "becca-membership\/class-beccamembership.php",
+                "name": "Becca Membership",
+                "version": "1.0",
+                "pluginURI": "https:\/\/qodeinteractive.com",
+                "author": "Qode Interactive",
+                "authorURI": "https:\/\/qodeinteractive.com",
+                "description": "Plugin that adds login functionality and user dashboard page",
+                "title": "Becca Membership",
+                "networkActive": false,
+                "active": true,
+                "mustUse": false,
+                "dropIns": false
+            },
+            "contact-form-7\/wp-contact-form-7.php": {
+                "slug": "contact-form-7\/wp-contact-form-7.php",
+                "name": "Contact Form 7",
+                "version": "5.7.7",
+                "pluginURI": "https:\/\/contactform7.com\/",
+                "author": "Takayuki Miyoshi",
+                "authorURI": "https:\/\/ideasilo.wordpress.com\/",
+                "description": "Just another contact form plugin. Simple but flexible.",
+                "title": "Contact Form 7",
+                "networkActive": false,
+                "active": true,
+                "mustUse": false,
+                "dropIns": false
+            },
+            "custom-twitter-feeds\/custom-twitter-feed.php": {
+                "slug": "custom-twitter-feeds\/custom-twitter-feed.php",
+                "name": "Custom Twitter Feeds",
+                "version": "2.1.2",
+                "pluginURI": "https:\/\/smashballoon.com\/custom-twitter-feeds",
+                "author": "Smash Balloon",
+                "authorURI": "https:\/\/smashballoon.com\/",
+                "description": "Customizable Twitter feeds for your website",
+                "title": "Custom Twitter Feeds",
+                "networkActive": false,
+                "active": true,
+                "mustUse": false,
+                "dropIns": false
+            },
+            "duplicator\/duplicator.php": {
+                "slug": "duplicator\/duplicator.php",
+                "name": "Duplicator",
+                "version": "1.5.5.1",
+                "pluginURI": "https:\/\/duplicator.com\/",
+                "author": "Duplicator",
+                "authorURI": "https:\/\/duplicator.com\/",
+                "description": "Migrate and backup a copy of your WordPress files and database. Duplicate and move a site from one location to another quickly.",
+                "title": "Duplicator",
+                "networkActive": false,
+                "active": true,
+                "mustUse": false,
+                "dropIns": false
+            },
+            "elementor\/elementor.php": {
+                "slug": "elementor\/elementor.php",
+                "name": "Elementor",
+                "version": "3.14.1",
+                "pluginURI": "https:\/\/elementor.com\/?utm_source=wp-plugins&utm_campaign=plugin-uri&utm_medium=wp-dash",
+                "author": "Elementor.com",
+                "authorURI": "https:\/\/elementor.com\/?utm_source=wp-plugins&utm_campaign=author-uri&utm_medium=wp-dash",
+                "description": "The Elementor Website Builder has it all: drag and drop page builder, pixel perfect design, mobile responsive editing, and more. Get started now!",
+                "title": "Elementor",
+                "networkActive": false,
+                "active": true,
+                "mustUse": false,
+                "dropIns": false
+            },
+            "envato-market\/envato-market.php": {
+                "slug": "envato-market\/envato-market.php",
+                "name": "Envato Market",
+                "version": "2.0.10",
+                "pluginURI": "https:\/\/envato.com\/market-plugin\/",
+                "author": "Envato",
+                "authorURI": "https:\/\/envato.com",
+                "description": "WordPress Theme & Plugin management for the Envato Market.",
+                "title": "Envato Market",
+                "networkActive": false,
+                "active": true,
+                "mustUse": false,
+                "dropIns": false
+            },
+            "hello.php": {
+                "slug": "hello.php",
+                "name": "Hello Dolly",
+                "version": "1.7.2",
+                "pluginURI": "http:\/\/wordpress.org\/plugins\/hello-dolly\/",
+                "author": "Matt Mullenweg",
+                "authorURI": "http:\/\/ma.tt\/",
+                "description": "This is not just a plugin, it symbolizes the hope and enthusiasm of an entire generation summed up in two words sung most famously by Louis Armstrong: Hello, Dolly. When activated you will randomly see a lyric from <cite>Hello, Dolly<\/cite> in the upper right of your admin screen on every page.",
+                "title": "Hello Dolly",
+                "networkActive": false,
+                "active": false,
+                "mustUse": false,
+                "dropIns": false
+            },
+            "qi-addons-for-elementor\/class-qiaddonsforelementor.php": {
+                "slug": "qi-addons-for-elementor\/class-qiaddonsforelementor.php",
+                "name": "Qi Addons For Elementor",
+                "version": "1.6.2",
+                "pluginURI": "https:\/\/qodeinteractive.com",
+                "author": "Qode Interactive",
+                "authorURI": "https:\/\/qodeinteractive.com\/",
+                "description": "Qi Addons for Elementor is a comprehensive library of 60 custom, flexible & easily styled widgets for Elementor developed by Qode Interactive.",
+                "title": "Qi Addons For Elementor",
+                "networkActive": false,
+                "active": true,
+                "mustUse": false,
+                "dropIns": false
+            },
+            "qi-blocks\/class-qi-blocks.php": {
+                "slug": "qi-blocks\/class-qi-blocks.php",
+                "name": "Qi Blocks",
+                "version": "1.2.1",
+                "pluginURI": "https:\/\/qodeinteractive.com\/qi-blocks-for-gutenberg\/",
+                "author": "Qode Interactive",
+                "authorURI": "https:\/\/qodeinteractive.com\/",
+                "description": "A collection of blocks for the Gutenberg block editor, developed by Qode Interactive.",
+                "title": "Qi Blocks",
+                "networkActive": false,
+                "active": true,
+                "mustUse": false,
+                "dropIns": false
+            },
+            "qode-framework\/class-qodeframework.php": {
+                "slug": "qode-framework\/class-qodeframework.php",
+                "name": "Qode Framework",
+                "version": "1.2.2",
+                "pluginURI": "https:\/\/qodeinteractive.com",
+                "author": "Qode Interactive",
+                "authorURI": "https:\/\/qodeinteractive.com",
+                "description": "Framework plugin developed as a base for Qode Interactive themes",
+                "title": "Qode Framework",
+                "networkActive": false,
+                "active": true,
+                "mustUse": false,
+                "dropIns": false
+            },
+            "simple-banner\/simple-banner.php": {
+                "slug": "simple-banner\/simple-banner.php",
+                "name": "Simple Banner",
+                "version": "2.15.2",
+                "pluginURI": "https:\/\/github.com\/rpetersen29\/simple-banner",
+                "author": "Ryan Petersen",
+                "authorURI": "http:\/\/rpetersen29.github.io\/",
+                "description": "Display a simple banner at the top or bottom of your website.",
+                "title": "Simple Banner",
+                "networkActive": false,
+                "active": false,
+                "mustUse": false,
+                "dropIns": false
+            },
+            "revslider\/revslider.php": {
+                "slug": "revslider\/revslider.php",
+                "name": "Slider Revolution",
+                "version": "6.6.13",
+                "pluginURI": "https:\/\/www.sliderrevolution.com\/",
+                "author": "ThemePunch",
+                "authorURI": "https:\/\/themepunch.com\/",
+                "description": "Slider Revolution - More than just a WordPress Slider",
+                "title": "Slider Revolution",
+                "networkActive": false,
+                "active": true,
+                "mustUse": false,
+                "dropIns": false
+            },
+            "instagram-feed\/instagram-feed.php": {
+                "slug": "instagram-feed\/instagram-feed.php",
+                "name": "Smash Balloon Instagram Feed",
+                "version": "6.1.6",
+                "pluginURI": "https:\/\/smashballoon.com\/instagram-feed",
+                "author": "Smash Balloon",
+                "authorURI": "https:\/\/smashballoon.com\/",
+                "description": "Display beautifully clean, customizable, and responsive Instagram feeds.",
+                "title": "Smash Balloon Instagram Feed",
+                "networkActive": false,
+                "active": true,
+                "mustUse": false,
+                "dropIns": false
+            }
+        },
+        "themes": {
+            "becca-child": {
+                "slug": "becca-child",
+                "themeName": "Becca Child",
+                "version": "1.0",
+                "themeURI": "https:\/\/becca.qodeinteractive.com",
+                "parentTheme": "becca",
+                "template": "becca",
+                "stylesheet": "becca-child",
+                "description": "A child theme of Becca",
+                "author": "Select Themes",
+                "authorURI": "https:\/\/qodeinteractive.com",
+                "tags": [],
+                "isAllowed": true,
+                "isActive": true,
+                "defaultTheme": false
+            },
+            "becca": {
+                "slug": "becca",
+                "themeName": "Becca",
+                "version": "1.0.3",
+                "themeURI": "https:\/\/becca.qodeinteractive.com",
+                "parentTheme": false,
+                "template": "becca",
+                "stylesheet": "becca",
+                "description": "SaaS and Software Company Theme",
+                "author": "Select Themes",
+                "authorURI": "https:\/\/qodeinteractive.com",
+                "tags": [
+                    "one-column",
+                    "two-columns",
+                    "three-columns",
+                    "four-columns",
+                    "left-sidebar",
+                    "right-sidebar",
+                    "custom-menu",
+                    "featured-images",
+                    "flexible-header",
+                    "post-formats",
+                    "sticky-post",
+                    "threaded-comments",
+                    "translation-ready"
+                ],
+                "isAllowed": true,
+                "isActive": false,
+                "defaultTheme": false
+            },
+            "twentytwentyone": {
+                "slug": "twentytwentyone",
+                "themeName": "Twenty Twenty-One",
+                "version": "1.8",
+                "themeURI": "https:\/\/wordpress.org\/themes\/twentytwentyone\/",
+                "parentTheme": false,
+                "template": "twentytwentyone",
+                "stylesheet": "twentytwentyone",
+                "description": "Twenty Twenty-One is a blank canvas for your ideas and it makes the block editor your best brush. With new block patterns, which allow you to create a beautiful layout in a matter of seconds, this theme\u2019s soft colors and eye-catching \u2014 yet timeless \u2014 design will let your work shine. Take it for a spin! See how Twenty Twenty-One elevates your portfolio, business website, or personal blog.",
+                "author": "the WordPress team",
+                "authorURI": "https:\/\/wordpress.org\/",
+                "tags": [
+                    "one-column",
+                    "accessibility-ready",
+                    "custom-colors",
+                    "custom-menu",
+                    "custom-logo",
+                    "editor-style",
+                    "featured-images",
+                    "footer-widgets",
+                    "block-patterns",
+                    "rtl-language-support",
+                    "sticky-post",
+                    "threaded-comments",
+                    "translation-ready"
+                ],
+                "isAllowed": true,
+                "isActive": false,
+                "defaultTheme": false
+            },
+            "twentytwentythree": {
+                "slug": "twentytwentythree",
+                "themeName": "Twenty Twenty-Three",
+                "version": "1.1",
+                "themeURI": "https:\/\/wordpress.org\/themes\/twentytwentythree",
+                "parentTheme": false,
+                "template": "twentytwentythree",
+                "stylesheet": "twentytwentythree",
+                "description": "Twenty Twenty-Three is designed to take advantage of the new design tools introduced in WordPress 6.1. With a clean, blank base as a starting point, this default theme includes ten diverse style variations created by members of the WordPress community. Whether you want to build a complex or incredibly simple website, you can do it quickly and intuitively through the bundled styles or dive into creation and full customization yourself.",
+                "author": "the WordPress team",
+                "authorURI": "https:\/\/wordpress.org",
+                "tags": [
+                    "one-column",
+                    "custom-colors",
+                    "custom-menu",
+                    "custom-logo",
+                    "editor-style",
+                    "featured-images",
+                    "full-site-editing",
+                    "block-patterns",
+                    "rtl-language-support",
+                    "sticky-post",
+                    "threaded-comments",
+                    "translation-ready",
+                    "wide-blocks",
+                    "block-styles",
+                    "accessibility-ready",
+                    "blog",
+                    "portfolio",
+                    "news"
+                ],
+                "isAllowed": true,
+                "isActive": false,
+                "defaultTheme": true
+            },
+            "twentytwentytwo": {
+                "slug": "twentytwentytwo",
+                "themeName": "Twenty Twenty-Two",
+                "version": "1.4",
+                "themeURI": "https:\/\/wordpress.org\/themes\/twentytwentytwo\/",
+                "parentTheme": false,
+                "template": "twentytwentytwo",
+                "stylesheet": "twentytwentytwo",
+                "description": "Built on a solidly designed foundation, Twenty Twenty-Two embraces the idea that everyone deserves a truly unique website. The theme\u2019s subtle styles are inspired by the diversity and versatility of birds: its typography is lightweight yet strong, its color palette is drawn from nature, and its layout elements sit gently on the page. The true richness of Twenty Twenty-Two lies in its opportunity for customization. The theme is built to take advantage of the Site Editor features introduced in WordPress 5.9, which means that colors, typography, and the layout of every single page on your site can be customized to suit your vision. It also includes dozens of block patterns, opening the door to a wide range of professionally designed layouts in just a few clicks. Whether you\u2019re building a single-page website, a blog, a business website, or a portfolio, Twenty Twenty-Two will help you create a site that is uniquely yours.",
+                "author": "the WordPress team",
+                "authorURI": "https:\/\/wordpress.org\/",
+                "tags": [
+                    "one-column",
+                    "custom-colors",
+                    "custom-menu",
+                    "custom-logo",
+                    "editor-style",
+                    "featured-images",
+                    "full-site-editing",
+                    "block-patterns",
+                    "rtl-language-support",
+                    "sticky-post",
+                    "threaded-comments",
+                    "accessibility-ready"
+                ],
+                "isAllowed": true,
+                "isActive": false,
+                "defaultTheme": false
+            }
+        }
+    },
+    "opts_delete": "[\"duplicator_ui_view_state\",\"duplicator_package_active\",\"duplicator_settings\",\"duplicator_is_pro_enable_notice_dismissed\"]",
+    "brand": {
+        "name": "Duplicator",
+        "isDefault": true,
+        "logo": "<i class=\"fa fa-bolt fa-sm\"><\/i> Duplicator",
+        "enabled": false,
+        "style": []
+    },
+    "overwriteInstallerParams": {
+        "blogname": {
+            "value": "Odinbi"
+        }
+    },
+    "installer_base_name": "installer.php.bak",
+    "installer_backup_name": "20230726_odinbi_308579bed8b663835821_20230726161752_installer-backup.php",
+    "package_name": "20230726_odinbi_308579bed8b663835821_20230726161752_archive.zip",
+    "package_hash": "308579b-26161752",
+    "package_notes": ""
+}

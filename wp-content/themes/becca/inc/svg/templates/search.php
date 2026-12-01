@@ -1,0 +1,1 @@
+<svg class="<?php echo esc_attr( $class ); ?>" xmlns="http://www.w3.org/2000/svg" width="18.5984" height="17.2077" viewBox="0 0 18.5984 17.2077"><defs><style>.search-svg{fill:none;stroke:#7f2ef8;stroke-miterlimit:10;stroke-width:2px;}</style></defs><circle class="search-svg" cx="8" cy="8" r="7"/><line class="search-svg" x1="17.9738" y1="16.4268" x2="13.29" y2="12.6805"/></svg>

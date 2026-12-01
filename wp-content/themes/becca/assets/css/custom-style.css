@@ -1,0 +1,19 @@
+/* services page */
+.qodef-widget-holder.qodef--one {
+  display: none !important;
+}
+/* .qodef-header--sticky-display .qodef-widget-holder.qodef--one {
+  display: flex !important;
+} */
+.client-stories .qodef-e-content .qodef-e-text {
+  font-size: 22px;
+}
+.client-stories .qodef-e-content .qodef-e-author {
+  margin-left: 20px;
+}
+.contact-form-custom .title-sub a {
+  color: #7f2ef8;
+}
+.contact-form-custom textarea[name="your-message"] {
+  margin-top: 30px;
+}

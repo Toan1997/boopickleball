@@ -1,0 +1,1 @@
+<svg class="<?php echo esc_attr( $class ); ?>" xmlns="http://www.w3.org/2000/svg" width="79" height="79" viewBox="0 0 79 79"><circle cx="39.5" cy="39.5" r="39.5"></circle><text text-anchor="middle" dominant-baseline="central" x="50%" y="50%">Drag</text></svg>

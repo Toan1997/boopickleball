@@ -1,0 +1,2142 @@
+/*
+Theme Name: Becca Child
+Theme URI: https://becca.qodeinteractive.com
+Description: A child theme of Becca Theme
+Author: Select Themes
+Author URI: https://qodeinteractive.com
+Version: 1.0
+Text Domain: becca
+Template: becca
+*/
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) {
+	--bp-ink: #13284b;
+	--bp-navy: #112e62;
+	--bp-blue: #2059a4;
+	--bp-muted: #485b73;
+	--bp-paper: #f3f7fc;
+	--bp-line: #dce6f0;
+	--bp-lime: #e4f4a3;
+	--bp-serif: Georgia, "Times New Roman", serif;
+	--bp-inset: clamp(20px, 5vw, 60px);
+	--bp-space: clamp(54px, 8vw, 106px);
+	background: #ffffff;
+	color: var(--bp-ink);
+	font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+	line-height: 1.6;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-row > .elementor-container {
+	max-width: 1240px;
+	padding-inline: var(--bp-inset);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-row.elementor-top-section > .elementor-container {
+	max-width: 1240px;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-row .elementor-widget-wrap,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-row .elementor-widget:not(:last-child) {
+	padding: 0;
+	margin-bottom: 0;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-row .elementor-element.elementor-widget-heading .elementor-heading-title {
+	color: var(--bp-ink);
+	font-family: var(--bp-serif);
+	font-weight: 700;
+	letter-spacing: -.044em;
+	line-height: 1.08;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-row p { margin: 0; color: inherit; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-row figcaption { margin-top: 8px; color: var(--bp-muted); font-size: .9rem; line-height: 1.45; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-row .elementor-widget-image img { display: block; width: 100%; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-row a:focus-visible,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-row summary:focus-visible,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-row video:focus-visible { outline: 3px solid #6a91e5; outline-offset: 4px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) [id] { scroll-margin-top: 32px; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-header,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-footer { background: var(--bp-navy); color: #fff; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-nav,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-footer-inner {
+	position: relative;
+	display: flex;
+	min-height: 76px;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 11px;
+	color: inherit;
+	font-weight: 850;
+	font-size: clamp(1rem, 2vw, 1.45rem);
+	letter-spacing: -.05em;
+	white-space: nowrap;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-brand::before {
+	content: "";
+	display: block;
+	width: 27px;
+	height: 27px;
+	border-radius: 50%;
+	background: radial-gradient(circle at 34% 34%, var(--bp-navy) 0 1.8px, transparent 2.2px),
+		radial-gradient(circle at 64% 37%, var(--bp-navy) 0 1.8px, transparent 2.2px),
+		radial-gradient(circle at 48% 65%, var(--bp-navy) 0 1.8px, transparent 2.2px), var(--bp-lime);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-nav-links,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-footer-links {
+	display: flex;
+	align-items: center;
+	gap: clamp(12px, 3.5vw, 40px);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-nav-links a,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-footer-links a,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-mobile-nav a { color: inherit; font-weight: 650; font-size: .96rem; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-nav-links a:hover,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-footer-links a:hover,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-mobile-nav a:hover,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-text-link:hover { text-decoration: underline; text-underline-offset: .24em; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-nav-links .bp-nav-cta {
+	padding: 8px 15px;
+	border: 1px solid #8ca6ce;
+	border-radius: 100px;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-mobile-nav { display: none; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-row.bp-hero {
+	background: linear-gradient(180deg, #fbfbe5 0%, #d4e8ff 100%);
+	padding-block: clamp(38px, 4.5vw, 68px) clamp(34px, 4.5vw, 65px);
+	text-align: center;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-kicker {
+	color: var(--bp-blue);
+	font-size: .78rem;
+	font-weight: 850;
+	letter-spacing: .14em;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-hero-title,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-kicker + .bp-title { margin-top: 11px; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-row .bp-hero-title.elementor-widget-heading .elementor-heading-title {
+	max-width: 1110px;
+	margin-inline: auto;
+	color: var(--bp-navy);
+	font-size: clamp(2.65rem, 5.3vw, 5.4rem);
+	line-height: 1.01;
+	text-wrap: balance;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-hero-intro {
+	max-width: 700px;
+	margin: 19px auto 0;
+	color: var(--bp-muted);
+	font-size: clamp(1.03rem, 1.65vw, 1.3rem);
+	text-wrap: pretty;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: 24px;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-hero .bp-actions { justify-content: center; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-action {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 11px 19px;
+	border: 1px solid var(--bp-navy);
+	border-radius: 8px;
+	background: var(--bp-navy);
+	color: #fff;
+	font-size: .95rem;
+	font-weight: 750;
+	line-height: 1.5;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-action:hover { background: #24559c; border-color: #24559c; color: #fff; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-action.bp-secondary { background: transparent; color: var(--bp-navy); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-action.bp-secondary:hover { background: #ffffff7d; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-row.bp-hero-photo.elementor-top-section > .elementor-container { max-width: none; padding: 0; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-hero-photo img {
+	height: clamp(300px, 41vw, 620px);
+	object-fit: cover;
+	object-position: 50% 38%;
+	background: #cbdaea;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-band { padding-block: var(--bp-space); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-compact { padding-block: clamp(28px, 4vw, 52px); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-programs { padding-bottom: var(--bp-space); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-dark { background: var(--bp-navy); color: #fff; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pale { background: var(--bp-paper); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-program-intro { padding-top: var(--bp-space); padding-bottom: 26px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-program-detail.bp-pale { border-block: 1px solid var(--bp-line); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-row .bp-title .elementor-heading-title {
+	font-size: clamp(2rem, 4.05vw, 3.75rem);
+	text-wrap: balance;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-dark .elementor-element.elementor-widget-heading .elementor-heading-title,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-dark .bp-kicker { color: var(--bp-lime); }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-intro {
+	max-width: 720px;
+	margin-top: 12px;
+	color: var(--bp-muted);
+	font-size: clamp(1rem, 1.3vw, 1.12rem);
+	line-height: 1.65;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-dark .bp-intro { color: #deebff; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-split > .elementor-container {
+	display: grid;
+	grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+	gap: clamp(24px, 6vw, 75px);
+	align-items: center;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-split > .elementor-container > .elementor-column { width: 100%; min-width: 0; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab .bp-media-item { background: #173967; border-color: #426095; color: #fff; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab .bp-media-item .bp-media-copy p { color: #deebff; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab-videos { margin-top: 27px; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab-gallery {
+	margin-top: clamp(24px, 3.8vw, 42px);
+	padding: clamp(14px, 2.7vw, 28px);
+	border: 1px solid #406294;
+	border-radius: 15px;
+	background: #173867;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab-gallery h3 {
+	margin: 0 0 15px;
+	color: #fff;
+	font-family: inherit;
+	font-size: clamp(1.15rem, 2vw, 1.5rem);
+	font-weight: 750;
+	line-height: 1.25;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab-photos {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: clamp(7px, 1.15vw, 14px);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab-photo {
+	display: block;
+	overflow: hidden;
+	aspect-ratio: 1;
+	border-radius: 8px;
+	background: #1f4478;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab-photo img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab-photo:hover { outline: 2px solid #a4c4f6; outline-offset: 2px; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-programs > .elementor-container {
+	width: min(calc(100% - 2 * var(--bp-inset)), 1120px);
+	max-width: none;
+	padding: clamp(14px, 2.2vw, 28px);
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(16px, 3vw, 30px);
+	background: linear-gradient(135deg, #e6f6fb, #eaf0ff);
+	border-radius: 20px;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-programs.elementor-top-section > .elementor-container { max-width: 1120px; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-programs .bp-program-card { width: 100%; min-width: 0; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-program-card > .elementor-widget-wrap {
+	flex-direction: column;
+	flex-wrap: nowrap;
+	overflow: hidden;
+	padding-bottom: 24px;
+	border-radius: 13px;
+	border: 1px solid var(--bp-line);
+	background: white;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-program-card .bp-cover img {
+	height: clamp(182px, 24vw, 300px);
+	object-fit: cover;
+	object-position: center 33%;
+	background: #172d55;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-programs .bp-program-wide { grid-column: 1 / -1; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-program-wide .bp-cover img {
+	height: clamp(200px, 43vw, 530px);
+	object-position: center 56%;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-program-card .bp-cover-intro img { object-position: center 60%; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-program-card .elementor-widget:not(.bp-cover) { padding-inline: clamp(16px, 2.15vw, 25px); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-program-card .bp-title { margin-top: 16px; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-row .bp-program-card .bp-title .elementor-heading-title {
+	font-family: inherit;
+	font-size: clamp(1.12rem, 1.72vw, 1.5rem);
+	letter-spacing: -.018em;
+	line-height: 1.28;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-program-card .bp-program-price.elementor-widget {
+	margin-top: auto;
+	padding-top: 15px;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-program-price p {
+	color: var(--bp-navy);
+	font-size: clamp(.9rem, 1.4vw, 1.02rem);
+	line-height: 1.4;
+	text-align: right;
+	text-transform: uppercase;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-program-price strong { font-weight: 800; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-program-card .bp-actions { justify-content: flex-end; margin-top: 20px; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-program-card .bp-action {
+	border-color: #ffe000;
+	border-radius: 100px;
+	background: #ffe000;
+	color: #112e62;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-program-card .bp-action:hover { background: #f5cb00; border-color: #f5cb00; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-training-shortcuts a { color: var(--bp-blue); font-weight: 700; text-decoration: underline; text-underline-offset: .18em; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-training-shortcuts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 3px 14px;
+	margin-top: 12px;
+	color: var(--bp-muted);
+	font-size: .93rem;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-rate {
+	padding: 11px 15px;
+	border-left: 3px solid var(--bp-blue);
+	background: #e6eefb;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-library { display: grid; gap: 10px; margin-top: 24px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-library-item { border: 1px solid var(--bp-line); border-radius: 12px; background: #fff; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-library-item > summary {
+	display: flex;
+	list-style: none;
+	align-items: center;
+	justify-content: space-between;
+	gap: 15px;
+	min-height: 66px;
+	padding: 12px clamp(14px, 2.3vw, 25px);
+	font-weight: 750;
+	cursor: pointer;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-library-item > summary h3 {
+	margin: 0;
+	color: inherit;
+	font: inherit;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-library-item > summary::-webkit-details-marker { display: none; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-library-item > summary::after {
+	content: "+";
+	display: grid;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	flex: none;
+	border-radius: 50%;
+	background: #e9f0fa;
+	color: var(--bp-navy);
+	font-size: 1.1rem;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-library-item[open] > summary::after { content: "−"; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-library-item > div { padding: 0 clamp(14px, 2.3vw, 25px) 18px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-library-item > div > .bp-level-copy { margin-bottom: 14px; color: var(--bp-muted); }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-media-grid,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-review-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 14px;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-library-item .bp-media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-library-item .bp-media-grid:has(> :only-child) { grid-template-columns: minmax(0, 530px); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-match .bp-media-grid,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-review-grid { margin-top: 24px; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-media-item {
+	overflow: hidden;
+	background: #fff;
+	border: 1px solid var(--bp-line);
+	border-radius: 11px;
+	min-width: 0;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-play,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-video-player {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	position: relative;
+	background: #142a4e;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-video-player { object-fit: contain; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-play img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-play > span {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	display: grid;
+	width: 48px;
+	height: 48px;
+	place-items: center;
+	border-radius: 50%;
+	background: #0e254be5;
+	color: #fff;
+	font-size: .95rem;
+	box-shadow: 0 0 0 1px #fff8;
+	transition: background .2s ease;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-play:hover > span,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-play:focus-visible > span { background: #2059a4; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-play > small { position: absolute; right: 8px; bottom: 8px; background: #13284bed; color: #fff; padding: 1px 7px; border-radius: 5px; font-size: .77rem; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-media-copy { padding: 13px 14px 16px; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-row .bp-media-copy :is(h3, h4) {
+	margin: 0 0 5px;
+	color: inherit;
+	font: 750 1rem/1.28 Inter, "Helvetica Neue", Arial, sans-serif;
+	letter-spacing: -.018em;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-row .bp-media-copy p { color: var(--bp-muted); font-size: .91rem; line-height: 1.47; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-review {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin: 0;
+	padding: clamp(17px, 2.4vw, 26px);
+	background: white;
+	border: 1px solid var(--bp-line);
+	border-radius: 12px;
+	min-width: 0;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) blockquote.bp-review-quote {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	color: inherit;
+	font: inherit;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) blockquote.bp-review-quote::before,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) blockquote.bp-review-quote::after { content: none; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-review figcaption {
+	margin: 0;
+	color: var(--bp-muted);
+	font-size: .88rem;
+	font-weight: 650;
+	line-height: 1.45;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-review cite { font-style: normal; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-review-image {
+	display: grid;
+	gap: 8px;
+	margin-top: auto;
+	color: var(--bp-blue);
+	font-size: .88rem;
+	font-weight: 700;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-review-image img {
+	display: block;
+	width: 100%;
+	height: clamp(130px, 16vw, 185px);
+	object-fit: cover;
+	object-position: center top;
+	border: 1px solid var(--bp-line);
+	border-radius: 7px;
+	background: #f3f7fc;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-review-image:hover span { text-decoration: underline; text-underline-offset: .2em; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-more-reviews { margin-top: 14px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-review-extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-review-extras .bp-review-image { max-width: 400px; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-photo img {
+	max-width: 460px;
+	height: clamp(320px, 43vw, 525px);
+	margin-inline: auto;
+	object-fit: cover;
+	object-position: 50% 39%;
+	border-radius: 16px;
+	background: #f4f4f4;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-profile-proof {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin-top: 21px;
+	padding: 13px 15px;
+	background: #eef5ff;
+	border: 1px solid var(--bp-line);
+	border-radius: 11px;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-profile-proof img { width: 105px; height: auto; border-radius: 5px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-profile-proof strong { display: block; font-weight: 800; line-height: 1.25; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-profile-proof small { display: block; color: var(--bp-muted); margin-top: 3px; line-height: 1.4; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-contact { text-align: center; background: linear-gradient(150deg, #eef4ff, #f7f9e7); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-contact .bp-intro { margin-inline: auto; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-contact .bp-actions { justify-content: center; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-footer-inner { min-height: 88px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-footer-links a { color: #eff5ff; }
+
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-hero {
+	background: linear-gradient(150deg, #fbfbe5 0%, #edf4fa 53%, #d4e8ff 100%);
+	padding-block: clamp(36px, 6vw, 84px);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-breadcrumb {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 6px 10px;
+	margin-bottom: 20px;
+	color: var(--bp-muted);
+	font-size: .9rem;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-breadcrumb a { color: var(--bp-blue); text-decoration: underline; text-underline-offset: .18em; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-hero .bp-detail-title { margin-top: 8px; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-row .bp-detail-title.elementor-widget-heading .elementor-heading-title {
+	font-size: clamp(2.35rem, 4.8vw, 4.7rem);
+	line-height: 1.02;
+	text-wrap: balance;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-hero .bp-detail-cover img {
+	aspect-ratio: 5 / 4;
+	object-fit: cover;
+	object-position: 50% 50%;
+	border-radius: 18px;
+	background: #dce8f3;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-hero .bp-detail-cover-intro img { object-position: 50% 61%; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-facts {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	margin: 0;
+	border: 1px solid var(--bp-line);
+	border-radius: 13px;
+	background: #fff;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-facts > div { padding: 15px clamp(13px, 2.2vw, 24px); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-facts > div + div { border-left: 1px solid var(--bp-line); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-facts dt { color: var(--bp-muted); font-size: .83rem; font-weight: 750; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-facts dd { margin: 3px 0 0; font-weight: 750; line-height: 1.4; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-steps {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 14px;
+	margin-top: 25px;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-steps article {
+	padding: clamp(17px, 2.5vw, 27px);
+	border: 1px solid var(--bp-line);
+	border-radius: 13px;
+	background: white;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-steps h3,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-rate h3 {
+	margin: 0 0 8px;
+	color: var(--bp-ink);
+	font: 750 clamp(1.12rem, 2vw, 1.4rem)/1.25 Inter, "Helvetica Neue", Arial, sans-serif;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-steps p { color: var(--bp-muted); }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-rate {
+	max-width: 650px;
+	margin-top: 25px;
+	padding: clamp(19px, 3.8vw, 38px);
+	border: 1px solid var(--bp-line);
+	border-radius: 15px;
+	background: #fff;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-rate .bp-rate-amount {
+	margin-block: 8px;
+	color: var(--bp-navy);
+	font-size: clamp(1.25rem, 3vw, 1.9rem);
+	font-weight: 850;
+	line-height: 1.2;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-rate .bp-rate-unit { color: var(--bp-muted); font-size: .95rem; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-rate ul { margin: 15px 0 0; padding-inline-start: 21px; color: var(--bp-muted); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-rate .bp-action { border-color: #ffe000; border-radius: 100px; background: #ffe000; color: var(--bp-navy); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-rate .bp-action:hover { border-color: #f5cb00; background: #f5cb00; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-faq { max-width: 840px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-faq summary { min-height: 58px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-faq p { color: var(--bp-muted); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-booking { background: linear-gradient(150deg, #eef4ff, #f7f9e7); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-back { margin-top: 17px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-back a { color: var(--bp-blue); font-size: .96rem; font-weight: 750; text-decoration: underline; text-underline-offset: .2em; }
+
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-schedule { max-width: 940px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-schedule .bp-schedule-day { display: block; color: var(--bp-blue); font-size: .83rem; font-weight: 750; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-schedule .bp-library-item ul { margin: 12px 0 0; padding-inline-start: 21px; color: var(--bp-muted); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-schedule .bp-library-item li + li { margin-top: 4px; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guide-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 23px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guide-filters[hidden], :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guide-card[hidden] { display: none; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guide-filters button {
+	padding: 9px 15px;
+	border: 1px solid #c3d3e5;
+	border-radius: 100px;
+	background: white;
+	color: var(--bp-navy);
+	font: inherit;
+	font-size: .94rem;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guide-filters button[aria-pressed="true"] { border-color: var(--bp-navy); background: var(--bp-navy); color: white; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guide-filters button:focus-visible { outline: 3px solid #6a91e5; outline-offset: 3px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(15px, 2.4vw, 30px); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guide-card { overflow: hidden; border: 1px solid var(--bp-line); border-radius: 14px; background: #fff; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guide-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 42%; background: #dbe7f2; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guide-card-copy { padding: clamp(17px, 2.6vw, 28px); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guide-card-copy .bp-kicker { margin-bottom: 8px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guide-card-copy h2 { margin: 0 0 9px; color: var(--bp-ink); font: 750 clamp(1.35rem, 2.5vw, 2.1rem)/1.15 var(--bp-serif); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guide-card-copy .bp-detail-back { margin-top: 15px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guide-card-copy p { color: var(--bp-muted); }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guide-article.elementor-top-section > .elementor-container { max-width: 870px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guide-article .bp-row-heading { margin-top: 28px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guide-article .bp-row-heading:first-child { margin-top: 0; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guide-article .bp-row-heading .elementor-heading-title { font-size: clamp(1.45rem, 3vw, 2.3rem); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guide-article .bp-intro { max-width: none; margin-top: 9px; }
+
+@media (max-width: 767px) {
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-nav { min-height: 62px; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-nav-links { display: none; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-mobile-nav { display: block; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-mobile-nav > summary { cursor: pointer; font-size: .95rem; font-weight: 750; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-mobile-nav > div {
+		display: grid;
+		gap: 8px;
+		position: absolute;
+		z-index: 5;
+		right: 0;
+		top: 56px;
+		min-width: 150px;
+		padding: 12px 15px;
+		background: var(--bp-navy);
+		border: 1px solid #6486b7;
+		border-radius: 8px;
+	}
+
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-split > .elementor-container,
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-programs > .elementor-container,
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-library-item .bp-media-grid,
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-media-grid,
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-review-grid { grid-template-columns: minmax(0, 1fr); }
+
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab .bp-collab-videos {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 10px;
+	}
+
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab-videos > :first-child { grid-column: 1 / -1; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab-videos .bp-media-copy { padding: 11px 10px 13px; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab-videos .bp-play > span { width: 38px; height: 38px; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-hero-photo img { height: clamp(250px, 70vw, 420px); }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-footer-inner { flex-wrap: wrap; gap: 12px; padding-block: 20px; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-footer-links { gap: 15px; }
+
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-facts,
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-steps { grid-template-columns: minmax(0, 1fr); }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-facts > div + div { border-left: 0; border-top: 1px solid var(--bp-line); }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-hero .bp-detail-cover img { aspect-ratio: 4 / 3; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guide-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ==========================================================================
+   Camp & Guides Template Alignment (hopickleball.com layout & visual tokens)
+   ========================================================================== */
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-v2,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guides-v2,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-v2 {
+	--bp-ref-navy: #1E3A8A;
+	--bp-ref-navy-hover: #3963d5;
+	--bp-ref-text: #374151;
+	--bp-ref-muted: #4E505A;
+	--bp-ref-border: #E2E8F0;
+	--bp-ref-green: #36B45A;
+	--bp-ref-yellow: #FFDE01;
+	--bp-ref-orange: #FF852A;
+	--bp-ref-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+	--bp-ref-sans: "Overpass", Inter, "Helvetica Neue", Arial, sans-serif;
+	background: #ffffff;
+	color: var(--bp-ref-text);
+	font-family: var(--bp-ref-sans);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-v2 > .elementor-container,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guides-v2 > .elementor-container {
+	max-width: 1180px;
+}
+
+/* --- 3-Day Camp Product Page --- */
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-product {
+	padding-block: clamp(28px, 4vw, 48px) clamp(24px, 3.5vw, 42px);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-product > .elementor-container {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: clamp(28px, 4.5vw, 56px);
+	align-items: start;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-product > .elementor-container > .elementor-column {
+	width: 100%;
+	min-width: 0;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-v2 .bp-detail-breadcrumb {
+	margin-bottom: 14px;
+	font-family: var(--bp-ref-sans);
+	font-size: 0.92rem;
+	color: #6b7280;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-v2 .bp-detail-breadcrumb a {
+	color: #4b5563;
+	text-decoration: none;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-v2 .bp-detail-breadcrumb a:hover {
+	color: var(--bp-ref-navy);
+	text-decoration: underline;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-media {
+	position: relative;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-media img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 1 / 1;
+	object-fit: cover;
+	object-position: 50% 38%;
+	border-radius: 14px;
+	background: #dbe7f2;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-zoom {
+	position: absolute;
+	top: 12px;
+	left: 12px;
+	z-index: 2;
+	display: grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: 1px solid var(--bp-ref-border);
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.94);
+	color: var(--bp-ref-text);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+	cursor: pointer;
+	transition: background 0.18s ease, transform 0.18s ease;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-zoom:hover {
+	background: #ffffff;
+	transform: scale(1.05);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-zoom:focus-visible {
+	outline: 3px solid #6a91e5;
+	outline-offset: 2px;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-overview {
+	margin-top: clamp(24px, 3vw, 34px);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-v2 .bp-camp-section-heading.elementor-widget-heading .elementor-heading-title,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-overview h2,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-v2 .bp-camp-section-title {
+	margin: 0 0 12px;
+	color: #1f2937;
+	font-family: var(--bp-ref-serif);
+	font-size: clamp(2rem, 3.2vw, 2.75rem);
+	font-weight: 400;
+	letter-spacing: -0.01em;
+	line-height: 1.08;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-overview p {
+	font-size: 1.02rem;
+	line-height: 1.65;
+	color: var(--bp-ref-text);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-v2 .bp-camp-title.elementor-widget-heading .elementor-heading-title {
+	margin: 26px 0 14px;
+	color: var(--bp-ref-text);
+	font-family: var(--bp-ref-sans);
+	font-size: clamp(1.9rem, 3vw, 2.55rem);
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1.15;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-location {
+	display: inline-flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin-bottom: 18px;
+	color: var(--bp-ref-navy);
+	font-weight: 700;
+	font-size: 0.98rem;
+	line-height: 1.45;
+	text-decoration: none;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-location:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-location svg {
+	flex: none;
+	margin-top: 2px;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-price {
+	margin: 0 0 14px;
+	color: var(--bp-ref-text);
+	font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-subrate {
+	margin: 14px 0 6px;
+	text-align: center;
+	font-style: italic;
+	font-weight: 700;
+	font-size: 1rem;
+	color: var(--bp-ref-text);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-ready {
+	margin: 0 0 16px;
+	text-align: center;
+	font-style: italic;
+	font-size: 0.98rem;
+	color: var(--bp-ref-text);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-cta-wrap {
+	margin-bottom: 28px;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pill-cta {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 12px 26px;
+	border: 0;
+	border-radius: 9999px;
+	background: var(--bp-ref-navy);
+	color: #ffffff;
+	font-family: var(--bp-ref-sans);
+	font-size: 0.96rem;
+	font-weight: 700;
+	line-height: 1.4;
+	text-decoration: none;
+	transition: background 0.18s ease, transform 0.18s ease;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pill-cta:hover {
+	background: var(--bp-ref-navy-hover);
+	color: #ffffff;
+	transform: translateY(-1px);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-highlights {
+	margin: 0 0 28px;
+	padding-left: 20px;
+	font-size: 1rem;
+	line-height: 1.7;
+	color: var(--bp-ref-text);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-accordion {
+	margin-top: 8px;
+	border-top: 1px solid var(--bp-ref-border);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-accordion details {
+	border-bottom: 1px solid var(--bp-ref-border);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-accordion summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 15px 4px;
+	list-style: none;
+	cursor: pointer;
+	font-size: 0.92rem;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	color: #1f2937;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-accordion summary::-webkit-details-marker {
+	display: none;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-accordion summary::after {
+	content: "+";
+	flex: none;
+	font-size: 1.35rem;
+	font-weight: 400;
+	line-height: 1;
+	color: #1f2937;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-accordion details[open] > summary::after {
+	content: "−";
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-accordion details > div {
+	padding: 2px 4px 16px;
+	font-size: 0.96rem;
+	line-height: 1.65;
+	color: var(--bp-ref-text);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-accordion details > div ul {
+	margin: 0;
+	padding-left: 20px;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-accordion details > div li + li {
+	margin-top: 4px;
+}
+
+/* --- Daily Curriculum Pill Tabs --- */
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-curriculum-row {
+	padding-block: clamp(18px, 3vw, 32px) clamp(28px, 4vw, 44px);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px;
+	margin: 18px 0 24px;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-tabs button[role="tab"] {
+	min-width: 142px;
+	padding: 12px 26px;
+	border: 0;
+	border-radius: 9999px;
+	background: #f8f8f8;
+	color: var(--bp-ref-text);
+	font-family: var(--bp-ref-sans);
+	font-size: 0.98rem;
+	font-weight: 700;
+	cursor: pointer;
+	box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+	transition: background 0.18s ease, color 0.18s ease;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-tabs button[role="tab"][aria-selected="true"] {
+	background: var(--bp-ref-navy);
+	color: #ffffff;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-tabs button[role="tab"]:hover:not([aria-selected="true"]) {
+	background: #eef2ff;
+	color: var(--bp-ref-navy);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-tabs button[role="tab"]:focus-visible {
+	outline: 3px solid #6a91e5;
+	outline-offset: 2px;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-panel[hidden] {
+	display: none;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-panel h3 {
+	margin: 0 0 8px;
+	color: #1f2937;
+	font-family: var(--bp-ref-sans);
+	font-size: 1.32rem;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-panel .bp-camp-focus {
+	max-width: 820px;
+	margin: 0 0 18px;
+	font-style: italic;
+	font-size: 1.02rem;
+	line-height: 1.6;
+	color: var(--bp-ref-text);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-panel h4 {
+	margin: 16px 0 8px;
+	color: #1f2937;
+	font-family: var(--bp-ref-sans);
+	font-size: 1.04rem;
+	font-weight: 700;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-check-list {
+	margin: 0 0 10px;
+	padding: 0;
+	list-style: none;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-check-list li {
+	position: relative;
+	padding-left: 24px;
+	font-size: 1rem;
+	line-height: 1.65;
+	color: var(--bp-ref-text);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-check-list li::before {
+	content: "✓";
+	position: absolute;
+	left: 0;
+	top: 0;
+	font-weight: 800;
+	color: #1f2937;
+}
+
+/* --- Schedule Options Row --- */
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-options-row {
+	padding-block: clamp(16px, 2.5vw, 28px) clamp(44px, 6vw, 76px);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-options-lead {
+	margin: 0 0 14px;
+	font-size: 1.02rem;
+	color: var(--bp-ref-text);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-options-list {
+	margin: 0 0 24px;
+	padding-left: 22px;
+	font-size: 1rem;
+	line-height: 1.75;
+	color: var(--bp-ref-text);
+}
+
+/* --- Lightbox Modal --- */
+.bp-lightbox {
+	position: fixed;
+	inset: 0;
+	z-index: 99999;
+	display: grid;
+	place-items: center;
+	padding: 24px;
+	background: rgba(15, 23, 42, 0.88);
+}
+
+.bp-lightbox[hidden] {
+	display: none;
+}
+
+.bp-lightbox-img {
+	max-width: min(92vw, 980px);
+	max-height: 86vh;
+	border-radius: 12px;
+	box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+	object-fit: contain;
+}
+
+.bp-lightbox-close {
+	position: fixed;
+	top: 18px;
+	right: 22px;
+	display: grid;
+	place-items: center;
+	width: 42px;
+	height: 42px;
+	border: 1px solid rgba(255, 255, 255, 0.35);
+	border-radius: 50%;
+	background: rgba(15, 23, 42, 0.75);
+	color: #ffffff;
+	font-size: 1.6rem;
+	line-height: 1;
+	cursor: pointer;
+}
+
+/* --- Guides Page (hopickleball.com/guides/ template) --- */
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guides-hero {
+	padding-block: clamp(36px, 5vw, 64px) clamp(20px, 3vw, 32px);
+	text-align: center;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guides-hero .bp-guides-title.elementor-widget-heading .elementor-heading-title {
+	max-width: 820px;
+	margin-inline: auto;
+	color: var(--bp-ref-navy);
+	font-family: var(--bp-ref-serif);
+	font-size: clamp(2.4rem, 4.8vw, 3.85rem);
+	font-weight: 700;
+	letter-spacing: -0.015em;
+	line-height: 1.08;
+	text-wrap: balance;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guides-subtitle {
+	max-width: 720px;
+	margin: 18px auto 0;
+	color: var(--bp-ref-text);
+	font-family: var(--bp-ref-serif);
+	font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+	font-weight: 700;
+	line-height: 1.35;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guides-main {
+	padding-block: 10px clamp(52px, 7vw, 88px);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guides-main .bp-guide-filters {
+	justify-content: center;
+	gap: 14px;
+	margin-bottom: clamp(28px, 4vw, 42px);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guides-main .bp-guide-filters button {
+	padding: 10px 26px;
+	border: 1.5px solid var(--bp-ref-green);
+	border-radius: 9999px;
+	background: #ffffff;
+	color: var(--bp-ref-text);
+	font-family: var(--bp-ref-sans);
+	font-size: 0.96rem;
+	font-weight: 700;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+	transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guides-main .bp-guide-filters button[aria-pressed="true"],
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guides-main .bp-guide-filters button:hover {
+	border-color: var(--bp-ref-green);
+	background: var(--bp-ref-green);
+	color: #ffffff;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guides-split {
+	display: grid;
+	grid-template-columns: minmax(0, 1.85fr) minmax(280px, 1fr);
+	gap: clamp(20px, 2.6vw, 30px);
+	align-items: start;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guides-split .bp-guide-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(18px, 2.2vw, 26px);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guides-split .bp-guide-card {
+	display: flex;
+	flex-direction: column;
+	padding: 18px;
+	border: 0;
+	border-radius: 15px;
+	background: #ffffff;
+	box-shadow: 0 0 12px rgba(0, 0, 0, 0.09);
+	transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guides-split .bp-guide-card[hidden] {
+	display: none;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guides-split .bp-guide-card:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 8px 22px rgba(0, 0, 0, 0.11);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guides-split .bp-guide-thumb {
+	display: block;
+	overflow: hidden;
+	border-radius: 10px;
+	margin-bottom: 16px;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guides-split .bp-guide-card img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	object-position: center 28%;
+	border-radius: 10px;
+	background: #dbe7f2;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guides-split .bp-guide-card-copy {
+	padding: 0 2px 4px;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guides-split .bp-guide-card-copy h2 {
+	margin: 0 0 10px;
+	color: var(--bp-ref-text);
+	font-family: var(--bp-ref-sans);
+	font-size: clamp(1.22rem, 1.8vw, 1.48rem);
+	font-weight: 700;
+	line-height: 1.24;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guides-split .bp-guide-card-copy h2 a {
+	color: inherit;
+	text-decoration: none;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guides-split .bp-guide-card-copy h2 a:hover {
+	color: var(--bp-ref-navy);
+	text-decoration: underline;
+	text-underline-offset: 0.18em;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guides-split .bp-guide-card-copy p {
+	color: var(--bp-ref-muted);
+	font-size: 0.96rem;
+	line-height: 1.55;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guides-sidebar {
+	padding: 26px 22px;
+	border-radius: 15px;
+	background: #ffffff;
+	box-shadow: 0 0 12px rgba(0, 0, 0, 0.09);
+	text-align: center;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guides-sidebar h3 {
+	margin: 0 0 10px;
+	color: var(--bp-ref-text);
+	font-family: var(--bp-ref-serif);
+	font-size: 1.58rem;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guides-stars {
+	margin: 0 0 14px;
+	color: #f59e0b;
+	font-size: 1.15rem;
+	letter-spacing: 2px;
+	line-height: 1;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guides-sidebar-copy {
+	margin: 0 0 20px;
+	color: var(--bp-ref-muted);
+	font-size: 0.96rem;
+	line-height: 1.55;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guides-sidebar-actions {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 18px;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pill-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: min(100%, 250px);
+	padding: 12px 22px;
+	border-radius: 9999px;
+	font-family: var(--bp-ref-sans);
+	font-size: 0.94rem;
+	font-weight: 700;
+	line-height: 1.4;
+	text-decoration: none;
+	transition: filter 0.18s ease, transform 0.18s ease;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pill-btn:hover {
+	filter: brightness(0.95);
+	transform: translateY(-1px);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pill-yellow {
+	background: var(--bp-ref-yellow);
+	color: var(--bp-ref-navy);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pill-navy {
+	background: var(--bp-ref-navy);
+	color: #ffffff;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guides-trust {
+	margin: 0;
+	color: var(--bp-ref-text);
+	font-size: 0.85rem;
+	font-style: italic;
+	font-weight: 700;
+	line-height: 1.45;
+}
+
+@media (max-width: 1024px) {
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-product > .elementor-container,
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guides-split,
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guides-split .bp-guide-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-v2 .bp-camp-title.elementor-widget-heading .elementor-heading-title {
+		margin-top: 4px;
+	}
+}
+
+@media (max-width: 767px) {
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-tabs {
+		gap: 10px;
+	}
+
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-tabs button[role="tab"] {
+		min-width: 0;
+		flex: 1 1 auto;
+		padding: 10px 16px;
+	}
+}
+
+/* --- Guide Article Pages (hopickleball.com article layout) --- */
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-header {
+	padding-block: clamp(28px, 4vw, 48px) clamp(18px, 2.5vw, 28px);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-header > .elementor-container {
+	max-width: 1140px;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-v2 .bp-detail-breadcrumb {
+	margin-bottom: 14px;
+	font-family: var(--bp-ref-sans);
+	font-size: 0.92rem;
+	font-weight: 600;
+	color: var(--bp-ref-muted);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-v2 .bp-detail-breadcrumb a {
+	color: var(--bp-ref-muted);
+	text-decoration: none;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-v2 .bp-detail-breadcrumb a:hover {
+	color: var(--bp-ref-navy);
+	text-decoration: underline;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-v2 .bp-article-title.elementor-widget-heading .elementor-heading-title {
+	margin: 0 0 14px;
+	color: var(--bp-ref-text);
+	font-family: var(--bp-ref-sans);
+	font-size: clamp(1.95rem, 3.3vw, 2.6rem);
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1.18;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+	margin-bottom: 14px;
+	font-size: 0.88rem;
+	font-weight: 600;
+	color: var(--bp-ref-muted);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-meta-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-meta-avatar {
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	object-fit: cover;
+	object-position: 50% 20%;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-cat-pill {
+	display: inline-block;
+	padding: 6px 15px;
+	border-radius: 9999px;
+	background: #e9eff8;
+	color: var(--bp-ref-navy);
+	font-size: 0.86rem;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-body-row {
+	padding-block: 6px clamp(28px, 4vw, 44px);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-body-row > .elementor-container {
+	max-width: 878px;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-cover {
+	margin: 0 0 clamp(24px, 3.5vw, 36px);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-cover img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	object-position: 50% 34%;
+	border-radius: 10px;
+	background: #dbe7f2;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-prose {
+	font-family: var(--bp-ref-sans);
+	font-size: 1.08rem;
+	line-height: 1.72;
+	color: var(--bp-ref-text);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-prose p {
+	margin: 0 0 24px;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-prose h2 {
+	margin: 34px 0 14px;
+	color: var(--bp-ref-text);
+	font-family: var(--bp-ref-sans);
+	font-size: clamp(1.55rem, 2.4vw, 1.95rem);
+	font-weight: 700;
+	line-height: 1.24;
+	letter-spacing: -0.015em;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-prose h3 {
+	margin: 26px 0 10px;
+	color: var(--bp-ref-text);
+	font-family: var(--bp-ref-sans);
+	font-size: clamp(1.25rem, 1.9vw, 1.45rem);
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-prose h4 {
+	margin: 22px 0 10px;
+	color: var(--bp-ref-text);
+	font-family: var(--bp-ref-sans);
+	font-size: 1.12rem;
+	font-weight: 700;
+	line-height: 1.35;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-prose ul,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-prose ol {
+	margin: 0 0 24px;
+	padding-left: 24px;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-prose li + li {
+	margin-top: 8px;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-prose a {
+	color: var(--bp-ref-orange);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-prose a:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-inline-img {
+	margin: 14px 0 18px;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-inline-img img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: 10px;
+	background: #dbe7f2;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-video-9x16 {
+	width: min(100%, 420px);
+	margin: 16px auto 28px;
+	aspect-ratio: 9 / 16;
+	overflow: hidden;
+	border-radius: 12px;
+	background: #111827;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-video-9x16 iframe {
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-share-box {
+	margin: 34px 0 28px;
+	padding-top: 10px;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-share-box h4 {
+	margin: 0 0 14px;
+	color: var(--bp-ref-text);
+	font-family: var(--bp-ref-sans);
+	font-size: 1rem;
+	font-weight: 700;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-share-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-share-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 9px 16px;
+	border-radius: 9999px;
+	background: #334155;
+	color: #ffffff;
+	font-family: var(--bp-ref-sans);
+	font-size: 0.86rem;
+	font-weight: 700;
+	line-height: 1;
+	text-decoration: none;
+	transition: background 0.16s ease, transform 0.16s ease;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-share-btn:hover {
+	background: var(--bp-ref-navy);
+	color: #ffffff;
+	transform: translateY(-1px);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-author-box {
+	display: flex;
+	align-items: center;
+	gap: 22px;
+	max-width: 660px;
+	margin: 36px auto 10px;
+	padding: 18px 0;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-author-box img {
+	width: 100px;
+	height: 100px;
+	flex: none;
+	border-radius: 50%;
+	object-fit: cover;
+	object-position: 50% 20%;
+	background: #dbe7f2;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-author-box h4 {
+	margin: 0 0 6px;
+	color: var(--bp-ref-text);
+	font-family: var(--bp-ref-sans);
+	font-size: 1.05rem;
+	font-weight: 700;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-author-box p {
+	margin: 0;
+	color: var(--bp-ref-muted);
+	font-size: 0.96rem;
+	line-height: 1.55;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-cta {
+	padding-block: clamp(30px, 4.5vw, 52px) clamp(48px, 6.5vw, 80px);
+	text-align: center;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-cta > .elementor-container {
+	max-width: 820px;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-cta h2 {
+	margin: 0 0 14px;
+	color: #1f2937;
+	font-family: var(--bp-ref-serif);
+	font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+	font-weight: 400;
+	line-height: 1.1;
+	text-wrap: balance;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-cta h3 {
+	max-width: 680px;
+	margin: 0 auto 24px;
+	color: var(--bp-ref-text);
+	font-family: var(--bp-ref-sans);
+	font-size: clamp(1.05rem, 1.6vw, 1.24rem);
+	font-weight: 700;
+	line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-author-box {
+		flex-direction: column;
+		text-align: center;
+	}
+}
+
+/* Private Coaching landing page: reference-inspired, Boopickleball-specific content. */
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-root > .elementor-container { width: 100%; max-width: none; padding: 0; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-root .elementor-widget-wrap,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-root .elementor-widget:not(:last-child) { padding: 0; margin: 0; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-v2 {
+	--bp-pv-ink: #162d50; --bp-pv-blue: #204d95; --bp-pv-yellow: #ffe000; --bp-pv-pale: #f1f7fc; --bp-pv-line: #dbe5ef;
+	color: var(--bp-pv-ink); font: 400 16px/1.65 Inter, "Helvetica Neue", Arial, sans-serif; background: #fff;
+}
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-v2 * { box-sizing: border-box; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-v2 h1,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-v2 h2,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-v2 h3,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-v2 p { margin-top: 0; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-v2 h1,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-v2 h2 { color: var(--bp-pv-ink); font-family: Georgia, "Times New Roman", serif; letter-spacing: -.04em; line-height: 1.05; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-nav,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-footer { min-height: 75px; padding: 14px clamp(22px, 5vw, 70px); display: flex; align-items: center; justify-content: space-between; gap: 25px; background: #112d60; color: #fff; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-nav nav,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-footer nav { display: flex; align-items: center; gap: clamp(14px, 2.7vw, 35px); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-v2 a { color: inherit; text-decoration: none; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-v2 .bp-brand { font-size: 1.2rem; font-weight: 850; letter-spacing: -.05em; white-space: nowrap; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-nav nav a,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-footer nav a { color: #fff; font-size: .91rem; font-weight: 650; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-nav .bp-nav-cta { border: 1px solid #adc1e0; border-radius: 99px; padding: 8px 15px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-mobile { display: none; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(30px, 5vw, 72px); padding: clamp(55px, 8vw, 105px) clamp(22px, 7vw, 100px); background: linear-gradient(125deg, #f8fae8 0%, #eef5fb 54%, #d8ebf6 100%); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-hero-copy { max-width: 610px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-kicker { margin-bottom: 13px; color: var(--bp-pv-blue); font-size: .74rem; font-weight: 850; letter-spacing: .14em; line-height: 1.5; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-signature { margin-bottom: 11px; color: #334761; font-size: 1.06rem; font-weight: 700; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-hero h1 { margin-bottom: 16px; font-size: clamp(2.7rem, 5vw, 4.8rem); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-hero-lead { max-width: 550px; margin-bottom: 0; color: #435771; font-size: clamp(1.04rem, 1.5vw, 1.22rem); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 17px 23px; margin-top: 25px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-button { display: inline-flex; justify-content: center; align-items: center; min-height: 48px; padding: 11px 23px; border: 1px solid var(--bp-pv-yellow); border-radius: 100px; background: var(--bp-pv-yellow); color: #12376f !important; font-size: .96rem; font-weight: 800; transition: background .18s ease; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-button:hover { background: #f3d000; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-text-link,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-inline-link { color: var(--bp-pv-blue) !important; font-weight: 750; text-underline-offset: 4px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-trust { display: flex; flex-wrap: wrap; gap: 9px 20px; margin-top: 28px; color: #4c6076; font-size: .88rem; font-weight: 650; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-trust span::before { content: "✓"; margin-right: 7px; color: #35775e; font-weight: 900; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-hero-image { margin: 0; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-hero-image img { display: block; width: 100%; aspect-ratio: 1.15 / 1; object-fit: cover; object-position: 50% 40%; border-radius: 17px; box-shadow: 0 22px 55px #1e38531a; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-section-head { max-width: 760px; margin: 0 auto 35px; text-align: center; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-section-head h2,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-plateau h2,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-feature-band h2,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-location h2,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-booking h2 { margin-bottom: 13px; font-size: clamp(2rem, 4vw, 3.45rem); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-section-head > p:last-child { margin: 0; color: #53657b; font-size: 1.08rem; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-included,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-framework,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-packages,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-video,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-faq { padding: clamp(58px, 8vw, 100px) clamp(22px, 6.5vw, 92px); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-included { background: #f0f7fb; text-align: center; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-benefits { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); max-width: 1120px; margin: 0 auto 28px; gap: 16px; text-align: left; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-benefits article { padding: 26px; border: 1px solid #dce7f0; border-radius: 14px; background: #fff; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-icon { display: inline-grid; width: 41px; height: 41px; margin-bottom: 18px; place-items: center; border-radius: 50%; background: #e8f3c5; color: #214c77; font-size: .79rem; font-weight: 850; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-benefits h3,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package h3 { margin-bottom: 8px; color: #253a56; font-size: 1.19rem; font-weight: 800; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-benefits p { margin: 0; color: #53657b; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-button-light { margin-top: 8px; border-color: #ffe000; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-plateau { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: clamp(30px, 7vw, 100px); padding: clamp(60px, 8vw, 105px) clamp(22px, 8vw, 115px); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-body { color: #53657b; font-size: 1.05rem; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-plateau ul { margin: 20px 0; padding-left: 0; list-style: none; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-plateau li { margin-top: 11px; color: #344c68; font-weight: 700; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-plateau li::before { content: "✓"; display: inline-grid; width: 24px; height: 24px; margin-right: 10px; place-items: center; border-radius: 50%; background: #eaf3ca; color: #386443; font-size: .8rem; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-plateau-card { min-height: 270px; padding: 34px; display: flex; flex-direction: column; justify-content: end; border-radius: 17px; background: linear-gradient(145deg,#173969,#285c9b); color: white; box-shadow: 0 24px 55px #15335722; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-card-mark { margin-bottom: auto; color: #e4f4a3; font: 700 5.4rem/.9 Georgia,serif; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-plateau-card p { margin-bottom: 3px; color: #dceaff; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-plateau-card strong { font: 700 1.8rem/1.2 Georgia,serif; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-feature-band { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; align-items: center; padding: clamp(55px, 7vw, 90px) clamp(22px, 8vw, 115px); background: #132f61; color: #fff; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-feature-band h2 { color: #fff; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-feature-band > div:first-child > p:last-child { margin-bottom: 0; color: #d6e3f6; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-feature-band .bp-pv-kicker { color: #e6f2a7; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-feature-points > div { display: grid; grid-template-columns: 44px 1fr; gap: 15px; padding: 17px 0; border-bottom: 1px solid #ffffff30; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-feature-points > div:first-child { border-top: 1px solid #ffffff30; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-feature-points span { color: #e6f2a7; font-weight: 850; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-feature-points p { margin: 0; color: #dbe7f6; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-feature-points strong { color: #fff; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-video { background: #f2f6fb; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-video video { display: block; width: min(100%, 1050px); max-height: 620px; margin: auto; border-radius: 15px; background: #132f61; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); max-width: 1120px; margin: auto; gap: 15px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-steps article { padding: 28px; border: 1px solid var(--bp-pv-line); border-radius: 14px; background: #fff; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-steps article > span { color: var(--bp-pv-blue); font-size: .77rem; font-weight: 850; letter-spacing: .13em; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-steps h3 { margin: 14px 0 9px; color: #283c58; font-size: 1.24rem; font-weight: 800; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-steps p { margin: 0; color: #53657b; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-packages { background: #eff6fb; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(250px, .85fr); align-items: center; gap: 25px; max-width: 990px; margin: auto; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package { padding: clamp(24px,4vw,42px); border: 1px solid #d8e4ee; border-radius: 16px; background: #fff; box-shadow: 0 14px 35px #1637560e; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package-top { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 18px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package-tag { padding: 6px 10px; border-radius: 99px; background: #edf5d5; color: #405b27; font-size: .73rem; font-weight: 850; letter-spacing: .09em; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package-label { color: #53657b; font-weight: 650; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package h3 { margin-bottom: 9px; font-size: 1.55rem; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package-description { max-width: 580px; margin-bottom: 18px; color: #53657b; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-price { margin: 0; color: #203f7b; font-size: clamp(1.8rem,4vw,2.7rem); font-weight: 900; line-height: 1.2; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-price small { font-size: .57em; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-price-note { margin: 4px 0 17px; color: #63748a; font-size: .9rem; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package ul { margin: 0 0 22px; padding: 0; list-style: none; color: #42566e; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package li { margin-top: 9px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package li::before { content: "✓"; margin-right: 10px; color: #477145; font-weight: 850; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package-note { padding: 25px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package-note h3 { margin-bottom: 12px; color: #233955; font: 700 1.8rem/1.18 Georgia,serif; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package-note > p:not(.bp-pv-kicker) { color: #53657b; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-location { display: grid; grid-template-columns: minmax(180px,.5fr) 1.5fr; align-items: center; gap: clamp(25px,7vw,85px); padding: clamp(55px,7vw,85px) clamp(24px,9vw,125px); background: linear-gradient(120deg,#f8fbe8,#edf5fa); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-location-mark { display: grid; place-content: center; min-height: 180px; border: 1px solid #d7e4ed; border-radius: 50%; background: #fff; color: #234c84; text-align: center; font: 800 1.06rem/1.6 Inter,Arial,sans-serif; letter-spacing: .1em; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-location-mark span { color: #697b8e; font-size: .75rem; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-location h2 { margin-bottom: 11px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-location > div:last-child > p:not(.bp-pv-kicker) { max-width: 690px; color: #53657b; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-faq { background: #fff; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-faq-list { max-width: 880px; margin: auto; border-top: 1px solid var(--bp-pv-line); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-faq-list details { border-bottom: 1px solid var(--bp-pv-line); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-faq-list summary { position: relative; padding: 20px 38px 20px 0; color: #263b56; font-size: 1.05rem; font-weight: 750; cursor: pointer; list-style: none; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-faq-list summary::-webkit-details-marker { display: none; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-faq-list summary::after { content: "+"; position: absolute; top: 17px; right: 5px; color: var(--bp-pv-blue); font-size: 1.4rem; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-faq-list details[open] summary::after { content: "−"; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-faq-list details p { max-width: 760px; margin: -2px 0 20px; color: #53657b; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-booking { padding: clamp(48px,7vw,82px) 22px; background: #edf4fb; text-align: center; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-booking > p:not(.bp-pv-kicker) { max-width: 690px; margin: 0 auto 22px; color: #53657b; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-footer { min-height: 82px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-v2 a:focus-visible,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-v2 summary:focus-visible { outline: 3px solid #4f79c7; outline-offset: 4px; }
+@media (max-width: 800px) {
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-nav nav { gap: 12px; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-nav nav a { font-size: .8rem; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-hero { gap: 26px; padding-inline: 28px; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-benefits,
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-steps { grid-template-columns: 1fr; max-width: 620px; }
+}
+@media (max-width: 600px) {
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-nav { min-height: 65px; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-nav nav { display: none; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-mobile { position: relative; display: block; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-mobile summary { padding: 7px 12px; border: 1px solid #adc1e0; border-radius: 99px; color: white; font-weight: 700; list-style: none; cursor: pointer; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-mobile summary::-webkit-details-marker { display: none; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-mobile > div { position: absolute; z-index: 5; top: 45px; right: 0; display: grid; min-width: 220px; gap: 0; padding: 9px; border: 1px solid #d7e1ef; border-radius: 12px; background: white; box-shadow: 0 15px 35px #06183130; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-mobile > div a { padding: 10px 12px; color: #1a365f; font-weight: 650; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-hero,
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-plateau,
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-feature-band,
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-location,
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package-grid { grid-template-columns: 1fr; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-hero { padding: 42px 22px 30px; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-hero-image { grid-row: 1; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-hero-image img { aspect-ratio: 1.25 / 1; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-hero h1 { font-size: clamp(2.55rem,11vw,3.6rem); }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-plateau-card { min-height: 220px; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-location-mark { width: 165px; min-height: 165px; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-footer { align-items: flex-start; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-footer nav { align-items: flex-end; flex-direction: column; gap: 5px; }
+}
+
+/* Three coaching packages, matching the supplied package-card reference. */
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: clamp(15px, 2.5vw, 30px); max-width: 1300px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package { display: flex; flex-direction: column; align-items: center; min-width: 0; min-height: 680px; padding: clamp(22px, 2.5vw, 32px) clamp(17px, 2vw, 27px); border: 0; border-radius: 23px; text-align: center; box-shadow: none; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package-quick { background: linear-gradient(180deg, #f7f6cf 0%, #e3e7f7 100%); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package-popular { background: linear-gradient(180deg, #e8f8f9 0%, #fbf0f5 100%); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package-value { background: linear-gradient(180deg, #f6f6d1 0%, #e1e6f7 100%); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package .bp-pv-package-tag { display: inline-flex; align-items: center; justify-content: center; min-width: 130px; margin-bottom: 25px; padding: 5px 17px; border-radius: 99px; background: #3767df; color: white; font-size: .8rem; letter-spacing: .02em; box-shadow: 0 2px 5px #102b5120; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package-popular .bp-pv-package-tag { background: #213f9b; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package-value .bp-pv-package-tag { background: #38b942; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package h3 { margin: 0 0 20px; color: #354255; font-size: clamp(1.16rem, 1.65vw, 1.42rem); line-height: 1.25; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package h4 { margin: 0 0 24px; color: #354255; font-size: 1.32rem; font-weight: 800; line-height: 1.25; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package .bp-pv-package-description { display: flex; align-items: center; justify-content: center; min-height: 54px; margin: 0 0 23px; color: #34445a; font-size: .9rem; font-weight: 650; line-height: 1.35; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package .bp-pv-price { margin: 0; color: #24489b; font-size: clamp(1.75rem, 2.5vw, 2.45rem); font-weight: 850; letter-spacing: .015em; line-height: 1.22; white-space: nowrap; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package .bp-pv-price-note { margin: 5px 0 25px; color: #354255; font-size: 1.02rem; font-weight: 700; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package .bp-pv-button { min-width: 155px; margin: 0 auto 12px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package ul { width: 100%; margin: 0; padding: 0; list-style: none; text-align: left; color: #354255; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package li { display: flex; align-items: center; gap: 10px; margin: 0; padding: 7px 0; border-bottom: 1px solid #465a6e24; line-height: 1.45; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package li:last-child { border-bottom: 0; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package li::before { content: "✓"; display: inline-grid; flex: 0 0 16px; width: 16px; height: 16px; margin: 0; place-items: center; border-radius: 50%; background: #37b849; color: #fff; font-size: .68rem; font-weight: 900; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package-footnote { max-width: 1300px; margin: 15px auto 0; color: #52647a; font-size: .88rem; }
+@media (max-width: 900px) {
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package-grid { grid-template-columns: 1fr; max-width: 570px; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package { min-height: 0; padding: 28px; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package .bp-pv-package-description { min-height: 0; }
+}
+
+/* Clear visual frames help distinguish the three coaching package cards. */
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package-quick { border: 2px solid #d8dba7; box-shadow: 0 8px 22px #35456012; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package-popular { border: 2px solid #7894dc; box-shadow: 0 10px 26px #213f9b20; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package-value { border: 2px solid #a7d7a6; box-shadow: 0 8px 22px #35456012; }
+
+/* Keep package prices within each card at narrow viewport widths. */
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package .bp-pv-price {
+	font-size: clamp(1.05rem, 2.2vw, 1.8rem);
+	letter-spacing: 0;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+@media (max-width: 900px) {
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package .bp-pv-price {
+		font-size: clamp(1.15rem, 5vw, 1.9rem);
+	}
+}
+
+/* Review image gallery slider. */
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-gallery-slider { max-width: 1120px; margin: 0 auto; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-gallery-track { display: flex; gap: 14px; overflow-x: auto; padding: 2px 2px 8px; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-gallery-track::-webkit-scrollbar { display: none; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-gallery-slide { display: block; flex: 0 0 calc((100% - 28px) / 3); min-width: 0; overflow: hidden; padding: 10px; border: 1px solid #dce6f0; border-radius: 13px; background: #fff; scroll-snap-align: start; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-gallery-slide img { display: block; width: 100%; height: clamp(185px, 22vw, 260px); border-radius: 7px; object-fit: cover; object-position: center top; background: #e7edf5; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-gallery-slide:hover { border-color: #8da9d9; box-shadow: 0 8px 22px #17376416; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-gallery-controls { display: flex; align-items: center; justify-content: center; gap: 17px; margin-top: 16px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-gallery-arrow { display: inline-grid; width: 40px; height: 40px; place-items: center; border: 1px solid #d7e2ef; border-radius: 50%; background: #fff; color: #183b74; font-size: 1.15rem; cursor: pointer; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-gallery-arrow:hover { background: #eaf1fb; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-gallery-dots { display: flex; align-items: center; gap: 7px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-gallery-dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: #bdcadd; cursor: pointer; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-gallery-dots button[aria-current="true"] { width: 22px; border-radius: 99px; background: #24539b; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-gallery-slider :focus-visible { outline: 3px solid #6a91e5; outline-offset: 3px; }
+@media (max-width: 767px) {
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-gallery-slide { flex-basis: min(84%, 420px); }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-gallery-slide img { height: 250px; }
+}
+
+/* Text-based review cards modeled on the supplied Google review widget example. */
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) #reviews { background: #fff; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-reviews { max-width: 1240px; margin: 0 auto; color: #394455; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-reviews-heading { margin: 0 auto 38px; text-align: center; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-kicker { margin: 0 0 22px; color: #394455; font-size: 1.1rem; font-weight: 750; letter-spacing: .02em; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-reviews-heading h2 { margin: 0 0 18px; color: #101010; font: 500 clamp(2.2rem, 4.5vw, 3.6rem)/1.08 Georgia, "Times New Roman", serif; letter-spacing: -.05em; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-reviews-heading > p:last-child { margin: 0; color: #4f5c6f; font-size: 1.04rem; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-review-layout { display: grid; grid-template-columns: 205px minmax(0,1fr); align-items: center; gap: 22px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-summary { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 16px 8px; text-align: center; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-summary-label { color: #171717; font-size: 1rem; font-weight: 850; letter-spacing: .09em; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-summary > strong { color: #283d69; font-size: 1.38rem; letter-spacing: .06em; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-summary-stars,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-stars { color: #f5ad00; letter-spacing: .05em; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-summary-stars { font-size: 1.8rem; line-height: 1.1; white-space: nowrap; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-summary small { color: #596779; font-size: .78rem; line-height: 1.4; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-wordmark { margin-top: 4px; color: #596779; font-size: 1.05rem; font-weight: 650; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-wordmark b { background: linear-gradient(90deg,#4285f4 0 25%,#ea4335 25% 48%,#fbbc05 48% 70%,#4285f4 70% 82%,#34a853 82%); background-clip: text; color: transparent; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-review-layout .bp-gallery-slider { min-width: 0; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-review-layout .bp-gallery-track { gap: 14px; padding: 2px 2px 7px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-review-layout .bp-gallery-slide { display: flex; flex: 0 0 calc((100% - 28px) / 3); flex-direction: column; min-height: 234px; padding: 17px 16px; border: 0; border-radius: 13px; background: #f4f4f5; color: #15191f; scroll-snap-align: start; box-shadow: none; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-review-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-avatar { display: grid; flex: 0 0 38px; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: #135c51; color: #fff; font-size: 1.05rem; font-weight: 700; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-review-card:nth-child(2n) .bp-google-avatar { background: #b72562; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-reviewer { display: flex; flex: 1; flex-direction: column; min-width: 0; line-height: 1.3; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-reviewer strong { overflow: hidden; color: #17191d; font-size: .88rem; text-overflow: ellipsis; white-space: nowrap; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-reviewer small { margin-top: 3px; color: #777; font-size: .72rem; line-height: 1.3; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-mark { color: #4285f4; font: 850 1.25rem/1 Arial,sans-serif; text-shadow: 1px 0 #34a853,-1px 1px #ea4335; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-stars { margin: 12px 0 8px; font-size: 1.12rem; line-height: 1.15; white-space: nowrap; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-stars span { color: #4285f4; font-size: .9rem; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-review-card blockquote { display: -webkit-box; overflow: hidden; margin: 0; color: #1d2127; font-size: .9rem; line-height: 1.55; -webkit-box-orient: vertical; -webkit-line-clamp: 5; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-review-layout .bp-gallery-controls { margin-top: 12px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-review-layout .bp-gallery-arrow { width: 36px; height: 36px; background: #f5f6f8; }
+@media (max-width: 850px) {
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-review-layout { grid-template-columns: 1fr; gap: 12px; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-summary { padding: 0; }
+}
+@media (max-width: 767px) {
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-review-layout .bp-gallery-slide { flex-basis: min(84%, 380px); min-height: 220px; }
+}
+
+/* Student testimonial carousel inspired by the reference site's Quality & Trust section. */
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-testimonials { background: linear-gradient(180deg, #fbfae5 0%, #e6f0eb 56%, #dcebed 100%); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-testimonials { max-width: 1240px; margin: 0 auto; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-heading { max-width: 840px; margin: 0 auto clamp(35px,5vw,60px); text-align: center; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-eyebrow { margin: 0 0 25px; color: #3c4655; font-size: 1.12rem; font-weight: 750; letter-spacing: .02em; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-heading h2 { margin: 0 0 20px; color: #111; font: 500 clamp(2.4rem,5vw,3.8rem)/1.06 Georgia, "Times New Roman", serif; letter-spacing: -.045em; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-heading > p:last-child { margin: 0; color: #4c5869; font-size: 1rem; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-slider { max-width: 1140px; margin: 0 auto; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-slider .bp-gallery-track { gap: 24px; padding: 2px 4px 12px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-slider .bp-student-card { display: flex; flex: 0 0 calc((100% - 48px) / 3); flex-direction: column; align-items: center; min-height: 470px; padding: 0 12px 18px; overflow: visible; border: 0; border-radius: 16px; background: transparent; text-align: center; box-shadow: none; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-copy { display: -webkit-box; min-height: 174px; overflow: hidden; margin: 0 0 20px; color: #3b4658; font-size: .97rem; line-height: 1.58; -webkit-box-orient: vertical; -webkit-line-clamp: 7; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-card img { display: block; width: min(100%, 230px); height: 205px; margin: 0 auto 20px; border: 0; border-radius: 12px; object-fit: cover; object-position: center 40%; background: #d9e2eb; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-person { display: flex; flex-direction: column; gap: 3px; color: #3c485b; font-size: .9rem; line-height: 1.4; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-person strong { font-weight: 800; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-person span { color: #59677a; font-size: .84rem; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-slider .bp-gallery-controls { justify-content: center; margin-top: 10px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-slider .bp-gallery-arrow { border-color: transparent; background: transparent; color: #214b91; font-size: 1.35rem; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-slider .bp-gallery-arrow:hover { background: #ffffff88; }
+@media (max-width: 767px) {
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-slider .bp-student-card { flex-basis: min(88%, 410px); min-height: 0; padding-inline: 8px; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-copy { min-height: 145px; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-card img { height: 235px; }
+}
+
+/* Fit the full supplied testimonial copy and keep arrows at the carousel edges. */
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-slider { position: relative; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-slider .bp-gallery-controls { position: absolute; z-index: 2; top: 43%; right: -36px; left: -36px; display: flex; justify-content: space-between; margin: 0; pointer-events: none; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-slider .bp-gallery-arrow { width: 34px; height: 42px; pointer-events: auto; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-slider .bp-student-card { min-height: 575px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-slider .bp-student-copy { display: block; min-height: 275px; overflow: visible; -webkit-line-clamp: unset; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-slider .bp-student-card img { width: min(100%, 205px); height: 205px; margin-bottom: 18px; }
+@media (max-width: 767px) {
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-slider .bp-gallery-controls { top: 39%; right: -11px; left: -11px; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-slider .bp-student-card { min-height: 0; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-slider .bp-student-copy { min-height: 0; margin-bottom: 18px; }
+}
+
+/* Let’s Connect contact cards. */
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) #contact { background: #fff; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect { max-width: 1240px; margin: 0 auto; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-heading { margin: 0 auto 42px; text-align: center; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-heading h2 { margin: 0 0 24px; color: #101010; font: 500 clamp(2.5rem,5vw,3.7rem)/1.06 Georgia,"Times New Roman",serif; letter-spacing: -.045em; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-heading p { margin: 0; color: #3c4655; font-size: clamp(1.05rem,1.8vw,1.3rem); font-weight: 750; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-panel { padding: clamp(18px,2.5vw,30px); border-radius: 25px; background: linear-gradient(155deg,#e7f9fa 0%,#f1f4f7 53%,#fbf0f5 100%); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-card { display: flex; flex-direction: column; align-items: flex-start; min-height: 305px; padding: 23px 21px 20px; border-radius: 23px; background: #fff; text-align: left; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-icon { display: block; width: 43px; height: 43px; margin: 0 auto 29px; fill: #374253; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-card h3 { margin: 0 0 28px; color: #3a4557; font: 750 1.12rem/1.3 Inter,"Helvetica Neue",Arial,sans-serif; letter-spacing: 0; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-card p { flex: 1; margin: 0 0 20px; color: #3d495b; font-size: 1rem; line-height: 1.55; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; align-self: center; min-width: 150px; padding: 10px 20px; border-radius: 99px; background: #ffe000; color: #12376f !important; font-size: .96rem; font-weight: 800; text-align: center; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-button:hover { background: #f3d000; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-button:focus-visible { outline: 3px solid #6a91e5; outline-offset: 4px; }
+@media (max-width: 767px) {
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-heading { margin-bottom: 28px; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-heading h2 { margin-bottom: 14px; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-panel { padding: 15px; border-radius: 20px; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-cards { grid-template-columns: 1fr; gap: 14px; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-card { min-height: 270px; padding: 21px; }
+}
+
+/* On phones, show exactly one complete testimonial and let its photo fill the text width. */
+@media (max-width: 767px) {
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-slider .bp-gallery-track {
+		gap: 0;
+		padding-inline: 0;
+		scroll-padding-inline: 0;
+	}
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-slider .bp-student-card {
+		flex-basis: 100%;
+		min-width: 0;
+	}
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-slider .bp-student-card img {
+		width: 100%;
+		max-width: none;
+		height: auto;
+		aspect-ratio: 1.35 / 1;
+		object-fit: cover;
+	}
+}
+
+/* Keep testimonial navigation controls circular in every interaction state. */
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-slider .bp-gallery-arrow,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-slider .bp-gallery-arrow:hover,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-slider .bp-gallery-arrow:focus,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-slider .bp-gallery-arrow:focus-visible,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-slider .bp-gallery-arrow:active {
+	width: 42px;
+	height: 42px;
+	min-width: 42px;
+	min-height: 42px;
+	padding: 0;
+	border-radius: 50%;
+	aspect-ratio: 1 / 1;
+}
+
+/* Meet Coach Bo: profile tabs and match-play video highlights. */
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-v2-section > .elementor-container { max-width: 1240px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-v2 { width: 100%; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-v2-heading { margin: 0 0 clamp(32px,5vw,58px); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-v2-heading h2 { margin: 0; color: #101010; font: 500 clamp(2.4rem,4.6vw,3.55rem)/1.05 Georgia,"Times New Roman",serif; letter-spacing: -.045em; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-v2-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; gap: clamp(20px,2.5vw,30px); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-profile,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-precision { min-width: 0; padding: clamp(22px,3vw,34px); border-radius: 22px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-profile { background: linear-gradient(165deg,#f8f5cb 0%,#eef0e7 52%,#e1e5f5 100%); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-precision { background: linear-gradient(165deg,#e6f8fa 0%,#edf4f7 55%,#fbf0f5 100%); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-profile > h3,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-precision > h3 { margin: 0 0 26px; color: #3b4657; font: 750 clamp(1.03rem,1.5vw,1.22rem)/1.35 Inter,"Helvetica Neue",Arial,sans-serif; letter-spacing: .015em; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 11px; margin-bottom: clamp(28px,4vw,43px); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-tabs button { min-width: 0; min-height: 42px; padding: 8px 12px; border: 1px solid #e3e5eb; border-radius: 99px; background: #fff; color: #354052; font: 700 .9rem/1.2 Inter,"Helvetica Neue",Arial,sans-serif; box-shadow: 0 3px 8px #0d21320d; cursor: pointer; transition: background .18s ease,color .18s ease,box-shadow .18s ease; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-tabs button[aria-selected="true"] { border-color: #234697; background: #234697; color: #fff; box-shadow: 0 4px 10px #2346972b; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-tabs button:hover { border-color: #234697; border-radius: 99px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-tabs button[aria-selected="true"]:hover { background: #1d3d87; color: #fff; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-tabs button:focus-visible { border-radius: 99px; outline: 3px solid #7591d0; outline-offset: 3px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-panel[hidden] { display: none !important; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-panel h4 { margin: 0 0 14px; color: #3b4657; font-size: .98rem; font-weight: 800; line-height: 1.35; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-panel p { margin: 0 0 17px; color: #46546a; font-size: .92rem; line-height: 1.62; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-panel img { display: block; width: 100%; height: clamp(220px,25vw,310px); border-radius: 12px; object-fit: cover; object-position: center 40%; background: #dbe4ed; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) #bp-about-panel-player img { object-position: center 38%; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) #bp-about-panel-organizer img { object-position: center 47%; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-precision > h3 { margin-bottom: 28px; text-align: center; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-video-card + .bp-about-video-card { margin-top: 24px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-video-card > p { margin: 0 0 14px; color: #455369; font-size: .8rem; font-weight: 700; text-align: center; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-video-card .bp-play { overflow: hidden; border-radius: 12px; aspect-ratio: 16 / 9; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-video-card .bp-play img { display: block; width: 100%; height: 100%; object-fit: cover; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-video-card .bp-play > span { width: 48px; height: 36px; border-radius: 11px; background: #e62117; color: #fff; font-size: .9rem; box-shadow: none; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-video-card .bp-play:hover > span { background: #c91d14; }
+@media (max-width: 767px) {
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-v2-grid { grid-template-columns: minmax(0,1fr); }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-profile,
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-precision { padding: 22px; border-radius: 19px; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-profile > h3,
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-precision > h3 { margin-bottom: 22px; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-tabs { gap: 7px; margin-bottom: 28px; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-tabs button { padding-inline: 7px; font-size: .82rem; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-panel img { height: auto; aspect-ratio: 4 / 3; }
+}
+
+/* Homepage FAQ accordion. */
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-section { background: #f2f6fb; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq { max-width: 1020px; margin: 0 auto; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-heading { max-width: 760px; margin: 0 auto clamp(32px,5vw,52px); text-align: center; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-kicker { margin: 0 0 12px; color: var(--bp-blue); font-size: .78rem; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-heading h2 { margin: 0 0 13px; color: var(--bp-ink); font: 700 clamp(2rem,4vw,3.35rem)/1.08 var(--bp-serif); letter-spacing: -.04em; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-heading > p:last-child { margin: 0; color: var(--bp-muted); font-size: 1.03rem; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-group + .bp-home-faq-group { margin-top: 32px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-group > h3 { margin: 0 0 12px; color: var(--bp-ink); font: 750 1.02rem/1.4 Inter,"Helvetica Neue",Arial,sans-serif; letter-spacing: .01em; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-list { border-top: 1px solid #d4dfeb; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-list details { border-bottom: 1px solid #d4dfeb; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-list summary { display: flex; min-height: 62px; align-items: center; justify-content: space-between; gap: 18px; padding: 13px 4px; color: #243853; font-size: .98rem; font-weight: 750; line-height: 1.4; list-style: none; cursor: pointer; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-list summary::-webkit-details-marker { display: none; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-list summary::after { content: "+"; display: grid; flex: 0 0 30px; width: 30px; height: 30px; place-items: center; border-radius: 50%; background: #e2eaf5; color: var(--bp-navy); font-size: 1.15rem; font-weight: 500; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-list details[open] summary::after { content: "−"; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-list details > p { max-width: 850px; margin: 0; padding: 0 46px 20px 4px; color: #53657b; font-size: .95rem; line-height: 1.6; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-list summary:focus-visible { outline: 3px solid #6a91e5; outline-offset: 3px; border-radius: 5px; }
+@media (max-width: 767px) {
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-list summary { min-height: 57px; font-size: .94rem; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-list details > p { padding-right: 8px; }
+}
+
+/* Minimal FAQ layout matching the reference: centered headings, plain question rows. */
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-section { background: #fff; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq { max-width: 980px; margin: 0 auto; color: #364255; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-heading { max-width: none; margin: 0 auto clamp(68px,8vw,92px); text-align: center; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-kicker { display: none; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-heading h2 { margin: 0; color: #080808; font: 500 clamp(2.4rem,4.5vw,3.65rem)/1.08 Georgia,"Times New Roman",serif; letter-spacing: -.045em; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-group + .bp-home-faq-group { margin-top: 46px; padding-top: 40px; border-top: 1px solid #eee9e9; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-group > h3 { margin: 0 0 50px; color: #111; font: 750 1.02rem/1.4 Inter,"Helvetica Neue",Arial,sans-serif; letter-spacing: .015em; text-align: center; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-list { max-width: 900px; margin: 0 auto; border: 0; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-list details { margin: 0 0 14px; border: 0; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-list summary { display: block; min-height: 0; padding: 8px 30px; color: #3c4657; font-size: .96rem; font-weight: 700; line-height: 1.5; list-style: none; cursor: pointer; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-list summary::-webkit-details-marker { display: none; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-list summary::after { content: none; display: none; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-list summary:hover { color: #1f4f96; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-list details > p { max-width: 820px; margin: 0 30px; padding: 3px 0 9px; color: #617084; font-size: .92rem; line-height: 1.6; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-list summary:focus-visible { outline: 2px solid #6a91e5; outline-offset: 2px; border-radius: 3px; }
+@media (max-width: 767px) {
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-heading { margin-bottom: 54px; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-group > h3 { margin-bottom: 32px; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-group + .bp-home-faq-group { margin-top: 34px; padding-top: 30px; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-list summary { padding-inline: 12px; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-list details > p { margin-inline: 12px; }
+}
