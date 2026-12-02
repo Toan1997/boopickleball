@@ -10,17 +10,22 @@ Template: becca
 */
 
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) {
-	--bp-ink: #13284b;
-	--bp-navy: #112e62;
-	--bp-blue: #2059a4;
-	--bp-muted: #485b73;
-	--bp-paper: #f3f7fc;
-	--bp-line: #dce6f0;
-	--bp-lime: #e4f4a3;
+	--bp-ink: #7a1835;
+	--bp-cherry: #7a1835;
+	--bp-cherry-hover: #5d1028;
+	--bp-yellow: #f8f5f2;
+	--bp-surface-gradient: linear-gradient(180deg, #f8f5f2 0%, #f7f4f2 58%, #f2eeeb 100%);
+	--bp-card-surface: #fff;
+	--bp-navy: var(--bp-cherry);
+	--bp-blue: var(--bp-cherry);
+	--bp-muted: #674650;
+	--bp-paper: var(--bp-yellow);
+	--bp-line: #e8dfdc;
+	--bp-lime: #f8f5f2;
 	--bp-serif: Georgia, "Times New Roman", serif;
 	--bp-inset: clamp(20px, 5vw, 60px);
 	--bp-space: clamp(54px, 8vw, 106px);
-	background: #ffffff;
+	background: #f8f5f2;
 	color: var(--bp-ink);
 	font-family: Inter, "Helvetica Neue", Arial, sans-serif;
 	line-height: 1.6;
@@ -57,8 +62,14 @@ Template: becca
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-row video:focus-visible { outline: 3px solid #6a91e5; outline-offset: 4px; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) [id] { scroll-margin-top: 32px; }
 
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-header,
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-footer { background: var(--bp-navy); color: #fff; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-header {
+	position: relative;
+	z-index: 20;
+	margin-bottom: -76px;
+	background: transparent;
+	color: var(--bp-cherry);
+}
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-footer { background: var(--bp-cherry); color: #fff; }
 
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-nav,
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-footer-inner {
@@ -110,15 +121,34 @@ Template: becca
 
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-nav-links .bp-nav-cta {
 	padding: 8px 15px;
-	border: 1px solid #8ca6ce;
+	border: 1px solid currentColor;
 	border-radius: 100px;
+	background: #f8f5f24d;
 }
 
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-mobile-nav { display: none; }
 
+@media (min-width: 768px) and (max-width: 860px) {
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-nav,
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-nav { min-height: 65px; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-header { margin-bottom: -65px; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-nav-links,
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-nav nav { display: none; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-mobile-nav,
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-mobile { position: relative; display: block; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-mobile-nav > summary,
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-mobile summary { padding: 7px 12px; border: 1px solid currentColor; border-radius: 99px; background: #f8f5f24d; color: var(--bp-cherry); font-size: .95rem; font-weight: 700; list-style: none; cursor: pointer; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-mobile-nav > summary::-webkit-details-marker,
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-mobile summary::-webkit-details-marker { display: none; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-mobile-nav > div,
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-mobile > div { position: absolute; z-index: 5; top: 45px; right: 0; display: grid; min-width: 220px; gap: 0; padding: 9px; border: 1px solid #d7e1ef; border-radius: 12px; background: #fff; box-shadow: 0 15px 35px #06183130; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-mobile-nav > div a,
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-mobile > div a { padding: 10px 12px; color: var(--bp-cherry); font-size: .92rem; font-weight: 650; }
+}
+
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-row.bp-hero {
-	background: linear-gradient(180deg, #fbfbe5 0%, #d4e8ff 100%);
-	padding-block: clamp(38px, 4.5vw, 68px) clamp(34px, 4.5vw, 65px);
+	background: linear-gradient(180deg, #f8f5f2 0%, #f8f5f2 100%);
+	padding-block: clamp(112px, 11vw, 146px) clamp(34px, 4.5vw, 65px);
 	text-align: center;
 }
 
@@ -165,16 +195,16 @@ Template: becca
 	align-items: center;
 	justify-content: center;
 	padding: 11px 19px;
-	border: 1px solid var(--bp-navy);
+	border: 1px solid var(--bp-cherry);
 	border-radius: 8px;
-	background: var(--bp-navy);
+	background: var(--bp-cherry);
 	color: #fff;
 	font-size: .95rem;
 	font-weight: 750;
 	line-height: 1.5;
 }
 
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-action:hover { background: #24559c; border-color: #24559c; color: #fff; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-action:hover { background: var(--bp-cherry-hover); border-color: var(--bp-cherry-hover); color: #fff; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-action.bp-secondary { background: transparent; color: var(--bp-navy); }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-action.bp-secondary:hover { background: #ffffff7d; }
 
@@ -221,21 +251,29 @@ Template: becca
 
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-split > .elementor-container > .elementor-column { width: 100%; min-width: 0; }
 
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab .bp-media-item { background: #173967; border-color: #426095; color: #fff; }
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab .bp-media-item .bp-media-copy p { color: #deebff; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab { background: linear-gradient(180deg, #f8f5f2 0%, #f7f4f2 56%, #f2eeeb 100%); color: var(--bp-cherry); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab.bp-dark .elementor-element.elementor-widget-heading .elementor-heading-title,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab .bp-kicker { color: var(--bp-cherry); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab .bp-intro { color: var(--bp-muted); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab .bp-media-item { background: #ffffff; border-color: #e8dfdc; color: var(--bp-cherry); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab .bp-media-item .bp-media-copy p { color: #674650; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab .bp-play { background: #f8f5f2; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab .bp-play > span { background: #7a1835e5; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab .bp-play:hover > span,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab .bp-play:focus-visible > span { background: #5d1028; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab-videos { margin-top: 27px; }
 
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab-gallery {
 	margin-top: clamp(24px, 3.8vw, 42px);
 	padding: clamp(14px, 2.7vw, 28px);
-	border: 1px solid #406294;
+	border: 1px solid #e8dfdc;
 	border-radius: 15px;
-	background: #173867;
+	background: #f8f5f2a6;
 }
 
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab-gallery h3 {
 	margin: 0 0 15px;
-	color: #fff;
+	color: #7a1835;
 	font-family: inherit;
 	font-size: clamp(1.15rem, 2vw, 1.5rem);
 	font-weight: 750;
@@ -253,7 +291,7 @@ Template: becca
 	overflow: hidden;
 	aspect-ratio: 1;
 	border-radius: 8px;
-	background: #1f4478;
+	background: #f8f5f2;
 }
 
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab-photo img {
@@ -263,7 +301,7 @@ Template: becca
 	object-fit: cover;
 }
 
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab-photo:hover { outline: 2px solid #a4c4f6; outline-offset: 2px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab-photo:hover { outline: 2px solid #7a1835; outline-offset: 2px; }
 
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-programs > .elementor-container {
 	width: min(calc(100% - 2 * var(--bp-inset)), 1120px);
@@ -333,13 +371,13 @@ Template: becca
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-program-card .bp-actions { justify-content: flex-end; margin-top: 20px; }
 
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-program-card .bp-action {
-	border-color: #ffe000;
+	border-color: var(--bp-cherry);
 	border-radius: 100px;
-	background: #ffe000;
-	color: #112e62;
+	background: var(--bp-cherry);
+	color: #fff;
 }
 
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-program-card .bp-action:hover { background: #f5cb00; border-color: #f5cb00; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-program-card .bp-action:hover { background: var(--bp-cherry-hover); border-color: var(--bp-cherry-hover); }
 
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-training-shortcuts a { color: var(--bp-blue); font-weight: 700; text-decoration: underline; text-underline-offset: .18em; }
 
@@ -424,7 +462,7 @@ Template: becca
 	width: 100%;
 	aspect-ratio: 16 / 10;
 	position: relative;
-	background: #142a4e;
+	background: #f8f5f2;
 }
 
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-video-player { object-fit: contain; }
@@ -648,8 +686,8 @@ Template: becca
 
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-rate .bp-rate-unit { color: var(--bp-muted); font-size: .95rem; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-rate ul { margin: 15px 0 0; padding-inline-start: 21px; color: var(--bp-muted); }
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-rate .bp-action { border-color: #ffe000; border-radius: 100px; background: #ffe000; color: var(--bp-navy); }
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-rate .bp-action:hover { border-color: #f5cb00; background: #f5cb00; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-rate .bp-action { border-color: var(--bp-cherry); border-radius: 100px; background: var(--bp-cherry); color: #fff; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-rate .bp-action:hover { border-color: var(--bp-cherry-hover); background: var(--bp-cherry-hover); }
 
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-faq { max-width: 840px; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-faq summary { min-height: 58px; }
@@ -709,8 +747,8 @@ Template: becca
 		top: 56px;
 		min-width: 150px;
 		padding: 12px 15px;
-		background: var(--bp-navy);
-		border: 1px solid #6486b7;
+		background: #ffffff;
+		border: 1px solid var(--bp-line);
 		border-radius: 8px;
 	}
 
@@ -748,17 +786,17 @@ Template: becca
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-v2,
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guides-v2,
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-article-v2 {
-	--bp-ref-navy: #1E3A8A;
-	--bp-ref-navy-hover: #3963d5;
-	--bp-ref-text: #374151;
-	--bp-ref-muted: #4E505A;
-	--bp-ref-border: #E2E8F0;
+	--bp-ref-navy: #7A1835;
+	--bp-ref-navy-hover: #5d1028;
+	--bp-ref-text: #5b303a;
+	--bp-ref-muted: #674650;
+	--bp-ref-border: #e8dfdc;
 	--bp-ref-green: #36B45A;
-	--bp-ref-yellow: #FFDE01;
+	--bp-ref-yellow: #F2E5B5;
 	--bp-ref-orange: #FF852A;
 	--bp-ref-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
 	--bp-ref-sans: "Overpass", Inter, "Helvetica Neue", Arial, sans-serif;
-	background: #ffffff;
+	background: #f8f5f2;
 	color: var(--bp-ref-text);
 	font-family: var(--bp-ref-sans);
 }
@@ -1128,46 +1166,6 @@ Template: becca
 	font-size: 1rem;
 	line-height: 1.75;
 	color: var(--bp-ref-text);
-}
-
-/* --- Lightbox Modal --- */
-.bp-lightbox {
-	position: fixed;
-	inset: 0;
-	z-index: 99999;
-	display: grid;
-	place-items: center;
-	padding: 24px;
-	background: rgba(15, 23, 42, 0.88);
-}
-
-.bp-lightbox[hidden] {
-	display: none;
-}
-
-.bp-lightbox-img {
-	max-width: min(92vw, 980px);
-	max-height: 86vh;
-	border-radius: 12px;
-	box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-	object-fit: contain;
-}
-
-.bp-lightbox-close {
-	position: fixed;
-	top: 18px;
-	right: 22px;
-	display: grid;
-	place-items: center;
-	width: 42px;
-	height: 42px;
-	border: 1px solid rgba(255, 255, 255, 0.35);
-	border-radius: 50%;
-	background: rgba(15, 23, 42, 0.75);
-	color: #ffffff;
-	font-size: 1.6rem;
-	line-height: 1;
-	cursor: pointer;
 }
 
 /* --- Guides Page (hopickleball.com/guides/ template) --- */
@@ -1706,12 +1704,12 @@ Template: becca
 }
 
 /* Private Coaching landing page: reference-inspired, Boopickleball-specific content. */
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-root > .elementor-container { width: 100%; max-width: none; padding: 0; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-row.bp-private-root.elementor-top-section > .elementor-container { width: 100%; max-width: none; padding: 0; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-root .elementor-widget-wrap,
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-root .elementor-widget:not(:last-child) { padding: 0; margin: 0; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-v2 {
-	--bp-pv-ink: #162d50; --bp-pv-blue: #204d95; --bp-pv-yellow: #ffe000; --bp-pv-pale: #f1f7fc; --bp-pv-line: #dbe5ef;
-	color: var(--bp-pv-ink); font: 400 16px/1.65 Inter, "Helvetica Neue", Arial, sans-serif; background: #fff;
+	--bp-pv-ink: #7a1835; --bp-pv-blue: #7a1835; --bp-pv-cherry-hover: #5d1028; --bp-pv-yellow: #f8f5f2; --bp-pv-pale: #f8f5f2; --bp-pv-line: #e8dfdc;
+	color: var(--bp-pv-ink); font: 400 16px/1.65 Inter, "Helvetica Neue", Arial, sans-serif; background: #f8f5f2;
 }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-v2 * { box-sizing: border-box; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-v2 h1,
@@ -1721,24 +1719,26 @@ Template: becca
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-v2 h1,
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-v2 h2 { color: var(--bp-pv-ink); font-family: Georgia, "Times New Roman", serif; letter-spacing: -.04em; line-height: 1.05; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-nav,
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-footer { min-height: 75px; padding: 14px clamp(22px, 5vw, 70px); display: flex; align-items: center; justify-content: space-between; gap: 25px; background: #112d60; color: #fff; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-footer { min-height: 75px; padding: 14px clamp(22px, 5vw, 70px); display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-nav { position: relative; z-index: 20; margin-bottom: -75px; background: transparent; color: var(--bp-pv-ink); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-footer { background: var(--bp-pv-ink); color: #fff; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-nav nav,
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-footer nav { display: flex; align-items: center; gap: clamp(14px, 2.7vw, 35px); }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-v2 a { color: inherit; text-decoration: none; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-v2 .bp-brand { font-size: 1.2rem; font-weight: 850; letter-spacing: -.05em; white-space: nowrap; }
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-nav nav a,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-nav nav a { color: var(--bp-pv-ink); font-size: .91rem; font-weight: 650; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-footer nav a { color: #fff; font-size: .91rem; font-weight: 650; }
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-nav .bp-nav-cta { border: 1px solid #adc1e0; border-radius: 99px; padding: 8px 15px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-nav .bp-nav-cta { border: 1px solid currentColor; border-radius: 99px; padding: 8px 15px; background: #f8f5f24d; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-mobile { display: none; }
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(30px, 5vw, 72px); padding: clamp(55px, 8vw, 105px) clamp(22px, 7vw, 100px); background: linear-gradient(125deg, #f8fae8 0%, #eef5fb 54%, #d8ebf6 100%); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(30px, 5vw, 72px); padding: clamp(130px, 13vw, 180px) clamp(22px, 7vw, 100px) clamp(55px, 8vw, 105px); background: linear-gradient(125deg, #f8f5f2 0%, #f8f5f2 100%); }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-hero-copy { max-width: 610px; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-kicker { margin-bottom: 13px; color: var(--bp-pv-blue); font-size: .74rem; font-weight: 850; letter-spacing: .14em; line-height: 1.5; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-signature { margin-bottom: 11px; color: #334761; font-size: 1.06rem; font-weight: 700; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-hero h1 { margin-bottom: 16px; font-size: clamp(2.7rem, 5vw, 4.8rem); }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-hero-lead { max-width: 550px; margin-bottom: 0; color: #435771; font-size: clamp(1.04rem, 1.5vw, 1.22rem); }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 17px 23px; margin-top: 25px; }
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-button { display: inline-flex; justify-content: center; align-items: center; min-height: 48px; padding: 11px 23px; border: 1px solid var(--bp-pv-yellow); border-radius: 100px; background: var(--bp-pv-yellow); color: #12376f !important; font-size: .96rem; font-weight: 800; transition: background .18s ease; }
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-button:hover { background: #f3d000; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-button { display: inline-flex; justify-content: center; align-items: center; min-height: 48px; padding: 11px 23px; border: 1px solid var(--bp-pv-ink); border-radius: 100px; background: var(--bp-pv-ink); color: #fff !important; font-size: .96rem; font-weight: 800; transition: background .18s ease, border-color .18s ease; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-button:hover { background: var(--bp-pv-cherry-hover); border-color: var(--bp-pv-cherry-hover); }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-text-link,
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-inline-link { color: var(--bp-pv-blue) !important; font-weight: 750; text-underline-offset: 4px; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-trust { display: flex; flex-wrap: wrap; gap: 9px 20px; margin-top: 28px; color: #4c6076; font-size: .88rem; font-weight: 650; }
@@ -1757,7 +1757,7 @@ Template: becca
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-packages,
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-video,
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-faq { padding: clamp(58px, 8vw, 100px) clamp(22px, 6.5vw, 92px); }
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-included { background: #f0f7fb; text-align: center; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-included { background: #f8f5f2; text-align: center; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-benefits { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); max-width: 1120px; margin: 0 auto 28px; gap: 16px; text-align: left; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-benefits article { padding: 26px; border: 1px solid #dce7f0; border-radius: 14px; background: #fff; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-icon { display: inline-grid; width: 41px; height: 41px; margin-bottom: 18px; place-items: center; border-radius: 50%; background: #e8f3c5; color: #214c77; font-size: .79rem; font-weight: 850; }
@@ -1771,19 +1771,19 @@ Template: becca
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-plateau li { margin-top: 11px; color: #344c68; font-weight: 700; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-plateau li::before { content: "✓"; display: inline-grid; width: 24px; height: 24px; margin-right: 10px; place-items: center; border-radius: 50%; background: #eaf3ca; color: #386443; font-size: .8rem; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-plateau-card { min-height: 270px; padding: 34px; display: flex; flex-direction: column; justify-content: end; border-radius: 17px; background: linear-gradient(145deg,#173969,#285c9b); color: white; box-shadow: 0 24px 55px #15335722; }
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-card-mark { margin-bottom: auto; color: #e4f4a3; font: 700 5.4rem/.9 Georgia,serif; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-card-mark { margin-bottom: auto; color: #f8f5f2; font: 700 5.4rem/.9 Georgia,serif; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-plateau-card p { margin-bottom: 3px; color: #dceaff; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-plateau-card strong { font: 700 1.8rem/1.2 Georgia,serif; }
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-feature-band { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; align-items: center; padding: clamp(55px, 7vw, 90px) clamp(22px, 8vw, 115px); background: #132f61; color: #fff; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-feature-band { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; align-items: center; padding: clamp(55px, 7vw, 90px) clamp(22px, 8vw, 115px); background: #7a1835; color: #fff; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-feature-band h2 { color: #fff; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-feature-band > div:first-child > p:last-child { margin-bottom: 0; color: #d6e3f6; }
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-feature-band .bp-pv-kicker { color: #e6f2a7; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-feature-band .bp-pv-kicker { color: #f8f5f2; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-feature-points > div { display: grid; grid-template-columns: 44px 1fr; gap: 15px; padding: 17px 0; border-bottom: 1px solid #ffffff30; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-feature-points > div:first-child { border-top: 1px solid #ffffff30; }
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-feature-points span { color: #e6f2a7; font-weight: 850; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-feature-points span { color: #f8f5f2; font-weight: 850; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-feature-points p { margin: 0; color: #dbe7f6; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-feature-points strong { color: #fff; }
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-video { background: #f2f6fb; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-video { background: #f8f5f2; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-video video { display: block; width: min(100%, 1050px); max-height: 620px; margin: auto; border-radius: 15px; background: #132f61; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); max-width: 1120px; margin: auto; gap: 15px; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-steps article { padding: 28px; border: 1px solid var(--bp-pv-line); border-radius: 14px; background: #fff; }
@@ -1820,7 +1820,7 @@ Template: becca
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-faq-list summary::after { content: "+"; position: absolute; top: 17px; right: 5px; color: var(--bp-pv-blue); font-size: 1.4rem; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-faq-list details[open] summary::after { content: "−"; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-faq-list details p { max-width: 760px; margin: -2px 0 20px; color: #53657b; }
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-booking { padding: clamp(48px,7vw,82px) 22px; background: #edf4fb; text-align: center; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-booking { padding: clamp(48px,7vw,82px) 22px; background: #f8f5f2; text-align: center; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-booking > p:not(.bp-pv-kicker) { max-width: 690px; margin: 0 auto 22px; color: #53657b; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-footer { min-height: 82px; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-v2 a:focus-visible,
@@ -1833,19 +1833,19 @@ Template: becca
 	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-steps { grid-template-columns: 1fr; max-width: 620px; }
 }
 @media (max-width: 600px) {
-	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-nav { min-height: 65px; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-nav { min-height: 65px; margin-bottom: -65px; }
 	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-nav nav { display: none; }
 	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-mobile { position: relative; display: block; }
-	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-mobile summary { padding: 7px 12px; border: 1px solid #adc1e0; border-radius: 99px; color: white; font-weight: 700; list-style: none; cursor: pointer; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-mobile summary { padding: 7px 12px; border: 1px solid currentColor; border-radius: 99px; background: #f8f5f24d; color: var(--bp-pv-ink); font-weight: 700; list-style: none; cursor: pointer; }
 	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-mobile summary::-webkit-details-marker { display: none; }
 	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-mobile > div { position: absolute; z-index: 5; top: 45px; right: 0; display: grid; min-width: 220px; gap: 0; padding: 9px; border: 1px solid #d7e1ef; border-radius: 12px; background: white; box-shadow: 0 15px 35px #06183130; }
-	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-mobile > div a { padding: 10px 12px; color: #1a365f; font-weight: 650; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-mobile > div a { padding: 10px 12px; color: var(--bp-pv-ink); font-weight: 650; }
 	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-hero,
 	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-plateau,
 	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-feature-band,
 	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-location,
 	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package-grid { grid-template-columns: 1fr; }
-	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-hero { padding: 42px 22px 30px; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-hero { padding: 100px 22px 30px; }
 	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-hero-image { grid-row: 1; }
 	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-hero-image img { aspect-ratio: 1.25 / 1; }
 	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-hero h1 { font-size: clamp(2.55rem,11vw,3.6rem); }
@@ -1907,11 +1907,11 @@ Template: becca
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-gallery-slide img { display: block; width: 100%; height: clamp(185px, 22vw, 260px); border-radius: 7px; object-fit: cover; object-position: center top; background: #e7edf5; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-gallery-slide:hover { border-color: #8da9d9; box-shadow: 0 8px 22px #17376416; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-gallery-controls { display: flex; align-items: center; justify-content: center; gap: 17px; margin-top: 16px; }
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-gallery-arrow { display: inline-grid; width: 40px; height: 40px; place-items: center; border: 1px solid #d7e2ef; border-radius: 50%; background: #fff; color: #183b74; font-size: 1.15rem; cursor: pointer; }
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-gallery-arrow:hover { background: #eaf1fb; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-gallery-arrow { display: inline-grid; width: 40px; height: 40px; place-items: center; border: 1px solid var(--bp-line); border-radius: 50%; background: #fff; color: var(--bp-cherry); font-size: 1.15rem; cursor: pointer; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-gallery-arrow:hover { background: #f8f5f2; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-gallery-dots { display: flex; align-items: center; gap: 7px; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-gallery-dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: #bdcadd; cursor: pointer; }
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-gallery-dots button[aria-current="true"] { width: 22px; border-radius: 99px; background: #24539b; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-gallery-dots button[aria-current="true"] { width: 22px; border-radius: 99px; background: var(--bp-cherry); }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-gallery-slider :focus-visible { outline: 3px solid #6a91e5; outline-offset: 3px; }
 @media (max-width: 767px) {
 	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-gallery-slide { flex-basis: min(84%, 420px); }
@@ -1959,7 +1959,7 @@ Template: becca
 }
 
 /* Student testimonial carousel inspired by the reference site's Quality & Trust section. */
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-testimonials { background: linear-gradient(180deg, #fbfae5 0%, #e6f0eb 56%, #dcebed 100%); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-testimonials { background: linear-gradient(180deg, #f8f5f2 0%, #f7f4f2 56%, #f2eeeb 100%); }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-testimonials { max-width: 1240px; margin: 0 auto; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-heading { max-width: 840px; margin: 0 auto clamp(35px,5vw,60px); text-align: center; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-eyebrow { margin: 0 0 25px; color: #3c4655; font-size: 1.12rem; font-weight: 750; letter-spacing: .02em; }
@@ -1974,7 +1974,7 @@ Template: becca
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-person strong { font-weight: 800; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-person span { color: #59677a; font-size: .84rem; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-slider .bp-gallery-controls { justify-content: center; margin-top: 10px; }
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-slider .bp-gallery-arrow { border-color: transparent; background: transparent; color: #214b91; font-size: 1.35rem; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-slider .bp-gallery-arrow { border-color: transparent; background: transparent; color: var(--bp-cherry); font-size: 1.35rem; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-slider .bp-gallery-arrow:hover { background: #ffffff88; }
 @media (max-width: 767px) {
 	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-slider .bp-student-card { flex-basis: min(88%, 410px); min-height: 0; padding-inline: 8px; }
@@ -2007,8 +2007,10 @@ Template: becca
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-icon { display: block; width: 43px; height: 43px; margin: 0 auto 29px; fill: #374253; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-card h3 { margin: 0 0 28px; color: #3a4557; font: 750 1.12rem/1.3 Inter,"Helvetica Neue",Arial,sans-serif; letter-spacing: 0; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-card p { flex: 1; margin: 0 0 20px; color: #3d495b; font-size: 1rem; line-height: 1.55; }
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; align-self: center; min-width: 150px; padding: 10px 20px; border-radius: 99px; background: #ffe000; color: #12376f !important; font-size: .96rem; font-weight: 800; text-align: center; }
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-button:hover { background: #f3d000; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-actions .bp-connect-button { min-width: 130px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; align-self: center; min-width: 150px; padding: 10px 20px; border-radius: 99px; background: var(--bp-cherry); color: #fff !important; font-size: .96rem; font-weight: 800; text-align: center; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-button:hover { background: var(--bp-cherry-hover); }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-button:focus-visible { outline: 3px solid #6a91e5; outline-offset: 4px; }
 @media (max-width: 767px) {
 	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-heading { margin-bottom: 28px; }
@@ -2016,7 +2018,19 @@ Template: becca
 	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-panel { padding: 15px; border-radius: 20px; }
 	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-cards { grid-template-columns: 1fr; gap: 14px; }
 	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-card { min-height: 270px; padding: 21px; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-actions { flex-direction: column; align-items: stretch; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-actions .bp-connect-button { width: 100%; }
 }
+
+/* Training Gallery thumbnails open the photo viewer. */
+:where(body.boopickleball-page) .bp-training-gallery .bp-collab-photo {
+	width: 100%;
+	min-width: 0;
+	padding: 0;
+	border: 0;
+	cursor: zoom-in;
+}
+:where(body.boopickleball-page) .bp-training-gallery .bp-collab-photo:focus-visible { outline: 2px solid #7a1835; outline-offset: 2px; }
 
 /* On phones, show exactly one complete testimonial and let its photo fill the text width. */
 @media (max-width: 767px) {
@@ -2061,21 +2075,21 @@ Template: becca
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-v2-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; gap: clamp(20px,2.5vw,30px); }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-profile,
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-precision { min-width: 0; padding: clamp(22px,3vw,34px); border-radius: 22px; }
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-profile { background: linear-gradient(165deg,#f8f5cb 0%,#eef0e7 52%,#e1e5f5 100%); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-profile { background: linear-gradient(165deg,#f8f5f2 0%,#f7f4f2 52%,#f2eeeb 100%); }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-precision { background: linear-gradient(165deg,#e6f8fa 0%,#edf4f7 55%,#fbf0f5 100%); }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-profile > h3,
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-precision > h3 { margin: 0 0 26px; color: #3b4657; font: 750 clamp(1.03rem,1.5vw,1.22rem)/1.35 Inter,"Helvetica Neue",Arial,sans-serif; letter-spacing: .015em; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 11px; margin-bottom: clamp(28px,4vw,43px); }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-tabs button { min-width: 0; min-height: 42px; padding: 8px 12px; border: 1px solid #e3e5eb; border-radius: 99px; background: #fff; color: #354052; font: 700 .9rem/1.2 Inter,"Helvetica Neue",Arial,sans-serif; box-shadow: 0 3px 8px #0d21320d; cursor: pointer; transition: background .18s ease,color .18s ease,box-shadow .18s ease; }
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-tabs button[aria-selected="true"] { border-color: #234697; background: #234697; color: #fff; box-shadow: 0 4px 10px #2346972b; }
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-tabs button:hover { border-color: #234697; border-radius: 99px; }
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-tabs button[aria-selected="true"]:hover { background: #1d3d87; color: #fff; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-tabs button[aria-selected="true"] { border-color: #7a1835; background: #7a1835; color: #fff; box-shadow: 0 4px 10px #7a18352b; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-tabs button:hover { border-color: #7a1835; border-radius: 99px; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-tabs button[aria-selected="true"]:hover { background: #5d1028; color: #fff; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-tabs button:focus-visible { border-radius: 99px; outline: 3px solid #7591d0; outline-offset: 3px; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-panel[hidden] { display: none !important; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-panel h4 { margin: 0 0 14px; color: #3b4657; font-size: .98rem; font-weight: 800; line-height: 1.35; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-panel p { margin: 0 0 17px; color: #46546a; font-size: .92rem; line-height: 1.62; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-panel img { display: block; width: 100%; height: clamp(220px,25vw,310px); border-radius: 12px; object-fit: cover; object-position: center 40%; background: #dbe4ed; }
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) #bp-about-panel-player img { object-position: center 38%; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) #bp-about-panel-player img { height: auto; object-fit: contain; object-position: center; background: #fff; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) #bp-about-panel-organizer img { object-position: center 47%; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-precision > h3 { margin-bottom: 28px; text-align: center; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-video-card + .bp-about-video-card { margin-top: 24px; }
@@ -2096,7 +2110,7 @@ Template: becca
 }
 
 /* Homepage FAQ accordion. */
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-section { background: #f2f6fb; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-section { background: #f8f5f2; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq { max-width: 1020px; margin: 0 auto; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-heading { max-width: 760px; margin: 0 auto clamp(32px,5vw,52px); text-align: center; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-kicker { margin: 0 0 12px; color: var(--bp-blue); font-size: .78rem; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
@@ -2118,13 +2132,13 @@ Template: becca
 }
 
 /* Minimal FAQ layout matching the reference: centered headings, plain question rows. */
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-section { background: #fff; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-section { background: #f8f5f2; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq { max-width: 980px; margin: 0 auto; color: #364255; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-heading { max-width: none; margin: 0 auto clamp(68px,8vw,92px); text-align: center; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-kicker { display: none; }
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-heading h2 { margin: 0; color: #080808; font: 500 clamp(2.4rem,4.5vw,3.65rem)/1.08 Georgia,"Times New Roman",serif; letter-spacing: -.045em; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-heading h2 { margin: 0; color: #7a1835; font: 500 clamp(2.4rem,4.5vw,3.65rem)/1.08 Georgia,"Times New Roman",serif; letter-spacing: -.045em; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-group + .bp-home-faq-group { margin-top: 46px; padding-top: 40px; border-top: 1px solid #eee9e9; }
-:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-group > h3 { margin: 0 0 50px; color: #111; font: 750 1.02rem/1.4 Inter,"Helvetica Neue",Arial,sans-serif; letter-spacing: .015em; text-align: center; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-group > h3 { margin: 0 0 50px; color: #7a1835; font: 750 1.02rem/1.4 Inter,"Helvetica Neue",Arial,sans-serif; letter-spacing: .015em; text-align: center; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-list { max-width: 900px; margin: 0 auto; border: 0; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-list details { margin: 0 0 14px; border: 0; }
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-list summary { display: block; min-height: 0; padding: 8px 30px; color: #3c4657; font-size: .96rem; font-weight: 700; line-height: 1.5; list-style: none; cursor: pointer; }
@@ -2139,4 +2153,366 @@ Template: becca
 	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-group + .bp-home-faq-group { margin-top: 34px; padding-top: 30px; }
 	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-list summary { padding-inline: 12px; }
 	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-list details > p { margin-inline: 12px; }
+}
+
+@media (min-width: 768px) and (max-width: 860px) {
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-nav-links,
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-nav nav { display: none; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-mobile-nav,
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-mobile { position: relative; display: block; }
+}
+
+/* Floating Facebook profile link with its callout message. */
+:where(body.boopickleball-page) .bp-float-facebook {
+	position: fixed;
+	right: max(18px, env(safe-area-inset-right));
+	bottom: calc(20px + env(safe-area-inset-bottom));
+	z-index: 9999;
+	width: 56px;
+	height: 56px;
+	transition: width .22s ease;
+}
+:where(body.boopickleball-page) .bp-float-facebook:is(:hover, :focus-within, .is-open) { width: 120px; }
+:where(body.boopickleball-page) .bp-float-facebook-label {
+	position: absolute;
+	top: 50%;
+	right: calc(100% + 10px);
+	width: max-content;
+	max-width: min(280px, calc(100vw - 100px));
+	min-width: 0;
+	overflow: hidden;
+	padding: 10px 14px;
+	border: 1px solid #dbe5ef;
+	border-radius: 999px;
+	background: #fff;
+	color: #253a56;
+	font-size: .88rem;
+	font-weight: 750;
+	line-height: 1.35;
+	box-shadow: 0 5px 18px #10243d24;
+	transform: translateY(-50%);
+	transition: opacity .2s ease, visibility .2s ease, transform .2s ease;
+}
+:where(body.boopickleball-page) .bp-float-facebook.is-scrolling .bp-float-facebook-label {
+	opacity: 0;
+	visibility: hidden;
+	transform: translate(8px, -50%);
+}
+:where(body.boopickleball-page) .bp-float-facebook-icon {
+	position: absolute;
+	top: 0;
+	right: 64px;
+	display: grid;
+	width: 56px;
+	height: 56px;
+	place-items: center;
+	border: 2px solid #fff;
+	border-radius: 50%;
+	background: #1877f2;
+	color: #fff;
+	box-shadow: 0 5px 18px #10243d40;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transform: scale(.8);
+	transition: opacity .18s ease, visibility .18s ease, transform .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+:where(body.boopickleball-page) .bp-float-toggle {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	width: 56px;
+	height: 56px;
+	padding: 0;
+	border: 2px solid #fff;
+	border-radius: 50%;
+	background: #25d366;
+	color: #fff;
+	box-shadow: 0 5px 18px #10243d40;
+	cursor: pointer;
+	transition: opacity .18s ease, visibility .18s ease, transform .18s ease;
+}
+:where(body.boopickleball-page) .bp-float-toggle-facebook { position: absolute; left: -3px; bottom: -2px; z-index: 2; display: block; box-sizing: border-box; width: 28px; height: 28px; padding: 5px; border: 2px solid #fff; border-radius: 50%; background: #1877f2; fill: currentColor; }
+:where(body.boopickleball-page) .bp-float-toggle-whatsapp {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	width: 56px;
+	height: 56px;
+	place-items: center;
+	border: 0;
+	border-radius: inherit;
+	background: transparent;
+	color: #fff;
+}
+:where(body.boopickleball-page) .bp-float-facebook .bp-float-toggle-whatsapp svg { display: block; width: 27px; height: 27px; fill: currentColor; }
+:where(body.boopickleball-page) .bp-float-facebook svg { display: block; width: 27px; height: 27px; fill: currentColor; }
+:where(body.boopickleball-page) .bp-float-facebook-icon:hover { transform: translateY(-2px); border-radius: 50%; background: #0866ff; box-shadow: 0 8px 22px #10243d50; }
+:where(body.boopickleball-page) .bp-float-facebook-icon:focus-visible { border-radius: 50%; outline: 3px solid #7eaaff; outline-offset: 3px; }
+:where(body.boopickleball-page) .bp-float-whatsapp-icon {
+	position: absolute;
+	top: 0;
+	right: 0;
+	display: grid;
+	width: 56px;
+	height: 56px;
+	place-items: center;
+	border: 2px solid #fff;
+	border-radius: 50%;
+	background: #25d366;
+	color: #fff;
+	box-shadow: 0 5px 18px #10243d40;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transform: translateX(12px) scale(.8);
+	transition: opacity .18s ease, visibility .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+:where(body.boopickleball-page) .bp-float-whatsapp-icon svg { display: block; width: 27px; height: 27px; fill: currentColor; }
+:where(body.boopickleball-page) .bp-float-facebook:is(:hover, :focus-within, .is-open) :is(.bp-float-facebook-icon, .bp-float-whatsapp-icon) {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+	transform: translateX(0) scale(1);
+}
+:where(body.boopickleball-page) .bp-float-facebook.is-open .bp-float-toggle,
+:where(body.boopickleball-page) .bp-float-facebook:hover:not(:has(.bp-float-toggle:hover)) .bp-float-toggle { opacity: 0; visibility: hidden; pointer-events: none; transform: scale(.75); }
+:where(body.boopickleball-page) .bp-float-facebook:has(.bp-float-facebook-icon:focus, .bp-float-whatsapp-icon:focus) .bp-float-toggle { opacity: 0; visibility: hidden; pointer-events: none; transform: scale(.75); }
+:where(body.boopickleball-page) .bp-float-whatsapp-icon:hover { box-shadow: 0 8px 22px #10243d50; }
+:where(body.boopickleball-page) .bp-float-whatsapp-icon:focus-visible { outline: 3px solid #7a1835; outline-offset: 3px; }
+@media (max-width: 767px) {
+	:where(body.boopickleball-page) .bp-float-facebook { right: max(14px, env(safe-area-inset-right)); bottom: calc(14px + env(safe-area-inset-bottom)); width: 52px; height: 52px; }
+	:where(body.boopickleball-page) .bp-float-facebook:is(:hover, :focus-within, .is-open) { width: 112px; }
+	:where(body.boopickleball-page) .bp-float-facebook-label { max-width: min(250px, calc(100vw - 94px)); padding: 8px 11px; font-size: .79rem; }
+	:where(body.boopickleball-page) .bp-float-facebook-icon { width: 52px; height: 52px; }
+	:where(body.boopickleball-page) .bp-float-toggle { width: 52px; height: 52px; }
+	:where(body.boopickleball-page) .bp-float-facebook svg { width: 25px; height: 25px; }
+	:where(body.boopickleball-page) .bp-float-toggle-facebook { width: 27px; height: 27px; }
+	:where(body.boopickleball-page) .bp-float-toggle-whatsapp { width: 52px; height: 52px; }
+	:where(body.boopickleball-page) .bp-float-facebook .bp-float-toggle-whatsapp svg { width: 25px; height: 25px; }
+	:where(body.boopickleball-page) .bp-float-facebook-icon { right: 60px; }
+	:where(body.boopickleball-page) .bp-float-whatsapp-icon { right: 0; width: 52px; height: 52px; }
+	:where(body.boopickleball-page) .bp-float-whatsapp-icon svg { width: 25px; height: 25px; }
+}
+/* Unified warm palette across the Boopickleball pages. */
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) {
+	--bp-ink: #7a1835;
+	--bp-cherry: #7a1835;
+	--bp-cherry-hover: #5d1028;
+	--bp-navy: #7a1835;
+	--bp-blue: #7a1835;
+	--bp-yellow: #f8f5f2;
+	--bp-paper: #f8f5f2;
+	--bp-muted: #674650;
+	--bp-line: #e8dfdc;
+	background: #f8f5f2;
+	color: #7a1835;
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-dark,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-programs > .elementor-container,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-contact,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-booking,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-testimonials,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-home-faq-section,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-panel,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) #reviews,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) #contact {
+	background: var(--bp-surface-gradient);
+	color: var(--bp-cherry);
+}
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-dark .elementor-element.elementor-widget-heading .elementor-heading-title,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-dark .bp-kicker,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab .elementor-element.elementor-widget-heading .elementor-heading-title,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab .bp-kicker { color: var(--bp-cherry); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-dark .bp-intro,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab .bp-intro { color: var(--bp-muted); }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-programs > .elementor-container { border: 1px solid var(--bp-line); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-program-card,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-media-item,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-library-item,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-guide-card,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-card,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-benefits article { background: var(--bp-card-surface); border-color: var(--bp-line); }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-action,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-program-card .bp-action,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-rate .bp-action,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-button,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-button { border-color: var(--bp-cherry); background: var(--bp-cherry); color: #fff; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-action:hover,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-program-card .bp-action:hover,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-detail-rate .bp-action:hover,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-button:hover,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-button:hover { border-color: var(--bp-cherry-hover); background: var(--bp-cherry-hover); color: #fff; }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-hero,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-included,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-video,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-faq,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-booking { background: var(--bp-surface-gradient); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package-quick,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package-popular,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package-value { border: 1px solid var(--bp-line); background: var(--bp-surface-gradient); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package .bp-pv-package-tag,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package-popular .bp-pv-package-tag,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package-value .bp-pv-package-tag { background: var(--bp-cherry); color: #fff; }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package h3,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package h4,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-package .bp-pv-price { color: var(--bp-cherry); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-plateau-card,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-feature-band { background: var(--bp-surface-gradient); color: var(--bp-cherry); border: 1px solid var(--bp-line); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-plateau-card :is(p, strong),
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-feature-band :is(h2, p, span, strong),
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-feature-band .bp-pv-kicker { color: var(--bp-cherry); }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-profile,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-precision { background: var(--bp-surface-gradient); }
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-student-heading h2,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-connect-heading h2,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-about-v2-heading h2,
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-google-reviews-heading h2 { color: var(--bp-cherry); }
+
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) :is(a, button, summary, video):focus-visible { outline-color: #7a1835; }
+
+/* Keep video letterboxing consistent with the updated warm page surface. */
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab :is(.bp-play, .bp-video-player, video),
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-collab-videos :is(.bp-play, .bp-video-player, video),
+:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-pv-video :is(.bp-play, .bp-video-player, video) {
+	background-color: #f8f5f2 !important;
+}
+
+/* WhatsApp stays fixed while the Facebook badge expands beside it. */
+:where(body.boopickleball-page) .bp-float-whatsapp-icon { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
+:where(body.boopickleball-page) .bp-float-toggle {
+	inset: auto;
+	left: -3px;
+	bottom: -2px;
+	z-index: 5;
+	width: 28px;
+	height: 28px;
+	border: 2px solid #fff;
+	background: #1877f2;
+	transform: none;
+}
+:where(body.boopickleball-page) .bp-float-toggle svg { display: block; width: 14px; height: 14px; fill: currentColor; }
+@media (max-width: 767px) {
+	:where(body.boopickleball-page) .bp-float-toggle { width: 27px; height: 27px; }
+}
+
+/* Activities: international meetups and player photo gallery. */
+:where(body.boopickleball-page) .bp-activities-section {
+	padding: clamp(56px, 7.5vw, 96px) clamp(20px, 5vw, 64px);
+	background: var(--bp-surface-gradient);
+	color: var(--bp-cherry);
+}
+:where(body.boopickleball-page) .bp-activities-inner { width: min(100%, 1240px); margin-inline: auto; }
+:where(body.boopickleball-page) .bp-activities-heading { max-width: 820px; margin: 0 auto clamp(28px, 4vw, 46px); text-align: center; }
+:where(body.boopickleball-page) .bp-activities-heading .bp-kicker { margin: 0 0 10px; color: var(--bp-cherry); font-size: .76rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+:where(body.boopickleball-page) .bp-activities-heading h2 { margin: 0 0 12px; color: var(--bp-cherry); font: 400 clamp(2.15rem, 4.8vw, 3.8rem)/1.06 var(--bp-serif); }
+:where(body.boopickleball-page) .bp-activities-heading > p:last-child { margin: 0; color: var(--bp-muted); font-size: clamp(1rem, 1.45vw, 1.16rem); line-height: 1.65; }
+:where(body.boopickleball-page) .bp-activities-track {
+	display: flex;
+	gap: clamp(12px, 1.5vw, 20px);
+	padding: 3px 2px 16px;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: thin;
+	-webkit-overflow-scrolling: touch;
+}
+:where(body.boopickleball-page) .bp-activities-slide { flex: 0 0 calc((100% - 40px) / 3); min-width: 0; margin: 0; scroll-snap-align: start; }
+:where(body.boopickleball-page) .bp-activities-photo { display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; overflow: hidden; border: 1px solid var(--bp-line); border-radius: 17px; background: #fff; box-shadow: 0 9px 26px #3a1d2514; cursor: zoom-in; }
+:where(body.boopickleball-page) .bp-activities-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+:where(body.boopickleball-page) .bp-activities-photo:hover img { transform: scale(1.035); }
+:where(body.boopickleball-page) .bp-activities-controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 6px; }
+:where(body.boopickleball-page) .bp-activities-arrow { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid var(--bp-line); border-radius: 50%; background: #fff; color: var(--bp-cherry); font-size: 1.35rem; cursor: pointer; transition: background .2s ease, color .2s ease, transform .2s ease; }
+:where(body.boopickleball-page) .bp-activities-arrow:hover { transform: translateY(-1px); background: var(--bp-cherry); color: #fff; }
+:where(body.boopickleball-page) .bp-activities-count { min-width: 64px; color: var(--bp-muted); font-size: .9rem; font-weight: 700; text-align: center; }
+:where(body.boopickleball-page) .bp-activities-cta { display: flex; justify-content: center; margin-top: clamp(24px, 3vw, 38px); }
+:where(body.boopickleball-page) .bp-activities-cta .bp-action { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 12px 24px; border-radius: 999px; background: var(--bp-cherry); color: #fff; font-weight: 700; text-decoration: none; transition: transform .2s ease, background .2s ease; }
+:where(body.boopickleball-page) .bp-activities-cta .bp-action:hover { transform: translateY(-2px); background: var(--bp-cherry-dark, #6e1834); }
+
+:where(body.boopickleball-page) .bp-activities-section :is(button, a):focus-visible { outline: 3px solid var(--bp-cherry); outline-offset: 3px; }
+@media (max-width: 767px) {
+	:where(body.boopickleball-page) .bp-activities-slide { flex-basis: min(86%, 430px); }
+}
+
+/* Photo viewer shared by banners, galleries and article images. */
+.bp-photo-trigger { cursor: zoom-in; }
+.bp-photo-trigger:focus-visible { outline: 2px solid var(--bp-cherry, #7a1835); outline-offset: 2px; }
+.bp-photo-link-frame { position: relative; }
+body.boopickleball-page .bp-photo-link-zoom {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	display: grid;
+	width: 44px;
+	height: 44px;
+	place-items: center;
+	padding: 0;
+	border: 1px solid #fff8;
+	border-radius: 50%;
+	background: #1b1718e6;
+	color: #fff;
+	font: 1.4rem/1 system-ui, sans-serif;
+}
+
+html:has(.bp-photo-viewer[open]) { overflow: hidden; }
+.bp-photo-viewer {
+	position: fixed;
+	inset: 0;
+	box-sizing: border-box;
+	width: min(96vw, 1180px);
+	height: min(92vh, 900px);
+	height: min(92dvh, 900px);
+	max-width: none;
+	max-height: none;
+	margin: auto;
+	padding: 62px 58px 44px;
+	overflow: hidden;
+	border: 1px solid #fff5;
+	border-radius: 20px;
+	background: #1b1718;
+	color: #fff;
+}
+.bp-photo-viewer::backdrop { background: #170d12d9; backdrop-filter: blur(5px); }
+.bp-photo-viewer > figure { width: 100%; height: 100%; margin: 0; }
+.bp-photo-viewer > figure > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.bp-photo-viewer > button {
+	position: absolute;
+	display: grid;
+	width: 44px;
+	height: 44px;
+	place-items: center;
+	padding: 0;
+	border: 1px solid #fff8;
+	border-radius: 50%;
+	background: #1b1718e6;
+	color: #fff;
+	font: 1.4rem/1 system-ui, sans-serif;
+	cursor: pointer;
+}
+.bp-photo-viewer > button:hover { background: #413238; }
+.bp-photo-viewer > button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.bp-photo-viewer > [hidden] { display: none; }
+.bp-photo-viewer-close { top: 10px; right: 12px; }
+.bp-photo-viewer-prev { top: 50%; left: 8px; transform: translateY(-50%); }
+.bp-photo-viewer-next { top: 50%; right: 8px; transform: translateY(-50%); }
+.bp-photo-viewer-count { position: absolute; bottom: 10px; left: 50%; margin: 0; transform: translateX(-50%); font-size: .9rem; }
+@media (max-width: 767px) {
+	.bp-photo-viewer {
+		width: 100vw;
+		height: 100vh;
+		height: 100dvh;
+		padding: 60px 12px 60px;
+		border: 0;
+		border-radius: 0;
+	}
+	.bp-photo-viewer-prev { top: auto; bottom: 8px; left: 12px; transform: none; }
+	.bp-photo-viewer-next { top: auto; bottom: 8px; right: 12px; transform: none; }
+	.bp-photo-viewer-count { bottom: 19px; }
 }

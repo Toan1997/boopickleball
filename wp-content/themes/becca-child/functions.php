@@ -1,5 +1,15 @@
 <?php
 
+require_once get_stylesheet_directory() . '/inc/activities-gallery.php';
+
+add_action(
+	'elementor/widgets/register',
+	static function ( $widgets_manager ) {
+		require_once get_stylesheet_directory() . '/inc/faq-widget.php';
+		$widgets_manager->register( new Boopickleball_FAQ_Widget() );
+	}
+);
+
 if ( ! function_exists( 'becca_child_theme_enqueue_scripts' ) ) {
 	/**
 	 * Function that enqueue theme's child style
@@ -118,11 +128,16 @@ add_action(
 		$video_script = '/boopickleball-video.js';
 		wp_enqueue_script( 'boopickleball-video', get_stylesheet_directory_uri() . $video_script, array(), (string) filemtime( get_stylesheet_directory() . $video_script ), true );
 
+		$photo_script = '/boopickleball-photo-viewer.js';
+		wp_enqueue_script( 'boopickleball-photo-viewer', get_stylesheet_directory_uri() . $photo_script, array(), (string) filemtime( get_stylesheet_directory() . $photo_script ), true );
+
 		if ( 'home' === $key ) {
 			$reviews_script = '/boopickleball-reviews.js';
 			wp_enqueue_script( 'boopickleball-reviews', get_stylesheet_directory_uri() . $reviews_script, array(), (string) filemtime( get_stylesheet_directory() . $reviews_script ), true );
 			$about_script = '/boopickleball-about.js';
 			wp_enqueue_script( 'boopickleball-about', get_stylesheet_directory_uri() . $about_script, array(), (string) filemtime( get_stylesheet_directory() . $about_script ), true );
+			$activities_script = '/boopickleball-activities.js';
+			wp_enqueue_script( 'boopickleball-activities', get_stylesheet_directory_uri() . $activities_script, array( 'boopickleball-about' ), (string) filemtime( get_stylesheet_directory() . $activities_script ), true );
 		} elseif ( 'guides' === $key ) {
 			$guides_script = '/boopickleball-guides.js';
 			wp_enqueue_script( 'boopickleball-guides', get_stylesheet_directory_uri() . $guides_script, array(), (string) filemtime( get_stylesheet_directory() . $guides_script ), true );
@@ -253,4 +268,110 @@ add_shortcode(
 
 		return '<div class="bp-share-box"><h4>Share this article:</h4><div class="bp-share-links">' . $buttons . '</div></div>';
 	}
+);
+
+add_action(
+	'wp_footer',
+	static function () {
+		$page_id = boopickleball_current_page_id();
+		if ( ! $page_id ) {
+			return;
+		}
+
+		printf(
+			'<div class="bp-float-facebook"><span class="bp-float-facebook-label">Connect with Coach Bo</span><a class="bp-float-whatsapp-icon" href="%2$s" target="_blank" rel="noopener noreferrer" aria-label="Connect with Coach Bo on WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M20.52 3.48A11.78 11.78 0 0 0 12.13 0C5.6 0 .28 5.3.28 11.83c0 2.08.55 4.1 1.59 5.88L0 24l6.46-1.69a11.82 11.82 0 0 0 5.66 1.44h.01c6.53 0 11.85-5.3 11.85-11.83 0-3.16-1.23-6.13-3.46-8.44ZM12.13 21.75c-1.77 0-3.51-.48-5.02-1.38l-.36-.22-3.83 1 1.02-3.73-.24-.38a9.82 9.82 0 0 1-1.51-5.21c0-5.43 4.43-9.85 9.88-9.85a9.8 9.8 0 0 1 6.99 2.9 9.77 9.77 0 0 1 2.89 6.96c0 5.43-4.43 9.85-9.88 9.85Zm5.42-7.38c-.3-.15-1.77-.87-2.05-.97-.28-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.18-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.03-1.05 2.5 0 1.48 1.07 2.9 1.22 3.1.15.2 2.1 3.22 5.1 4.52.72.32 1.28.5 1.72.65.72.22 1.37.2 1.89.12.57-.08 1.75-.72 2-1.42.25-.7.25-1.3.17-1.42-.08-.12-.28-.2-.58-.35Z"/></svg></a><a class="bp-float-facebook-icon" id="bp-float-facebook-link" href="%1$s" target="_blank" rel="noopener noreferrer" aria-label="Connect with Coach Bo on Facebook" title="Facebook"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M13.6 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6H17V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.5v3.2h2.8V21h3.3Z"/></svg></a><button class="bp-float-toggle" type="button" aria-label="Show Facebook link" aria-controls="bp-float-facebook-link" aria-expanded="false"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M13.6 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6H17V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.5v3.2h2.8V21h3.3Z"/></svg></button></div>',
+			esc_url( 'https://www.facebook.com/bo.ho.31542/' ),
+			esc_url( 'https://wa.me/84932553955' )
+		);
+		$uploads          = wp_upload_dir();
+		$player_dupr_image = trailingslashit( $uploads['baseurl'] ) . 'boopickleball/coach-phuc-doubles-dupr-profile.webp';
+		$guide_page_urls   = array(
+			'97' => get_permalink( 97 ),
+			'98' => get_permalink( 98 ),
+			'99' => get_permalink( 99 ),
+		);
+		?>
+		<script>
+			(() => {
+				const guidePageUrls = <?php echo wp_json_encode( array_map( 'esc_url', $guide_page_urls ) ); ?>;
+				document.querySelectorAll('a[href*="page_id="]').forEach((link) => {
+					const url = new URL(link.href, window.location.href);
+					const publishedUrl = guidePageUrls[url.searchParams.get('page_id')];
+					if (publishedUrl) link.href = `${publishedUrl}${url.hash}`;
+				});
+
+				const playerImage = document.querySelector('#bp-about-panel-player img');
+				if (playerImage) {
+					playerImage.src = <?php echo wp_json_encode( esc_url( $player_dupr_image ) ); ?>;
+					playerImage.alt = 'Coach Bo’s DUPR doubles profile showing a 5.106 rating';
+				}
+
+				const navLinks = document.querySelectorAll('.bp-nav-links a, .bp-mobile-nav a');
+				navLinks.forEach((link) => {
+					const label = link.textContent.trim();
+					if (label === 'Match Play') {
+						link.remove();
+					} else if (label === 'Testimonials') {
+						link.textContent = 'Meet Coach Bo';
+						link.href = '#about';
+					} else if (label === 'Google Reviews') {
+						link.textContent = 'Reviews';
+					}
+				});
+
+				const homeUrl = <?php echo wp_json_encode( esc_url( home_url( '/' ) ) ); ?>;
+			['.bp-nav-links', '.bp-mobile-nav'].forEach((selector) => {
+				document.querySelectorAll(selector).forEach((nav) => {
+					if (nav.querySelector('a[href*="#activities"]')) return;
+					const programsLink = Array.from(nav.querySelectorAll('a')).find((link) => link.textContent.trim() === 'Programs & Pricing');
+					const activityLink = programsLink ? programsLink.cloneNode(true) : document.createElement('a');
+					activityLink.href = `${homeUrl}#activities`;
+					activityLink.textContent = 'Activities';
+					activityLink.removeAttribute('aria-current');
+					if (programsLink) programsLink.insertAdjacentElement('afterend', activityLink);
+					else nav.append(activityLink);
+				});
+			});
+
+				const facebookWidget = document.querySelector('.bp-float-facebook');
+				if (facebookWidget) {
+					const socialToggle = facebookWidget.querySelector('.bp-float-toggle');
+					const setSocialOpen = (open) => {
+						facebookWidget.classList.toggle('is-open', open);
+						socialToggle?.setAttribute('aria-expanded', String(open));
+					};
+					socialToggle?.addEventListener('click', () => {
+						setSocialOpen(!facebookWidget.classList.contains('is-open'));
+					});
+					document.addEventListener('pointerdown', (event) => {
+						if (!facebookWidget.contains(event.target)) {
+						setSocialOpen(false);
+						if (facebookWidget.contains(document.activeElement)) document.activeElement.blur();
+						}
+					});
+					facebookWidget.addEventListener('keydown', (event) => {
+						if (event.key === 'Escape') {
+							setSocialOpen(false);
+							document.activeElement.blur();
+						}
+					});
+					let idleTimer;
+					window.addEventListener('scroll', () => {
+						facebookWidget.classList.add('is-scrolling');
+						window.clearTimeout(idleTimer);
+						idleTimer = window.setTimeout(() => facebookWidget.classList.remove('is-scrolling'), 1400);
+					}, { passive: true });
+				}
+
+				const whatsappLink = Array.from(document.querySelectorAll('.bp-connect-button')).find((link) => link.textContent.trim() === 'WhatsApp Me');
+				if (whatsappLink) {
+					whatsappLink.href = 'https://wa.me/84932553955';
+					whatsappLink.target = '_blank';
+					whatsappLink.rel = 'noopener noreferrer';
+				}
+			})();
+		</script>
+		<?php
+	},
+	50
 );
