@@ -52,7 +52,7 @@ Các shortcode và trang quản lý nằm trong `wp-content/themes/becca-child/i
 ### Tự xuất SQL đã đổi URL qua WordPress
 
 1. Trên **web nguồn**, cài [WP Migrate Lite](https://wordpress.org/plugins/wp-migrate-db/) và mở **Tools → WP Migrate → Migrate → Export**. Chọn **Database** và **Tables → Export all tables with prefix `wp_odinbi`**. Bỏ các bộ lọc loại dữ liệu nếu muốn sao lưu đầy đủ. Tiền tố của bản dump hiện tại là `wp_odinbi` và có 76 bảng. Số bảng có thể thay đổi khi cài hoặc gỡ plugin.
-2. Điền **Standard Find & Replace** theo chiều cần chuyển. Dùng URL đầy đủ, không thêm dấu `/` ở cuối. Bấm **Export** để WordPress tạo SQL đã đổi URL trong bản xuất. [Hướng dẫn WP Migrate Lite](https://deliciousbrains.com/moving-wordpress-to-a-new-domain/)
+2. Để trống ô thay URL trong **Standard Find & Replace** vì dòng đó chỉ tìm phần bắt đầu bằng `//`. Thay vào đó, thêm một dòng trong **Custom Find & Replace** theo chiều cần chuyển để đổi cả `http` và `https`. Dùng URL đầy đủ, không thêm dấu `/` ở cuối. Ô đường dẫn thư mục có thể để trống nếu chưa biết đường dẫn thật của đích. Bấm **Export** để tạo SQL đã đổi URL. [Hướng dẫn Find & Replace](https://deliciousbrains.com/wp-migrate-db-pro/doc/find-and-replace/)
 
    | Chiều chuyển | Find | Replace |
    | --- | --- | --- |
