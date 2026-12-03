@@ -24,7 +24,7 @@ document.addEventListener('click', (event) => {
 	video.preload = 'metadata';
 	video.tabIndex = 0;
 	video.src = link.href;
-	video.poster = preview.currentSrc || preview.src;
+	if (preview) video.poster = preview.currentSrc || preview.src;
 	video.setAttribute('aria-label', link.dataset.bpVideo);
 	link.replaceWith(video);
 	video.focus({ preventScroll: true });

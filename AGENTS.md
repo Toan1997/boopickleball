@@ -24,16 +24,66 @@ Dùng file này làm điểm tham chiếu khi thêm trang, section hoặc tính 
 
 - Dùng `wp-content/themes/becca-child/boopickleball-photo-viewer.js` cho khung xem ảnh lớn. Với nút mở ảnh riêng, đặt `data-bp-lightbox` bằng URL ảnh đầy đủ. Ảnh thường trong nội dung Elementor và liên kết tới file ảnh được script nhận diện.
 - Khung xem dùng `object-fit: contain` để hiển thị trọn ảnh. Khi có nhiều ảnh, chuyển bằng nút ← / → hoặc phím mũi tên trong cùng gallery hoặc section. Ảnh bìa video vẫn là nút phát. Với ảnh thẻ Guides, nút `+` mở ảnh lớn và ảnh dẫn vào bài viết.
-- **Training Gallery** hiển thị toàn bộ ảnh theo lưới, 5 cột trên màn hình lớn và 3 cột trên mobile. Nút chuyển ảnh chỉ có trong khung xem lớn. **Activities** và **Player Feedback** dùng slider ảnh thu nhỏ và có thể mở từng ảnh để xem lớn.
-- Lưu gallery bằng ID ảnh của WordPress Media Library. Dùng `wp_get_attachment_image()` cho ảnh thu nhỏ và URL bản đầy đủ cho khung xem. Người quản trị thay ảnh trong menu Media. Nút **Remove** chỉ bỏ ảnh khỏi gallery đang sửa và giữ ảnh trong Media Library.
+- **Pro Player Collab Gallery** hiển thị toàn bộ ảnh theo lưới, 5 cột trên màn hình lớn và 3 cột trên mobile. Nút chuyển ảnh chỉ có trong khung xem lớn. **Activities** và **Player Feedback** dùng slider ảnh thu nhỏ và có thể mở từng ảnh để xem lớn.
+- Lưu gallery bằng ID ảnh của WordPress Media Library. Dùng `wp_get_attachment_image()` cho ảnh thu nhỏ và URL bản đầy đủ cho khung xem. Người quản trị thay ảnh gallery dùng chung trong menu Media. Nút **Remove** chỉ bỏ ảnh khỏi gallery đang sửa và giữ ảnh trong Media Library.
 
-| Widget Shortcode trong Elementor | Quản lý ảnh trong WordPress | Option trong database |
+| Widget hoặc shortcode trong Elementor | Quản lý ảnh trong WordPress | Option trong database |
 | --- | --- | --- |
-| `[bp_activities_section]` | Media → Activities Gallery | `bp_activities_gallery_ids` |
-| `[bp_player_feedback_gallery]` | Media → Player Feedback Gallery | `bp_player_feedback_gallery_ids` |
-| `[bp_training_gallery]` | Media → Training Gallery | `bp_training_gallery_ids` |
+| Boopickleball Gallery → Activities | Media → Activities Gallery | `bp_activities_gallery_ids` |
+| Boopickleball Gallery → Player Feedback | Media → Player Feedback Gallery | `bp_player_feedback_gallery_ids` |
+| Boopickleball Gallery → Pro Player Collab Gallery | Media → Pro Player Collab Gallery | `bp_training_gallery_ids` |
+| Boopickleball Gallery → Custom Gallery | Elementor → Content → Gallery → Gallery images | Dữ liệu Elementor của từng widget |
 
 Các shortcode và trang quản lý nằm trong `wp-content/themes/becca-child/inc/activities-gallery.php`. Giao diện chọn và tải ảnh trong admin dùng `boopickleball-activities-admin.js` trong cùng theme.
+
+- Chỉnh tiêu đề của ba gallery qua **Elementor → Boopickleball Gallery → Content → Gallery → Gallery title**. Các shortcode cũ `[bp_training_gallery]`, `[bp_activities_section]` và `[bp_player_feedback_gallery]` vẫn dùng cùng danh sách ảnh trong Media.
+- Với một bộ ảnh riêng, kéo **Boopickleball Gallery** vào trang trong Elementor, chọn **Custom Gallery**, nhập **Gallery title**, chọn **Layout** (**Grid** hoặc **Slider**) rồi thêm, bỏ hoặc sắp xếp ảnh trong **Gallery images**. Khi dùng lại section, có thể đổi danh sách ảnh ngay trong widget mới. Mỗi widget lưu danh sách riêng.
+- **Autoplay photos** mặc định tắt cho mọi slider ảnh. Bật riêng từng mục tại **Boopickleball Gallery → Content → Gallery** cho **Activities**, **Player Feedback** và **Custom Gallery** ở chế độ **Slider**, hoặc **Student Testimonials → Content → Slider**. Khi bật, `boopickleball-reviews.js` chuyển ảnh sau mỗi 5 giây trong vùng xem, có nút dừng và chạy tiếp, tạm dừng khi tương tác hoặc xem ảnh lớn và tôn trọng cài đặt giảm chuyển động.
+
+## Chỉnh nội dung trong Elementor
+
+Mở trang với **Edit with Elementor**, chọn widget rồi vào **Content**. Chỉnh tiêu đề của widget **Heading** tại **Content → Title**.
+
+| Trang | Widget | Nội dung chỉnh được |
+| --- | --- | --- |
+| Home | Homepage Buttons, Training Shortcuts | Nhãn và đích của các nút |
+| Home | Personalized Pro Drill Videos, Practice Plyometric Videos | Thêm, xóa và sắp xếp nhóm hoặc video. Chỉnh tiêu đề, mô tả, ảnh bìa, thời lượng và trạng thái mở sẵn. |
+| Home | Match Play Videos | Thêm, xóa và sắp xếp video. Chỉnh tiêu đề, mô tả, ảnh bìa và thời lượng. |
+| Home | Pro Athlete Collaboration Videos | Nội dung thẻ, video, ảnh bìa và thời lượng |
+| Home | Student Testimonials | Tiêu đề, lời nhận xét, tên, dòng **From** và ảnh học viên |
+| Home | Meet Coach Bo | Tiêu đề, nội dung và ảnh của các tab **Coach**, **Player**, **Organizer**, cùng video thi đấu |
+| Home | Let’s Connect | Tiêu đề, mô tả, nhãn và đích liên hệ của từng thẻ |
+| Private Coaching | Private Coaching Content | Hero, nội dung buổi học, video, các gói học, giá, quyền lợi, FAQ, đặt lịch và liên kết điều hướng |
+
+- Với video hoặc ảnh, chọn tệp trong Media Library. Khi thay ảnh bìa hoặc ảnh nội dung, cập nhật mô tả ảnh trong cùng nhóm nếu có.
+- Các widget dùng bố cục cố định đọc cấu hình ô chỉnh sửa từ `wp-content/themes/becca-child/inc/content-layouts/fields.json` và dùng mẫu `.html` trong cùng thư mục. Dùng đường dẫn nội bộ hoặc ID Media cho dữ liệu mặc định.
+- Tiêu đề FAQ chỉnh tại **Boopickleball FAQ → Content → Heading → Section title**. Tên nhà tài trợ và tiêu đề kinh nghiệm chỉnh trong các nhóm **Sponsor** và **Experience** của widget nhà tài trợ.
+
+## Thêm section ảnh hoặc video
+
+Đặt tiêu đề và mô tả section bằng Elementor, rồi chọn widget theo cách sắp xếp nội dung.
+
+| Bố cục | Cách làm trong Elementor |
+| --- | --- |
+| Ảnh dạng lưới hoặc slider | Thêm **Boopickleball Gallery → Custom Gallery**. Chọn **Layout** và dùng **Gallery images** để thêm, bỏ hoặc kéo sắp xếp. Nếu có nhiều nhóm ảnh riêng, đặt một widget **Custom Gallery** cho mỗi nhóm. |
+| Danh sách video dạng thẻ | Dùng **Match Play Videos → Content → Videos → Add Video**. Chọn **Video**, thêm **Poster image** và nhập tiêu đề, mô tả, thời lượng khi có. Kéo để sắp xếp hoặc bấm **×** để bỏ một video khỏi danh sách. |
+| Video chia nhóm đóng mở | Dùng **Personalized Pro Drill Videos** hoặc **Practice Plyometric Videos**. Vào **Content → Groups → Add Group** rồi mở nhóm và chọn **Videos → Add Video**. Mỗi nhóm có **Open by default**. Bấm **×** trên nhóm để bỏ cả nhóm khỏi widget. |
+
+- Khi tạo biến thể video mới trong theme con, kế thừa `Boopickleball_Flat_Videos_Widget` cho danh sách video hoặc `Boopickleball_Training_Videos_Widget` cho nhóm đóng mở. Hai lớp nằm trong `wp-content/themes/becca-child/inc/training-videos-widget.php` và dùng chung thẻ video `.bp-media-item`, nút `.bp-play` và `boopickleball-video.js` để tải video khi người xem bấm phát. Khai báo tên và dữ liệu mặc định của layout trong `fields.json` rồi đăng ký lớp widget cùng các widget hiện có. Layout mới có thể bắt đầu với danh sách rỗng.
+- Khi chuyển widget cũ sang danh sách chỉnh sửa được, chuyển dữ liệu cũ theo thứ tự hiện có và giữ ID ảnh, URL video, tiêu đề, mô tả, thời lượng và trạng thái mở. Lưu danh sách Elementor, kể cả danh sách đã xóa hết. Dùng ID Media và các tiện ích hiển thị ảnh theo mục **Ảnh và gallery** cho section ảnh mới.
+
+## Các mục đóng mở (accordion)
+
+| Trang | Mục | Trạng thái khi tải trang | Chỗ chỉnh |
+| --- | --- | --- | --- |
+| Home | Personalized Pro Drill | Mở sẵn **Fast Exchanges** theo thiết lập gốc. Các nhóm đóng mở độc lập. | **Personalized Pro Drill Videos → Content → Groups → chọn nhóm → Open by default**. Có thể bật cho nhiều nhóm. |
+| Home | Practice Plyometric | Mở sẵn **Beginner** theo thiết lập gốc. Các nhóm đóng mở độc lập. | **Practice Plyometric Videos → Content → Groups → chọn nhóm → Open by default**. Có thể bật cho nhiều nhóm. |
+| Home | Frequently Answered Questions, 7 câu trong 2 nhóm | FAQ cũ giữ câu hợp lệ đầu tiên mở sẵn. Các câu đóng mở độc lập. | **Boopickleball FAQ → Content → nhóm câu hỏi → Questions → Open by default**, ngay dưới **Answer**. Có thể bật cho nhiều câu hoặc tắt hết. |
+| Private Coaching | FAQ, 5 câu | Tất cả thu gọn. Các câu đóng mở độc lập. | Chỉnh nội dung trong **Private Coaching Content → Content → FAQ 1–5**. Trạng thái mặc định nằm trong `.bp-pv-faq-list` của `wp-content/themes/becca-child/inc/content-layouts/private-coaching.html`. |
+| Introduction to Pickleball | FAQ, 3 câu | Tất cả thu gọn. Các câu đóng mở độc lập. | **Elementor → HTML Code**, widget `a47124e2`, khối `.bp-detail-faq`. |
+| 3-Day Pickleball Camp | Thông tin và câu hỏi về camp, 4 nhóm | Mở sẵn **Camp Program Information**. Các nhóm đóng mở độc lập. | **Elementor → HTML Code**, widget `9d0a578d`, khối `.bp-camp-accordion`. |
+
+**Guides**, **Pickleball Kitchen Control Drill** và **Where to Play Pickleball in Da Nang** có nút **Menu** thu gọn trên mobile. Các trang trong bảng cũng có menu mobile riêng với trạng thái mặc định thu gọn.
 
 ## FAQ trang chủ
 
@@ -43,6 +93,11 @@ Các shortcode và trang quản lý nằm trong `wp-content/themes/becca-child/i
 ## Nhà tài trợ và kinh nghiệm
 
 - Chỉnh widget **Boopickleball Sponsor & Experience** trong Elementor để thay logo, lời giới thiệu, trích dẫn và số liệu. Logo lấy từ Media Library. Dùng phiên bản màu chính thức và ghi đúng nguồn hoặc ngữ cảnh cho các số liệu, ví dụ ảnh chụp hồ sơ DUPR.
+
+## Footer chính sách
+
+- Chỉnh thứ tự hoặc nhãn liên kết tại **Appearance → Menus → Footer Policies**. Nội dung từng trang chỉnh tại **Pages** với mẫu **Boopickleball Policy**.
+- Menu dùng đích là trang WordPress. Người có quyền sửa trang có thể xem trước các bản nháp khi đăng nhập. Khách truy cập chỉ thấy liên kết tới các trang đã xuất bản.
 
 ## Đồng bộ local và server
 

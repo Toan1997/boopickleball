@@ -1,8 +1,8 @@
 (() => {
 	const page = document.querySelector('body.boopickleball-page [data-elementor-type="wp-page"]');
-	if (!page || typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) return;
+	if (typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) return;
 
-	const photos = new Map();
+	const photos = new WeakMap();
 	const dialog = document.createElement('dialog');
 	dialog.className = 'bp-photo-viewer';
 	dialog.setAttribute('aria-label', 'Photo viewer');
@@ -59,7 +59,8 @@
 		return button;
 	};
 
-	page.querySelectorAll('img').forEach((image) => {
+	const bindPhoto = (image) => {
+		if (photos.has(image)) return;
 		if (image.closest('.bp-play, [data-bp-video], .bp-header, .bp-footer, [aria-hidden="true"]')) return;
 
 		const control = image.closest('a[href], button, [role="button"]');
@@ -80,9 +81,11 @@
 			return;
 		}
 
-		const group = image.closest('.bp-training-gallery, .bp-gallery-slider') || image.closest('.bp-row') || page;
+		const group = image.closest('.bp-training-gallery, .bp-gallery-slider, .bp-custom-gallery') || image.closest('.bp-row') || page;
+		if (!group) return;
 		const photo = { image, source, description: campZoom?.dataset.bpLightboxAlt, group };
 		photos.set(image, photo);
+		if (!dialog.isConnected) document.body.append(dialog);
 
 		if (trigger === image) {
 			trigger.tabIndex = 0;
@@ -97,17 +100,26 @@
 		for (const button of new Set([trigger, campZoom].filter(Boolean))) {
 			button.classList.add('bp-photo-trigger');
 			button.setAttribute('aria-haspopup', 'dialog');
-			button.setAttribute('aria-label', image.alt ? `View full image: ${image.alt}` : 'View full image');
+			button.setAttribute('aria-label', image.alt ? `View full image: ${image.alt}` : button.getAttribute('aria-label') || 'View full image');
 			button.addEventListener('click', (event) => {
 				if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 				event.preventDefault();
 				openPhoto(photo, button);
 			});
 		}
-	});
+	};
 
-	if (!photos.size) return;
-	document.body.append(dialog);
+	const initialPhotos = page ? page.querySelectorAll('img') : document.querySelectorAll('.bp-custom-gallery img');
+	initialPhotos.forEach(bindPhoto);
+	const bindGalleryPreview = () => {
+		const frontend = window.elementorFrontend;
+		if (!frontend?.isEditMode()) return;
+		frontend.hooks.addAction('frontend/element_ready/boopickleball-training-gallery.default', ($widget) => {
+			$widget[0].querySelectorAll('.bp-custom-gallery img').forEach(bindPhoto);
+		});
+	};
+	if (window.elementorFrontend?.hooks) bindGalleryPreview();
+	else window.jQuery?.(window).on('elementor/frontend/init', bindGalleryPreview);
 	close.addEventListener('click', () => dialog.close());
 	previous.addEventListener('click', () => showPhoto(index - 1));
 	next.addEventListener('click', () => showPhoto(index + 1));

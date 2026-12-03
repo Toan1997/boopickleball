@@ -1,0 +1,564 @@
+{
+  "hero-actions": {
+    "title": "Homepage Buttons",
+    "groups": [
+      {"title": "Buttons and links", "fields": {
+        "main_button_1_label": ["text", "Button 1 label", "Programs & Pricing"],
+        "main_button_1_url": ["link", "Button 1 link", {"url": "#training"}],
+        "main_button_2_label": ["text", "Button 2 label", "Meet Coach Bo"],
+        "main_button_2_url": ["link", "Button 2 link", {"url": "#about"}]
+      }}
+    ]
+  },
+  "training-links": {
+    "title": "Training Shortcuts",
+    "groups": [
+      {"title": "Buttons and links", "fields": {
+        "main_label": ["text", "Intro label", "Training videos:"],
+        "main_button_1_label": ["text", "Button 1 label", "Personalized Pro Drill"],
+        "main_button_1_url": ["link", "Button 1 link", {"url": "#pro-drill"}],
+        "main_button_2_label": ["text", "Button 2 label", "Practice Plyometric"],
+        "main_button_2_url": ["link", "Button 2 link", {"url": "#plyometric"}]
+      }}
+    ]
+  },
+  "collaboration-videos": {
+    "title": "Pro Athlete Collaboration Videos",
+    "groups": [
+      {"title": "Video 1", "fields": {
+        "video_1_title": ["text", "Video title", "Inside an Athlete Training Session"],
+        "video_1_file": ["video", "Video", {"url": "/wp-content/uploads/boopickleball/athlete-training-session.mp4", "id": 0}],
+        "video_1_poster": ["image", "Poster image", {"url": "/wp-content/uploads/boopickleball/athlete-training-session-poster.webp", "id": 0}],
+        "video_1_description": ["textarea", "Description", "A look at coached movement work with a competitive pickleball player."],
+        "video_1_duration": ["text", "Duration", "00:21"]
+      }},
+      {"title": "Video 2", "fields": {
+        "video_2_title": ["text", "Video title", "Court and Gym Collaboration"],
+        "video_2_file": ["video", "Video", {"url": "/wp-content/uploads/boopickleball/court-and-gym-collaboration.mp4", "id": 0}],
+        "video_2_poster": ["image", "Poster image", {"url": "/wp-content/uploads/boopickleball/court-and-gym-collaboration-poster.webp", "id": 0}],
+        "video_2_description": ["textarea", "Description", "Training footage from the court and the athletic preparation area."],
+        "video_2_duration": ["text", "Duration", "00:33"]
+      }},
+      {"title": "Video 3", "fields": {
+        "video_3_title": ["text", "Video title", "Coached Athlete Movement"],
+        "video_3_file": ["video", "Video", {"url": "/wp-content/uploads/boopickleball/coached-athlete-movement.mp4", "id": 0}],
+        "video_3_poster": ["image", "Poster image", {"url": "/wp-content/uploads/boopickleball/coached-athlete-movement-poster.webp", "id": 0}],
+        "video_3_description": ["textarea", "Description", "Watch the coach and athlete work through a series of movement drills."],
+        "video_3_duration": ["text", "Duration", "00:22"]
+      }}
+    ]
+  },
+  "pro-drills": {
+    "title": "Personalized Pro Drill Videos",
+    "groups": [
+      {"title": "Group 1 · Fast Exchanges", "fields": {
+        "group_1_title": ["text", "Group title", "Fast Exchanges"],
+        "group_1_intro": ["textarea", "Group description", "Work on getting set for the next ball when the pace picks up."],
+        "open_first_group": ["details_open", "Open by default", "yes"]
+      }},
+      {"title": "Group 1 · Video 1", "fields": {
+        "group_1_video_1_title": ["text", "Video title", "Fast Exchanges"],
+        "group_1_video_1_file": ["video", "Video", {"url": "/wp-content/uploads/boopickleball/fast-exchanges.mp4", "id": 0}],
+        "group_1_video_1_poster": ["image", "Poster image", {"url": "/wp-content/uploads/boopickleball/fast-exchanges-poster.webp", "id": 0}],
+        "group_1_video_1_description": ["textarea", "Description", "Watch how a short swing and quick recovery leave time for the next ball."],
+        "group_1_video_1_duration": ["text", "Duration", "00:35"]
+      }},
+      {"title": "Group 1 · Video 2", "fields": {
+        "group_1_video_2_title": ["text", "Video title", "Staying Low Through a Rally"],
+        "group_1_video_2_file": ["video", "Video", {"url": "/wp-content/uploads/boopickleball/low-rally-position.mp4", "id": 0}],
+        "group_1_video_2_poster": ["image", "Poster image", {"url": "/wp-content/uploads/boopickleball/low-rally-position-poster.webp", "id": 0}],
+        "group_1_video_2_description": ["textarea", "Description", "Follow the knee bend and paddle height through repeated exchanges."],
+        "group_1_video_2_duration": ["text", "Duration", "00:32"]
+      }},
+      {"title": "Group 2 · Controlled Net Play", "fields": {
+        "group_2_title": ["text", "Group title", "Controlled Net Play"],
+        "group_2_intro": ["textarea", "Group description", "Watch paddle control and spacing during a slower exchange at the net."],
+        "group_2_open_by_default": ["details_open", "Open by default", ""]
+      }},
+      {"title": "Group 2 · Video 1", "fields": {
+        "group_2_video_1_title": ["text", "Video title", "Controlled Net Rally"],
+        "group_2_video_1_file": ["video", "Video", {"url": "/wp-content/uploads/boopickleball/controlled-net-rally.mp4", "id": 0}],
+        "group_2_video_1_poster": ["image", "Poster image", {"url": "/wp-content/uploads/boopickleball/controlled-net-rally-poster.webp", "id": 0}],
+        "group_2_video_1_description": ["textarea", "Description", "Study the spacing and paddle control during a compact net exchange."],
+        "group_2_video_1_duration": ["text", "Duration", "00:18"]
+      }},
+      {"title": "Group 3 · Shot Breakdown", "fields": {
+        "group_3_title": ["text", "Group title", "Shot Breakdown"],
+        "group_3_intro": ["textarea", "Group description", "Compare resets, volleys, and flicks in a single sequence."],
+        "group_3_open_by_default": ["details_open", "Open by default", ""]
+      }},
+      {"title": "Group 3 · Video 1", "fields": {
+        "group_3_video_1_title": ["text", "Video title", "Reset, Volley, Flick"],
+        "group_3_video_1_file": ["video", "Video", {"url": "/wp-content/uploads/boopickleball/reset-volley-flick.mp4", "id": 0}],
+        "group_3_video_1_poster": ["image", "Poster image", {"url": "/wp-content/uploads/boopickleball/reset-volley-flick-poster.webp", "id": 0}],
+        "group_3_video_1_description": ["textarea", "Description", "Compare the softer reset, the block volley, and the compact flick in one sequence."],
+        "group_3_video_1_duration": ["text", "Duration", "00:27"]
+      }},
+      {"title": "Group 4 · Ready Position and Recovery", "fields": {
+        "group_4_title": ["text", "Group title", "Ready Position and Recovery"],
+        "group_4_intro": ["textarea", "Group description", "See what the feet and paddle do between shots."],
+        "group_4_open_by_default": ["details_open", "Open by default", ""]
+      }},
+      {"title": "Group 4 · Video 1", "fields": {
+        "group_4_video_1_title": ["text", "Video title", "Ready Position and Recovery"],
+        "group_4_video_1_file": ["video", "Video", {"url": "/wp-content/uploads/boopickleball/ready-position-and-recovery.mp4", "id": 0}],
+        "group_4_video_1_poster": ["image", "Poster image", {"url": "/wp-content/uploads/boopickleball/ready-position-and-recovery-poster.webp", "id": 0}],
+        "group_4_video_1_description": ["textarea", "Description", "Focus on how the player resets the feet and paddle after contact."],
+        "group_4_video_1_duration": ["text", "Duration", "00:21"]
+      }},
+      {"title": "Group 5 · Rally Rhythm and Pace", "fields": {
+        "group_5_title": ["text", "Group title", "Rally Rhythm and Pace"],
+        "group_5_intro": ["textarea", "Group description", "Study changes in tempo and how players respond."],
+        "group_5_open_by_default": ["details_open", "Open by default", ""]
+      }},
+      {"title": "Group 5 · Video 1", "fields": {
+        "group_5_video_1_title": ["text", "Video title", "Rally Rhythm"],
+        "group_5_video_1_file": ["video", "Video", {"url": "/wp-content/uploads/boopickleball/rally-rhythm.mp4", "id": 0}],
+        "group_5_video_1_poster": ["image", "Poster image", {"url": "/wp-content/uploads/boopickleball/rally-rhythm-poster.webp", "id": 0}],
+        "group_5_video_1_description": ["textarea", "Description", "Watch the time between contacts and the ready position after each shot."],
+        "group_5_video_1_duration": ["text", "Duration", "00:32"]
+      }},
+      {"title": "Group 5 · Video 2", "fields": {
+        "group_5_video_2_title": ["text", "Video title", "Changing the Pace"],
+        "group_5_video_2_file": ["video", "Video", {"url": "/wp-content/uploads/boopickleball/changing-the-pace.mp4", "id": 0}],
+        "group_5_video_2_poster": ["image", "Poster image", {"url": "/wp-content/uploads/boopickleball/changing-the-pace-poster.webp", "id": 0}],
+        "group_5_video_2_description": ["textarea", "Description", "Compare the speed of successive shots and how both players adjust."],
+        "group_5_video_2_duration": ["text", "Duration", "00:37"]
+      }},
+      {"title": "Group 6 · Point Pattern Review", "fields": {
+        "group_6_title": ["text", "Group title", "Point Pattern Review"],
+        "group_6_intro": ["textarea", "Group description", "Use the wide court view to follow the shape of the point."],
+        "group_6_open_by_default": ["details_open", "Open by default", ""]
+      }},
+      {"title": "Group 6 · Video 1", "fields": {
+        "group_6_video_1_title": ["text", "Video title", "Point Pattern Replay"],
+        "group_6_video_1_file": ["video", "Video", {"url": "/wp-content/uploads/boopickleball/point-pattern-replay.mp4", "id": 0}],
+        "group_6_video_1_poster": ["image", "Poster image", {"url": "/wp-content/uploads/boopickleball/point-pattern-replay-poster.webp", "id": 0}],
+        "group_6_video_1_description": ["textarea", "Description", "Follow the point from the wide angle and watch how court position changes."],
+        "group_6_video_1_duration": ["text", "Duration", "00:29"]
+      }}
+    ]
+  },
+  "plyometric": {
+    "title": "Practice Plyometric Videos",
+    "groups": [
+      {"title": "Group 1 · Beginner", "fields": {
+        "group_1_title": ["text", "Group title", "Beginner"],
+        "group_1_intro": ["textarea", "Group description", "Build control in basic stances, landings, and changes of position."],
+        "open_first_group": ["details_open", "Open by default", "yes"]
+      }},
+      {"title": "Group 1 · Video 1", "fields": {
+        "group_1_video_1_title": ["text", "Video title", "Coached Movement Progression"],
+        "group_1_video_1_file": ["video", "Video", {"url": "/wp-content/uploads/boopickleball/coached-movement-progression.mp4", "id": 0}],
+        "group_1_video_1_poster": ["image", "Poster image", {"url": "/wp-content/uploads/boopickleball/coached-movement-progression-poster.webp", "id": 0}],
+        "group_1_video_1_description": ["textarea", "Description", "A look at how a movement is introduced and rehearsed with coaching."],
+        "group_1_video_1_duration": ["text", "Duration", "00:13"]
+      }},
+      {"title": "Group 1 · Video 2", "fields": {
+        "group_1_video_2_title": ["text", "Video title", "Split Stance and Reach"],
+        "group_1_video_2_file": ["video", "Video", {"url": "/wp-content/uploads/boopickleball/split-stance-and-reach.mp4", "id": 0}],
+        "group_1_video_2_poster": ["image", "Poster image", {"url": "/wp-content/uploads/boopickleball/split-stance-and-reach-poster.webp", "id": 0}],
+        "group_1_video_2_description": ["textarea", "Description", "Follow the changes in stance and arm position through the movement."],
+        "group_1_video_2_duration": ["text", "Duration", "00:20"]
+      }},
+      {"title": "Group 1 · Video 3", "fields": {
+        "group_1_video_3_title": ["text", "Video title", "Landing and Stability"],
+        "group_1_video_3_file": ["video", "Video", {"url": "/wp-content/uploads/boopickleball/landing-and-stability.mp4", "id": 0}],
+        "group_1_video_3_poster": ["image", "Poster image", {"url": "/wp-content/uploads/boopickleball/landing-and-stability-poster.webp", "id": 0}],
+        "group_1_video_3_description": ["textarea", "Description", "Watch the athlete absorb the landing and regain a steady position."],
+        "group_1_video_3_duration": ["text", "Duration", "00:17"]
+      }},
+      {"title": "Group 2 · Intermediate", "fields": {
+        "group_2_title": ["text", "Group title", "Intermediate"],
+        "group_2_intro": ["textarea", "Group description", "Add lateral movement, balance work, and more demanding court patterns."],
+        "group_2_open_by_default": ["details_open", "Open by default", ""]
+      }},
+      {"title": "Group 2 · Video 1", "fields": {
+        "group_2_video_1_title": ["text", "Video title", "Court Movement Drill"],
+        "group_2_video_1_file": ["video", "Video", {"url": "/wp-content/uploads/boopickleball/court-movement-drill.mp4", "id": 0}],
+        "group_2_video_1_poster": ["image", "Poster image", {"url": "/wp-content/uploads/boopickleball/court-movement-drill-poster.webp", "id": 0}],
+        "group_2_video_1_description": ["textarea", "Description", "An on-court movement sequence focused on changing position efficiently."],
+        "group_2_video_1_duration": ["text", "Duration", "00:21"]
+      }},
+      {"title": "Group 2 · Video 2", "fields": {
+        "group_2_video_2_title": ["text", "Video title", "Strength and Balance"],
+        "group_2_video_2_file": ["video", "Video", {"url": "/wp-content/uploads/boopickleball/strength-and-balance.mp4", "id": 0}],
+        "group_2_video_2_poster": ["image", "Poster image", {"url": "/wp-content/uploads/boopickleball/strength-and-balance-poster.webp", "id": 0}],
+        "group_2_video_2_description": ["textarea", "Description", "A training sequence combining lower-body strength with balance work."],
+        "group_2_video_2_duration": ["text", "Duration", "00:33"]
+      }},
+      {"title": "Group 2 · Video 3", "fields": {
+        "group_2_video_3_title": ["text", "Video title", "Balance and Medicine Ball"],
+        "group_2_video_3_file": ["video", "Video", {"url": "/wp-content/uploads/boopickleball/balance-and-medicine-ball.mp4", "id": 0}],
+        "group_2_video_3_poster": ["image", "Poster image", {"url": "/wp-content/uploads/boopickleball/balance-and-medicine-ball-poster.webp", "id": 0}],
+        "group_2_video_3_description": ["textarea", "Description", "See how controlled stances and medicine-ball work fit into a training session."],
+        "group_2_video_3_duration": ["text", "Duration", "00:25"]
+      }},
+      {"title": "Group 2 · Video 4", "fields": {
+        "group_2_video_4_title": ["text", "Video title", "Lateral Movement Progressions"],
+        "group_2_video_4_file": ["video", "Video", {"url": "/wp-content/uploads/boopickleball/lateral-movement-progressions.mp4", "id": 0}],
+        "group_2_video_4_poster": ["image", "Poster image", {"url": "/wp-content/uploads/boopickleball/lateral-movement-progressions-poster.webp", "id": 0}],
+        "group_2_video_4_description": ["textarea", "Description", "Compare the side-to-side movements and how the athletes regain balance."],
+        "group_2_video_4_duration": ["text", "Duration", "00:15"]
+      }},
+      {"title": "Group 3 · Professional", "fields": {
+        "group_3_title": ["text", "Group title", "Professional"],
+        "group_3_intro": ["textarea", "Group description", "Explore higher-demand movement sequences, platform work, and quick footwork."],
+        "group_3_open_by_default": ["details_open", "Open by default", ""]
+      }},
+      {"title": "Group 3 · Video 1", "fields": {
+        "group_3_video_1_title": ["text", "Video title", "Box and Court Drills"],
+        "group_3_video_1_file": ["video", "Video", {"url": "/wp-content/uploads/boopickleball/box-and-court-drills.mp4", "id": 0}],
+        "group_3_video_1_poster": ["image", "Poster image", {"url": "/wp-content/uploads/boopickleball/box-and-court-drills-poster.webp", "id": 0}],
+        "group_3_video_1_description": ["textarea", "Description", "A mixed training sequence that moves between the box and the court."],
+        "group_3_video_1_duration": ["text", "Duration", "00:14"]
+      }},
+      {"title": "Group 3 · Video 2", "fields": {
+        "group_3_video_2_title": ["text", "Video title", "Hurdle Footwork and Drive"],
+        "group_3_video_2_file": ["video", "Video", {"url": "/wp-content/uploads/boopickleball/hurdle-footwork-and-drive.mp4", "id": 0}],
+        "group_3_video_2_poster": ["image", "Poster image", {"url": "/wp-content/uploads/boopickleball/hurdle-footwork-and-drive-poster.webp", "id": 0}],
+        "group_3_video_2_description": ["textarea", "Description", "Watch quick steps over low hurdles and the transition to a forceful push."],
+        "group_3_video_2_duration": ["text", "Duration", "00:35"]
+      }},
+      {"title": "Group 3 · Video 3", "fields": {
+        "group_3_video_3_title": ["text", "Video title", "Single-Leg Platform Control"],
+        "group_3_video_3_file": ["video", "Video", {"url": "/wp-content/uploads/boopickleball/single-leg-platform-control.mp4", "id": 0}],
+        "group_3_video_3_poster": ["image", "Poster image", {"url": "/wp-content/uploads/boopickleball/single-leg-platform-control-poster.webp", "id": 0}],
+        "group_3_video_3_description": ["textarea", "Description", "Notice how the athlete controls balance while working on a raised platform."],
+        "group_3_video_3_duration": ["text", "Duration", "00:21"]
+      }},
+      {"title": "Group 3 · Video 4", "fields": {
+        "group_3_video_4_title": ["text", "Video title", "Coached Athletic Circuit"],
+        "group_3_video_4_file": ["video", "Video", {"url": "/wp-content/uploads/boopickleball/coached-athletic-circuit.mp4", "id": 0}],
+        "group_3_video_4_poster": ["image", "Poster image", {"url": "/wp-content/uploads/boopickleball/coached-athletic-circuit-poster.webp", "id": 0}],
+        "group_3_video_4_description": ["textarea", "Description", "See multiple drills combined in one coached training sequence."],
+        "group_3_video_4_duration": ["text", "Duration", "00:35"]
+      }}
+    ]
+  },
+  "match-videos": {
+    "title": "Match Play Videos",
+    "groups": [
+      {"title": "Video 1", "fields": {
+        "video_1_title": ["text", "Video title", "The Shake and Bake"],
+        "video_1_file": ["video", "Video", {"url": "/wp-content/uploads/boopickleball/shake-and-bake-doubles.mp4", "id": 0}],
+        "video_1_poster": ["image", "Poster image", {"url": "/wp-content/uploads/boopickleball/shake-and-bake-doubles-poster.webp", "id": 0}],
+        "video_1_description": ["textarea", "Description", "Watch how one player drives the ball while the partner moves in for the next shot."],
+        "video_1_duration": ["text", "Duration", "00:26"]
+      }},
+      {"title": "Video 2", "fields": {
+        "video_2_title": ["text", "Video title", "Transitioning to the Net"],
+        "video_2_file": ["video", "Video", {"url": "/wp-content/uploads/boopickleball/transition-to-the-net.mp4", "id": 0}],
+        "video_2_poster": ["image", "Poster image", {"url": "/wp-content/uploads/boopickleball/transition-to-the-net-poster.webp", "id": 0}],
+        "video_2_description": ["textarea", "Description", "Follow how the pair advances and gets set for the next exchange."],
+        "video_2_duration": ["text", "Duration", "00:24"]
+      }},
+      {"title": "Video 3", "fields": {
+        "video_3_title": ["text", "Video title", "Doubles Court Coverage"],
+        "video_3_file": ["video", "Video", {"url": "/wp-content/uploads/boopickleball/doubles-court-coverage.mp4", "id": 0}],
+        "video_3_poster": ["image", "Poster image", {"url": "/wp-content/uploads/boopickleball/doubles-court-coverage-poster.webp", "id": 0}],
+        "video_3_description": ["textarea", "Description", "Watch how both players adjust their spacing as the rally moves across the court."],
+        "video_3_duration": ["text", "Duration", "00:33"]
+      }}
+    ]
+  },
+  "testimonials": {
+    "title": "Student Testimonials",
+    "groups": [
+      {"title": "Heading", "fields": {
+        "heading_label": ["text", "Intro label", "Student Testimonials"],
+        "heading_title": ["text", "Section title", "Quality & Trust"]
+      }},
+      {"title": "Slider", "fields": {
+        "autoplay_photos": ["switcher", "Autoplay photos", ""]
+      }},
+      {"title": "Testimonial 1", "fields": {
+        "player_1_quote": ["textarea", "Testimonial", "Was able to get a one hour coaching with Coach Nguyen Ho and it was definitely one of the highlights of my visit in Da Nang. I wish I had more time to go back. Coach was very fluent in English so foreigners won’t have to worry about communicating. He focused on what I wanted to learn, and I was able to apply it when I came back to the Philippines. Would definitely come back if given the chance!"],
+        "player_1_name": ["text", "Player name", "Christine"],
+        "player_1_country": ["text", "Country line", "From Philippines 🇵🇭"],
+        "player_1_photo": ["image", "Player photo", {"url": "/wp-content/uploads/boopickleball/collaboration-athletes-on-court.webp", "id": 0}],
+        "player_1_photo_alt": ["text", "Player photo alt text", "Pickleball coaching with a player on court"]
+      }},
+      {"title": "Testimonial 2", "fields": {
+        "player_2_quote": ["textarea", "Testimonial", "Had two 1 on 1 coaching sessions for 2 hrs with Coach Ho. Really great tips and will customize your session based on the areas you want to improve on. Perfect for players from the US around the 4.0-5.0 skill set. Coach Ho knows what he’s doing and can explain concepts well. Good price, great experience, and good courts as well."],
+        "player_2_name": ["text", "Player name", "Khang"],
+        "player_2_country": ["text", "Country line", "From USA 🇺🇸"],
+        "player_2_photo": ["image", "Player photo", {"url": "/wp-content/uploads/boopickleball/collaboration-athlete-group-on-court.webp", "id": 0}],
+        "player_2_photo_alt": ["text", "Player photo alt text", "Players after a pickleball coaching session"]
+      }},
+      {"title": "Testimonial 3", "fields": {
+        "player_3_quote": ["textarea", "Testimonial", "Coach Ho’s ability to break down complex shot techniques is unmatched. He deeply analyses your gameplay and spots the tiny adjustments, like paddle angle or footwork tweaks, that make a massive difference. Professional, insightful, and highly effective!"],
+        "player_3_name": ["text", "Player name", "Victor"],
+        "player_3_country": ["text", "Country line", "From Singapore 🇸🇬"],
+        "player_3_photo": ["image", "Player photo", {"url": "/wp-content/uploads/boopickleball/collaboration-athletes-after-training.webp", "id": 0}],
+        "player_3_photo_alt": ["text", "Player photo alt text", "Pickleball players together after training"]
+      }}
+    ]
+  },
+  "about-coach": {
+    "title": "Meet Coach Bo",
+    "groups": [
+      {"title": "Headings", "fields": {
+        "heading_title": ["text", "Section title", "Meet Coach Bo."],
+        "heading_subtitle_1": ["text", "Profile heading", "A Player. A Coach. An Organizer."],
+        "heading_subtitle_2": ["text", "Videos heading", "Precision Play. Professional Results."]
+      }},
+      {"title": "Coach tab", "fields": {
+        "coach_tab_label": ["text", "Tab label", "Coach"],
+        "coach_title": ["text", "Tab heading", "Dedicated Pickleball Coach"],
+        "coach_description": ["textarea", "Description", "Coach Bo builds focused lessons around each player’s goals. Sessions combine practical drills, shot mechanics, movement, and doubles tactics to help players develop their game."],
+        "coach_photo": ["image", "Profile photo", {"url": "/wp-content/uploads/boopickleball/coach-phuc-portrait.webp", "id": 0}],
+        "coach_photo_alt": ["text", "Profile photo alt text", "Coach Bo with pickleball paddles and court shoes"]
+      }},
+      {"title": "Player tab", "fields": {
+        "player_tab_label": ["text", "Tab label", "Player"],
+        "player_title": ["text", "Tab heading", "Competitive Pickleball Player"],
+        "player_description": ["textarea", "Description (1)", "Coach Bo brings his on-court experience into each lesson. His doubles DUPR profile snapshot shows a rating of "],
+        "player_description_2": ["textarea", "Description (2)", "."],
+        "player_highlight": ["text", "Highlighted text", "5.106"],
+        "player_photo": ["image", "Profile photo", {"url": "/wp-content/uploads/boopickleball/coach-phuc-doubles-dupr-profile.webp", "id": 0}],
+        "player_photo_alt": ["text", "Profile photo alt text", "Coach Bo’s DUPR doubles profile showing a 5.106 rating"]
+      }},
+      {"title": "Organizer tab", "fields": {
+        "organizer_tab_label": ["text", "Tab label", "Organizer"],
+        "organizer_title": ["text", "Tab heading", "Growing the Pickleball Community"],
+        "organizer_description": ["textarea", "Description", "From group training to camps and match play, Coach Bo brings players together to learn, practice, and enjoy pickleball in Da Nang."],
+        "organizer_photo": ["image", "Profile photo", {"url": "/wp-content/uploads/boopickleball/pickleball-athlete-group.webp", "id": 0}],
+        "organizer_photo_alt": ["text", "Profile photo alt text", "Coach Bo with a group of pickleball players in Da Nang"]
+      }},
+      {"title": "Video 1", "fields": {
+        "video_1_title": ["text", "Video title", "On-Court Match Play"],
+        "video_1_file": ["video", "Video", {"url": "/wp-content/uploads/boopickleball/point-pattern-replay.mp4", "id": 0}],
+        "video_1_poster": ["image", "Poster image", {"url": "/wp-content/uploads/boopickleball/point-pattern-replay-poster.webp", "id": 0}],
+        "video_1_poster_alt": ["text", "Poster image alt text", "Preview of Coach Bo demonstrating point patterns"]
+      }},
+      {"title": "Video 2", "fields": {
+        "video_2_title": ["text", "Video title", "Doubles Court Coverage"],
+        "video_2_file": ["video", "Video", {"url": "/wp-content/uploads/boopickleball/doubles-court-coverage.mp4", "id": 0}],
+        "video_2_poster": ["image", "Poster image", {"url": "/wp-content/uploads/boopickleball/doubles-court-coverage-poster.webp", "id": 0}],
+        "video_2_poster_alt": ["text", "Poster image alt text", "Preview of a doubles court coverage drill"]
+      }}
+    ]
+  },
+  "connect": {
+    "title": "Let’s Connect",
+    "groups": [
+      {"title": "Heading", "fields": {
+        "heading_title": ["text", "Section title", "Let’s Connect."],
+        "heading_intro": ["textarea", "Intro text", "Coaching. Partnerships. Let’s talk."]
+      }},
+      {"title": "Contact card 1", "fields": {
+        "card_1_title": ["text", "Card title", "Private Coaching"],
+        "card_1_description": ["textarea", "Description", "Custom packages, group clinics, or specialized training."],
+        "card_1_button_1_label": ["text", "Button 1 label", "WhatsApp Me"],
+        "card_1_button_1_url": ["link", "Button 1 link", {"url": "https://wa.me/84932553955"}]
+      }},
+      {"title": "Contact card 2", "fields": {
+        "card_2_title": ["text", "Card title", "Business & Collab"],
+        "card_2_description": ["textarea", "Description", "Sponsorships, court collaborations, or business inquiries."],
+        "card_2_button_1_label": ["text", "Button 1 label", "Send Email"],
+        "card_2_button_1_url": ["link", "Button 1 link", {"url": "#contact"}],
+        "card_2_button_1_tooltip": ["text", "Button 1 tooltip", "Business email link will be added later"]
+      }},
+      {"title": "Contact card 3", "fields": {
+        "card_3_title": ["text", "Card title", "Contact Coach Bo"],
+        "card_3_description": ["textarea", "Description", "For coaching, partnerships, or questions, message Coach Bo directly."],
+        "card_3_button_1_label": ["text", "Button 1 label", "WhatsApp"],
+        "card_3_button_1_url": ["link", "Button 1 link", {"url": "https://wa.me/84932553955"}],
+        "card_3_button_2_label": ["text", "Button 2 label", "Facebook"],
+        "card_3_button_2_url": ["link", "Button 2 link", {"url": "https://www.facebook.com/bo.ho.31542/"}]
+      }}
+    ]
+  },
+  "private-coaching": {
+    "title": "Private Coaching Content",
+    "groups": [
+      {"title": "Header menu", "fields": {
+        "navigation_button_1_label": ["text", "Menu item 1 label", "Programs & Pricing"],
+        "navigation_button_1_url": ["link", "Menu item 1 link", {"url": "/#training"}],
+        "navigation_button_2_label": ["text", "Menu item 2 label", "Coaching Method"],
+        "navigation_button_2_url": ["link", "Menu item 2 link", {"url": "#framework"}],
+        "navigation_button_3_label": ["text", "Menu item 3 label", "Packages"],
+        "navigation_button_3_url": ["link", "Menu item 3 link", {"url": "#pricing"}],
+        "navigation_button_4_label": ["text", "Menu item 4 label", "FAQs"],
+        "navigation_button_4_url": ["link", "Menu item 4 link", {"url": "#faq"}],
+        "navigation_button_5_label": ["text", "Menu item 5 label", "Book a Lesson"],
+        "navigation_button_5_url": ["link", "Menu item 5 link", {"url": "#booking"}],
+        "navigation_button_brand_label": ["text", "Brand brand label", "Boopickleball"],
+        "navigation_button_brand_url": ["link", "Brand brand link", {"url": "/"}]
+      }},
+      {"title": "Footer", "fields": {
+        "footer_button_brand_label": ["text", "Brand brand label", "Boopickleball"],
+        "footer_button_brand_url": ["link", "Brand brand link", {"url": "/"}],
+        "footer_button_1_label": ["text", "Footer item 1 label", "Programs & Pricing"],
+        "footer_button_1_url": ["link", "Footer item 1 link", {"url": "/#training"}],
+        "footer_button_2_label": ["text", "Footer item 2 label", "Back to top ↑"],
+        "footer_button_2_url": ["link", "Footer item 2 link", {"url": "#top"}]
+      }},
+      {"title": "Hero", "fields": {
+        "section_1_kicker": ["text", "Intro label", "BOOPICKLEBALL · DA NANG, VIETNAM"],
+        "section_1_paragraph_1": ["textarea", "Text 1", "Personal coaching, built around your game."],
+        "section_1_heading_1": ["text", "Heading", "Elite Private Pickleball Coaching"],
+        "section_1_paragraph_2": ["textarea", "Text 2", "A personalized progression plan to sharpen your shots, improve your decisions, and bring more confidence to every point."],
+        "section_1_point_1": ["text", "Point 1", "60-minute session"],
+        "section_1_point_2": ["text", "Point 2", "One-on-one or small group"],
+        "section_1_button_1_label": ["text", "Button 1 label", "Choose Your Lesson"],
+        "section_1_button_1_url": ["link", "Button 1 link", {"url": "#pricing"}],
+        "section_1_button_2_label": ["text", "Button 2 label", "See What’s Included "],
+        "section_1_button_2_url": ["link", "Button 2 link", {"url": "#included"}],
+        "section_1_photo_1": ["image", "Coaching image", {"url": "/wp-content/uploads/boopickleball/coach-phuc-on-court.webp", "id": 0}],
+        "section_1_photo_1_alt": ["text", "Coaching image alt text", "Coach Bo reaching for a low ball on a blue pickleball court"]
+      }},
+      {"title": "Lesson inclusions", "fields": {
+        "section_2_kicker": ["text", "Intro label", "A SESSION WITH PURPOSE"],
+        "section_2_heading_1": ["text", "Heading", "What’s Included in Your Lesson?"],
+        "section_2_paragraph_1": ["textarea", "Text 1", "Focused coaching time shaped around the part of your game you want to improve."],
+        "section_2_heading_2": ["text", "Heading 2", "Personalized Focus"],
+        "section_2_paragraph_2": ["textarea", "Text 2", "Choose a shot, movement pattern, or doubles situation to work on with Coach Bo."],
+        "section_2_heading_3": ["text", "Heading 3", "Targeted Practice"],
+        "section_2_paragraph_3": ["textarea", "Text 3", "Build consistency through purposeful repetitions and clear coaching cues."],
+        "section_2_heading_4": ["text", "Heading 4", "Practical Feedback"],
+        "section_2_paragraph_4": ["textarea", "Text 4", "Review your technique and apply what you practiced in realistic rally situations."],
+        "section_2_button_1_label": ["text", "Button 1 label", "See the Coaching Method"],
+        "section_2_button_1_url": ["link", "Button 1 link", {"url": "#framework"}]
+      }},
+      {"title": "Common challenges", "fields": {
+        "section_3_kicker": ["text", "Intro label", "A MORE PERSONAL WAY TO TRAIN"],
+        "section_3_heading_1": ["text", "Heading", "Stuck on a plateau?"],
+        "section_3_paragraph_1": ["textarea", "Text 1", "When the same errors keep showing up, focused feedback can help you understand what to adjust and what to practice next."],
+        "section_3_point_1": ["text", "Point 1", "Unforced errors around the kitchen line"],
+        "section_3_point_2": ["text", "Point 2", "Inconsistent resets or third-shot drops"],
+        "section_3_point_3": ["text", "Point 3", "Unclear positioning during doubles rallies"],
+        "section_3_paragraph_2": ["textarea", "Text 2", "Private coaching gives you time to work through your priorities, one skill at a time, and connect technique with decision-making."],
+        "section_3_paragraph_3": ["textarea", "Text 3", "Practice with a clear focus."],
+        "section_3_point_4": ["text", "Point 4", "Make every repetition count."],
+        "section_3_button_1_label": ["text", "Button 1 label", "Explore the lesson package "],
+        "section_3_button_1_url": ["link", "Button 1 link", {"url": "#pricing"}]
+      }},
+      {"title": "Pro drills", "fields": {
+        "section_4_kicker": ["text", "Intro label", "PERSONALIZED PRO DRILLS"],
+        "section_4_heading_1": ["text", "Heading", "Build the habits you can take into a match."],
+        "section_4_paragraph_1": ["textarea", "Text 1", "Work on repeatable movement and shot mechanics, then connect your practice to the point in front of you."],
+        "section_4_paragraph_2": ["textarea", "Text 2", "High-repetition practice with attention to your chosen skill."],
+        "section_4_point_1": ["text", "Point 1", "Personalized Pro Drill"],
+        "section_4_paragraph_3": ["textarea", "Text 3", "Clear feedback helps you understand your next adjustment."],
+        "section_4_point_2": ["text", "Point 2", "Fast-track Progression"],
+        "section_4_paragraph_4": ["textarea", "Text 4", "Finish by applying the focus of the session in rally situations."],
+        "section_4_point_3": ["text", "Point 3", "Proven in Practice"]
+      }},
+      {"title": "Coaching video", "fields": {
+        "section_5_kicker": ["text", "Intro label", "ON-COURT TRAINING"],
+        "section_5_heading_1": ["text", "Heading", "See the coaching in action."],
+        "section_5_paragraph_1": ["textarea", "Text 1", "A look at the movement, drills, and court work behind each session."],
+        "section_5_video_poster": ["image", "Video poster", {"url": "/wp-content/uploads/boopickleball/coach-phuc-on-court.webp", "id": 0}],
+        "section_5_video": ["video", "Video", {"url": "/wp-content/uploads/boopickleball/coached-athlete-movement.mp4", "id": 0}]
+      }},
+      {"title": "Coaching framework", "fields": {
+        "section_6_kicker": ["text", "Intro label", "THE COACHING FRAMEWORK"],
+        "section_6_heading_1": ["text", "Heading", "Elite Coaching Framework."],
+        "section_6_paragraph_1": ["textarea", "Text 1", "A clear progression from understanding your game to applying skills under pressure."],
+        "section_6_heading_2": ["text", "Heading 2", "Game Assessment"],
+        "section_6_paragraph_2": ["textarea", "Text 2", "Identify the shots, movement patterns, and decisions you want to improve."],
+        "section_6_heading_3": ["text", "Heading 3", "Precision Target Drills"],
+        "section_6_paragraph_3": ["textarea", "Text 3", "Practice with structured repetitions and cues tailored to your focus."],
+        "section_6_heading_4": ["text", "Heading 4", "Match-Play Application"],
+        "section_6_paragraph_4": ["textarea", "Text 4", "Bring the skill into rally situations and work on when to use it."]
+      }},
+      {"title": "Packages – introduction", "fields": {
+        "section_7_kicker": ["text", "Intro label", "PERSONALIZED PROGRESSION"],
+        "section_7_heading_1": ["text", "Heading", "Flexible Coaching Packages."],
+        "section_7_paragraph_1": ["textarea", "Text 1", "Choose the progression that fits your goals, from a single focused lesson to a 12-session training plan."],
+        "section_7_footnote": ["textarea", "Package footnote", "*Additional player: +$20 / 500,000 VND per session. Confirm details when booking."]
+      }},
+      {"title": "Package 1", "fields": {
+        "package_1_badge": ["text", "Package badge", "Quick Start"],
+        "package_1_title": ["text", "Package name", "Drop-in or Tourist"],
+        "package_1_length": ["text", "Lesson count", "(1 Lesson)"],
+        "package_1_description": ["textarea", "Description", "Best for traveling players or anyone looking for a rapid technical upgrade."],
+        "package_1_price": ["text", "Price", "1,300,000 VND"],
+        "package_1_price_note": ["text", "Alternate price", "Or $50"],
+        "package_1_button_1_label": ["text", "Button 1 label", "Choose 1-Pack"],
+        "package_1_button_1_url": ["link", "Button 1 link", {"url": "#booking"}],
+        "package_1_benefit_1": ["text", "Benefit 1", "1 x 60-Minute Intensive Lesson"],
+        "package_1_benefit_2": ["text", "Benefit 2", "1-on-1 Personalized Attention"],
+        "package_1_benefit_3": ["text", "Benefit 3", "Customized Drills"],
+        "package_1_benefit_4": ["text", "Benefit 4", "Flexible Schedule"],
+        "package_1_benefit_5": ["text", "Benefit 5", "Optional Additional Pax*"]
+      }},
+      {"title": "Package 2", "fields": {
+        "package_2_badge": ["text", "Package badge", "Popular Choice"],
+        "package_2_title": ["text", "Package name", "Core Progression Pack"],
+        "package_2_length": ["text", "Lesson count", "(6 Lessons)"],
+        "package_2_description": ["textarea", "Description", "Players determined to completely rebuild a specific stroke (e.g. third-shot drop)."],
+        "package_2_price": ["text", "Price", "7,800,000 VND"],
+        "package_2_price_note": ["text", "Alternate price", "Or $300"],
+        "package_2_button_1_label": ["text", "Button 1 label", "Choose 6-Pack"],
+        "package_2_button_1_url": ["link", "Button 1 link", {"url": "#booking"}],
+        "package_2_benefit_1": ["text", "Benefit 1", "Free Extra 30 Minutes"],
+        "package_2_benefit_2": ["text", "Benefit 2", "6 x 60-Minute Intensive Lessons"],
+        "package_2_benefit_3": ["text", "Benefit 3", "1-on-1 Personalized Attention"],
+        "package_2_benefit_4": ["text", "Benefit 4", "Flexible Schedule"],
+        "package_2_benefit_5": ["text", "Benefit 5", "Skill Assessment & Goals"],
+        "package_2_benefit_6": ["text", "Benefit 6", "Deep-Dive into Techniques & Strategies"],
+        "package_2_benefit_7": ["text", "Benefit 7", "Shareable with your friends"]
+      }},
+      {"title": "Package 3", "fields": {
+        "package_3_badge": ["text", "Package badge", "Most Value"],
+        "package_3_title": ["text", "Package name", "Match-Ready Pack"],
+        "package_3_length": ["text", "Lesson count", "(12 Lessons)"],
+        "package_3_description": ["textarea", "Description", "Competitive players aiming to climb DUPR ratings or win local tournaments."],
+        "package_3_price": ["text", "Price", "15,600,000 VND"],
+        "package_3_price_note": ["text", "Alternate price", "Or $600"],
+        "package_3_button_1_label": ["text", "Button 1 label", "Choose 12-Pack"],
+        "package_3_button_1_url": ["link", "Button 1 link", {"url": "#booking"}],
+        "package_3_benefit_1": ["text", "Benefit 1", "Free Extra 1 Hour"],
+        "package_3_benefit_2": ["text", "Benefit 2", "12 x 60-Minute Masterclass Lessons"],
+        "package_3_benefit_3": ["text", "Benefit 3", "1-on-1 Personalized Attention"],
+        "package_3_benefit_4": ["text", "Benefit 4", "Flexible Schedule"],
+        "package_3_benefit_5": ["text", "Benefit 5", "Comprehensive Court Overhaul (Techniques & Strategies)"],
+        "package_3_benefit_6": ["text", "Benefit 6", "Advanced Live-Drill Match Simulations"],
+        "package_3_benefit_7": ["text", "Benefit 7", "Shareable with your friends"]
+      }},
+      {"title": "Location", "fields": {
+        "section_8_kicker": ["text", "Intro label", "TRAIN WITH BOOPICKLEBALL"],
+        "section_8_heading_1": ["text", "Heading", "Personal coaching in Da Nang."],
+        "section_8_paragraph_1": ["textarea", "Text 1", "Private pickleball coaching is available in Da Nang, Vietnam. Contact details, court location, and availability can be confirmed when scheduling."],
+        "section_8_city": ["text", "City", "DA NANG"],
+        "section_8_country": ["text", "Country", "VIETNAM"],
+        "section_8_button_1_label": ["text", "Button 1 label", "Check Booking Details"],
+        "section_8_button_1_url": ["link", "Button 1 link", {"url": "#booking"}]
+      }},
+      {"title": "FAQs", "fields": {
+        "section_9_kicker": ["text", "Intro label", "NEED TO KNOW"],
+        "section_9_heading_1": ["text", "Heading", "Frequently Asked Questions."]
+      }},
+      {"title": "FAQ 1", "fields": {
+        "faq_1_question": ["text", "Question", "How long is a private coaching session?"],
+        "faq_1_answer": ["textarea", "Answer", "Each lesson is 60 minutes."]
+      }},
+      {"title": "FAQ 2", "fields": {
+        "faq_2_question": ["text", "Question", "Can I focus on a specific shot or skill?"],
+        "faq_2_answer": ["textarea", "Answer", "Yes. Let Coach Bo know what you want to improve, such as your serve, reset, third-shot drop, movement, or doubles positioning."]
+      }},
+      {"title": "FAQ 3", "fields": {
+        "faq_3_question": ["text", "Question", "Can I train with a partner or a small group?"],
+        "faq_3_answer": ["textarea", "Answer", "One-on-one and small-group coaching formats are available. Confirm the group size and final rate when arranging your lesson."]
+      }},
+      {"title": "FAQ 4", "fields": {
+        "faq_4_question": ["text", "Question", "What does the listed price include?"],
+        "faq_4_answer": ["textarea", "Answer", "Quick Start is 1,300,000 VND () for one lesson, Core Progression is 7,800,000 VND (0) for six lessons, and Match-Ready is 15,600,000 VND (0) for 12 lessons. Confirm court and equipment arrangements when booking."]
+      }},
+      {"title": "FAQ 5", "fields": {
+        "faq_5_question": ["text", "Question", "Where do lessons take place?"],
+        "faq_5_answer": ["textarea", "Answer", "Lessons are offered in Da Nang. The court location and schedule will be confirmed before your session."]
+      }},
+      {"title": "Booking", "fields": {
+        "section_10_kicker": ["text", "Intro label", "READY TO WORK ON YOUR GAME?"],
+        "section_10_heading_1": ["text", "Heading", "Plan your next lesson."],
+        "section_10_paragraph_1": ["textarea", "Text 1", "Booking contact details will be added here. For now, review the programs or reach out through the contact information provided by Boopickleball."],
+        "section_10_button_1_label": ["text", "Button 1 label", "Explore All Programs"],
+        "section_10_button_1_url": ["link", "Button 1 link", {"url": "/#training"}]
+      }}
+    ]
+  }
+}

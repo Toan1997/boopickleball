@@ -12,12 +12,16 @@ function bp_activities_gallery_ids() {
 	return $ids;
 }
 
-function bp_activities_gallery_shortcode() {
+const BP_ACTIVITIES_DEFAULT_TITLE = 'International Pickleball Community';
+
+function bp_activities_gallery_shortcode( $attributes = array() ) {
 	$ids = bp_activities_gallery_ids();
 	if ( ! $ids ) {
 		return '';
 	}
 
+	$attributes = shortcode_atts( array( 'title' => BP_ACTIVITIES_DEFAULT_TITLE, 'autoplay' => '' ), $attributes, 'bp_activities_section' );
+	$title      = trim( (string) $attributes['title'] );
 	$gallery_id = wp_unique_id( 'bp-activities-gallery-' );
 	$photos     = array();
 	foreach ( $ids as $id ) {
@@ -48,10 +52,10 @@ function bp_activities_gallery_shortcode() {
 		<div class="bp-activities-inner">
 			<header class="bp-activities-heading">
 				<p class="bp-kicker">Activities</p>
-				<h2 id="<?php echo esc_attr( $gallery_id ); ?>-title">International Pickleball Community</h2>
+				<h2 id="<?php echo esc_attr( $gallery_id ); ?>-title"><?php echo esc_html( '' === $title ? BP_ACTIVITIES_DEFAULT_TITLE : $title ); ?></h2>
 				<p>Meet professional athletes and international guests, share the court, and capture memorable moments together.</p>
 			</header>
-			<div class="bp-gallery-slider bp-activities-slider" id="<?php echo esc_attr( $gallery_id ); ?>">
+			<div class="bp-gallery-slider bp-activities-slider" id="<?php echo esc_attr( $gallery_id ); ?>" data-gallery-autoplay="<?php echo 'yes' === $attributes['autoplay'] ? 'yes' : ''; ?>">
 				<div class="bp-activities-track-wrap">
 					<div class="bp-gallery-track bp-activities-track" tabindex="0" aria-label="Activity photos">
 						<?php foreach ( $photos as $index => $photo ) : ?>
@@ -63,7 +67,7 @@ function bp_activities_gallery_shortcode() {
 						<?php endforeach; ?>
 					</div>
 				</div>
-				<div class="bp-activities-controls" aria-label="Gallery navigation">
+				<div class="bp-activities-controls" data-gallery-controls aria-label="Gallery navigation">
 					<button type="button" class="bp-activities-arrow" data-gallery-prev aria-label="Previous activity photos"><span aria-hidden="true">&#8592;</span></button>
 					<span class="bp-activities-count" aria-live="polite"><span data-activities-current>1</span> / <?php echo esc_html( count( $photos ) ); ?></span>
 					<button type="button" class="bp-activities-arrow" data-gallery-next aria-label="Next activity photos"><span aria-hidden="true">&#8594;</span></button>
@@ -87,22 +91,26 @@ function bp_player_feedback_gallery_ids() {
 	return $ids;
 }
 
-function bp_player_feedback_gallery_shortcode() {
+const BP_FEEDBACK_DEFAULT_TITLE = 'What Players Say';
+
+function bp_player_feedback_gallery_shortcode( $attributes = array() ) {
 	$ids = bp_player_feedback_gallery_ids();
 	if ( ! $ids ) {
 		return '';
 	}
 
+	$attributes = shortcode_atts( array( 'title' => BP_FEEDBACK_DEFAULT_TITLE, 'autoplay' => '' ), $attributes, 'bp_player_feedback_gallery' );
+	$title      = trim( (string) $attributes['title'] );
 	$gallery_id = wp_unique_id( 'bp-player-feedback-' );
 	ob_start();
 	?>
 	<div class="bp-google-reviews" role="region" aria-labelledby="<?php echo esc_attr( $gallery_id ); ?>-title">
 		<div class="bp-google-reviews-heading">
 			<p class="bp-google-kicker">REAL PLAYER FEEDBACK</p>
-			<h2 id="<?php echo esc_attr( $gallery_id ); ?>-title">What Players Say</h2>
+			<h2 id="<?php echo esc_attr( $gallery_id ); ?>-title"><?php echo esc_html( '' === $title ? BP_FEEDBACK_DEFAULT_TITLE : $title ); ?></h2>
 			<p>Messages, reviews, and memorable moments shared by players after training with Coach Bo.</p>
 		</div>
-		<div class="bp-gallery-slider bp-google-image-gallery" role="region" aria-label="Player feedback photo gallery">
+		<div class="bp-gallery-slider bp-google-image-gallery" role="region" aria-label="Player feedback photo gallery" data-gallery-autoplay="<?php echo 'yes' === $attributes['autoplay'] ? 'yes' : ''; ?>">
 			<div class="bp-gallery-track" tabindex="0">
 				<?php foreach ( $ids as $index => $id ) : ?>
 					<?php $full = wp_get_attachment_image_url( $id, 'full' ); ?>
@@ -112,7 +120,7 @@ function bp_player_feedback_gallery_shortcode() {
 					</a>
 				<?php endforeach; ?>
 			</div>
-			<div class="bp-gallery-controls">
+			<div class="bp-gallery-controls" data-gallery-controls>
 				<button type="button" class="bp-gallery-arrow" data-gallery-prev aria-label="Previous feedback images">&#8592;</button>
 				<div class="bp-gallery-dots" aria-label="Choose a feedback image">
 					<?php foreach ( $ids as $index => $id ) : ?>
@@ -136,17 +144,21 @@ function bp_training_gallery_ids() {
 	return $ids;
 }
 
-function bp_training_gallery_shortcode() {
+const BP_TRAINING_GALLERY_DEFAULT_TITLE = 'Pro Player Collab Gallery';
+
+function bp_training_gallery_shortcode( $attributes = array() ) {
 	$ids = bp_training_gallery_ids();
 	if ( ! $ids ) {
 		return '';
 	}
 
+	$attributes = shortcode_atts( array( 'title' => BP_TRAINING_GALLERY_DEFAULT_TITLE ), $attributes, 'bp_training_gallery' );
+	$title      = trim( (string) $attributes['title'] );
 	$gallery_id = wp_unique_id( 'bp-training-gallery-' );
 	ob_start();
 	?>
 	<div class="bp-collab-gallery bp-training-gallery" role="region" aria-labelledby="<?php echo esc_attr( $gallery_id ); ?>-title">
-		<h3 id="<?php echo esc_attr( $gallery_id ); ?>-title">Training Gallery</h3>
+		<h3 id="<?php echo esc_attr( $gallery_id ); ?>-title"><?php echo esc_html( '' === $title ? BP_TRAINING_GALLERY_DEFAULT_TITLE : $title ); ?></h3>
 		<div class="bp-collab-photos">
 			<?php foreach ( $ids as $index => $id ) : ?>
 				<?php $full = wp_get_attachment_image_url( $id, 'full' ); ?>
@@ -165,7 +177,7 @@ add_shortcode( 'bp_training_gallery', 'bp_training_gallery_shortcode' );
 function bp_activities_gallery_admin_menu() {
 	add_media_page( 'Activities Gallery', 'Activities Gallery', 'upload_files', 'bp-activities-gallery', 'bp_activities_gallery_admin_page' );
 	add_media_page( 'Player Feedback Gallery', 'Player Feedback Gallery', 'upload_files', 'bp-player-feedback-gallery', 'bp_player_feedback_gallery_admin_page' );
-	add_media_page( 'Training Gallery', 'Training Gallery', 'upload_files', 'bp-training-gallery', 'bp_training_gallery_admin_page' );
+	add_media_page( BP_TRAINING_GALLERY_DEFAULT_TITLE, BP_TRAINING_GALLERY_DEFAULT_TITLE, 'upload_files', 'bp-training-gallery', 'bp_training_gallery_admin_page' );
 }
 add_action( 'admin_menu', 'bp_activities_gallery_admin_menu' );
 
@@ -303,10 +315,10 @@ function bp_training_gallery_admin_page() {
 	$ids = bp_training_gallery_ids();
 	?>
 	<div class="wrap">
-		<h1>Training Gallery</h1>
+		<h1><?php echo esc_html( BP_TRAINING_GALLERY_DEFAULT_TITLE ); ?></h1>
 		<p>Add or upload training photos, then remove any image you no longer want to show. Removing an image here only removes it from this gallery; it stays in the Media Library.</p>
 		<?php if ( isset( $_GET['updated'] ) ) : ?>
-			<div class="notice notice-success is-dismissible"><p>Training gallery saved.</p></div>
+			<div class="notice notice-success is-dismissible"><p>Gallery saved.</p></div>
 		<?php endif; ?>
 		<form action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
 			<input type="hidden" name="action" value="bp_save_training_gallery">
@@ -321,7 +333,7 @@ function bp_training_gallery_admin_page() {
 					</li>
 				<?php endforeach; ?>
 			</ul>
-			<?php submit_button( 'Save Training Gallery' ); ?>
+			<?php submit_button( 'Save Gallery' ); ?>
 		</form>
 	</div>
 	<?php

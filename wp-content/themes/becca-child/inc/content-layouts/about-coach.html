@@ -1,0 +1,30 @@
+<div class="bp-about-v2">
+  <header class="bp-about-v2-heading"><h2>{{heading_title}}</h2></header>
+  <div class="bp-about-v2-grid">
+    <section class="bp-about-profile" aria-labelledby="bp-about-profile-title">
+      <h3 id="bp-about-profile-title">{{heading_subtitle_1}}</h3>
+      <div class="bp-about-tabs" role="tablist" aria-label="Coach Bo profile">
+        <button type="button" id="bp-about-tab-coach" role="tab" aria-selected="true" aria-controls="bp-about-panel-coach" tabindex="0">{{coach_tab_label}}</button>
+        <button type="button" id="bp-about-tab-player" role="tab" aria-selected="false" aria-controls="bp-about-panel-player" tabindex="-1">{{player_tab_label}}</button>
+        <button type="button" id="bp-about-tab-organizer" role="tab" aria-selected="false" aria-controls="bp-about-panel-organizer" tabindex="-1">{{organizer_tab_label}}</button>
+      </div>
+      <div id="bp-about-panel-coach" class="bp-about-panel" role="tabpanel" aria-labelledby="bp-about-tab-coach" tabindex="0">
+        <h4>{{coach_title}}</h4><p>{{coach_description}}</p>
+        <img src="{{coach_photo}}" alt="{{coach_photo_alt}}" loading="lazy" decoding="async">
+      </div>
+      <div id="bp-about-panel-player" class="bp-about-panel" role="tabpanel" aria-labelledby="bp-about-tab-player" tabindex="0" hidden>
+        <h4>{{player_title}}</h4><p>{{player_description}}<strong>{{player_highlight}}</strong>{{player_description_2}}</p>
+        <img src="{{player_photo}}" alt="{{player_photo_alt}}" loading="lazy" decoding="async">
+      </div>
+      <div id="bp-about-panel-organizer" class="bp-about-panel" role="tabpanel" aria-labelledby="bp-about-tab-organizer" tabindex="0" hidden>
+        <h4>{{organizer_title}}</h4><p>{{organizer_description}}</p>
+        <img src="{{organizer_photo}}" alt="{{organizer_photo_alt}}" loading="lazy" decoding="async">
+      </div>
+    </section>
+<section class="bp-about-precision" aria-labelledby="bp-about-precision-title">
+      <h3 id="bp-about-precision-title">{{heading_subtitle_2}}</h3>
+      <article class="bp-about-video-card"><p>{{video_1_title}}</p><a class="bp-play" href="{{video_1_file}}" data-bp-video="{{video_1_title}}" aria-label="Play {{video_1_title}}"><img src="{{video_1_poster}}" alt="{{video_1_poster_alt}}" loading="lazy" decoding="async"><span aria-hidden="true">▶</span></a></article>
+<article class="bp-about-video-card"><p>{{video_2_title}}</p><a class="bp-play" href="{{video_2_file}}" data-bp-video="{{video_2_title}}" aria-label="Play {{video_2_title}}"><img src="{{video_2_poster}}" alt="{{video_2_poster_alt}}" loading="lazy" decoding="async"><span aria-hidden="true">▶</span></a></article>
+    </section>
+  </div>
+</div>

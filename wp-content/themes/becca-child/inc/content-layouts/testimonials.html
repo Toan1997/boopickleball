@@ -1,0 +1,35 @@
+<section class="bp-student-testimonials" aria-labelledby="bp-student-title">
+  <div class="bp-student-heading">
+    <p class="bp-student-eyebrow">{{heading_label}}</p>
+    <h2 id="bp-student-title">{{heading_title}}</h2>
+  </div>
+  <div class="bp-gallery-slider bp-student-slider" role="region" aria-label="Student testimonial slider" data-gallery-autoplay="{{autoplay_photos}}">
+    <div class="bp-gallery-controls">
+      <button type="button" class="bp-gallery-arrow" data-gallery-prev aria-label="Previous testimonial">&#8592;</button><button type="button" class="bp-gallery-arrow" data-gallery-next aria-label="Next testimonial">&#8594;</button>
+    </div>
+    <div class="bp-gallery-track" tabindex="0">
+      <article class="bp-gallery-slide bp-student-card">
+        <p class="bp-student-copy">{{player_1_quote}}</p>
+        <img src="{{player_1_photo}}" alt="{{player_1_photo_alt}}" loading="lazy" decoding="async">
+        <div class="bp-student-person">
+          <strong>{{player_1_name}}</strong><span>{{player_1_country}}</span>
+        </div>
+      </article>
+      <article class="bp-gallery-slide bp-student-card">
+        <p class="bp-student-copy">{{player_2_quote}}</p>
+        <img src="{{player_2_photo}}" alt="{{player_2_photo_alt}}" loading="lazy" decoding="async">
+        <div class="bp-student-person">
+          <strong>{{player_2_name}}</strong><span>{{player_2_country}}</span>
+        </div>
+      </article>
+      <article class="bp-gallery-slide bp-student-card">
+        <p class="bp-student-copy">{{player_3_quote}}</p>
+        <img src="{{player_3_photo}}" alt="{{player_3_photo_alt}}" loading="lazy" decoding="async">
+        <div class="bp-student-person">
+          <strong>{{player_3_name}}</strong><span>{{player_3_country}}</span>
+        </div>
+      </article>
+    </div>
+    <div class="bp-student-playback" data-gallery-controls></div>
+  </div>
+</section>

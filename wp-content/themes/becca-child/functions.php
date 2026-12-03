@@ -1,6 +1,23 @@
 <?php
 
 require_once get_stylesheet_directory() . '/inc/activities-gallery.php';
+require_once get_stylesheet_directory() . '/inc/footer-policies.php';
+
+add_action(
+	'elementor/controls/register',
+	static function ( $controls_manager ) {
+		require_once get_stylesheet_directory() . '/inc/training-groups-control.php';
+		$controls_manager->register( new Boopickleball_Training_Groups_Control() );
+	}
+);
+
+add_action(
+	'elementor/editor/after_enqueue_scripts',
+	static function () {
+		$script = '/boopickleball-training-editor.js';
+		wp_enqueue_script( 'boopickleball-training-editor', get_stylesheet_directory_uri() . $script, array( 'elementor-editor' ), (string) filemtime( get_stylesheet_directory() . $script ), true );
+	}
+);
 
 add_action(
 	'elementor/widgets/register',
@@ -9,6 +26,13 @@ add_action(
 		$widgets_manager->register( new Boopickleball_FAQ_Widget() );
 		require_once get_stylesheet_directory() . '/inc/sponsor-widget.php';
 		$widgets_manager->register( new Boopickleball_Sponsor_Widget() );
+		require_once get_stylesheet_directory() . '/inc/training-gallery-widget.php';
+		$widgets_manager->register( new Boopickleball_Training_Gallery_Widget() );
+		require_once get_stylesheet_directory() . '/inc/section-title-widget.php';
+		$widgets_manager->register( new Boopickleball_Section_Title_Widget() );
+		require_once get_stylesheet_directory() . '/inc/editable-content-widget.php';
+		require_once get_stylesheet_directory() . '/inc/training-videos-widget.php';
+		Boopickleball_Editable_Content_Widget::register_layouts( $widgets_manager );
 	}
 );
 
@@ -112,6 +136,20 @@ add_action(
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
+		$scripts = array(
+			'boopickleball-photo-viewer' => '/boopickleball-photo-viewer.js',
+			'boopickleball-reviews'      => '/boopickleball-reviews.js',
+		);
+		foreach ( $scripts as $handle => $path ) {
+			wp_register_script( $handle, get_stylesheet_directory_uri() . $path, array(), (string) filemtime( get_stylesheet_directory() . $path ), true );
+		}
+	},
+	5
+);
+
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
 		$page_id = boopickleball_current_page_id();
 		if ( ! $page_id ) {
 			return;
@@ -130,12 +168,10 @@ add_action(
 		$video_script = '/boopickleball-video.js';
 		wp_enqueue_script( 'boopickleball-video', get_stylesheet_directory_uri() . $video_script, array(), (string) filemtime( get_stylesheet_directory() . $video_script ), true );
 
-		$photo_script = '/boopickleball-photo-viewer.js';
-		wp_enqueue_script( 'boopickleball-photo-viewer', get_stylesheet_directory_uri() . $photo_script, array(), (string) filemtime( get_stylesheet_directory() . $photo_script ), true );
+		wp_enqueue_script( 'boopickleball-photo-viewer' );
 
 		if ( 'home' === $key ) {
-			$reviews_script = '/boopickleball-reviews.js';
-			wp_enqueue_script( 'boopickleball-reviews', get_stylesheet_directory_uri() . $reviews_script, array(), (string) filemtime( get_stylesheet_directory() . $reviews_script ), true );
+			wp_enqueue_script( 'boopickleball-reviews' );
 			$about_script = '/boopickleball-about.js';
 			wp_enqueue_script( 'boopickleball-about', get_stylesheet_directory_uri() . $about_script, array(), (string) filemtime( get_stylesheet_directory() . $about_script ), true );
 			$activities_script = '/boopickleball-activities.js';
@@ -303,7 +339,7 @@ add_action(
 				});
 
 				const playerImage = document.querySelector('#bp-about-panel-player img');
-				if (playerImage) {
+				if (playerImage && !playerImage.closest('.elementor-widget-boopickleball-content-about-coach')) {
 					playerImage.src = <?php echo wp_json_encode( esc_url( $player_dupr_image ) ); ?>;
 					playerImage.alt = 'Coach Bo’s DUPR doubles profile showing a 5.106 rating';
 				}
@@ -366,7 +402,7 @@ add_action(
 				}
 
 				const whatsappLink = Array.from(document.querySelectorAll('.bp-connect-button')).find((link) => link.textContent.trim() === 'WhatsApp Me');
-				if (whatsappLink) {
+				if (whatsappLink && !whatsappLink.closest('.elementor-widget-boopickleball-content-connect')) {
 					whatsappLink.href = 'https://wa.me/84932553955';
 					whatsappLink.target = '_blank';
 					whatsappLink.rel = 'noopener noreferrer';
