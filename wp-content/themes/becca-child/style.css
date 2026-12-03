@@ -2516,3 +2516,68 @@ html:has(.bp-photo-viewer[open]) { overflow: hidden; }
 	.bp-photo-viewer-next { top: auto; bottom: 8px; right: 12px; transform: none; }
 	.bp-photo-viewer-count { bottom: 19px; }
 }
+
+/* Sponsor and coaching experience. */
+:where(body.boopickleball-page) .bp-sponsor-section { background: var(--bp-paper); }
+:where(body.boopickleball-page) .bp-sponsor { max-width: 980px; margin-inline: auto; }
+:where(body.boopickleball-page) .bp-sponsor-brand {
+	display: grid;
+	justify-items: center;
+	gap: clamp(14px, 2vw, 24px);
+	padding: clamp(24px, 4vw, 52px) 16px;
+	background: radial-gradient(ellipse closest-side, var(--bp-line), transparent);
+	text-align: center;
+}
+:where(body.boopickleball-page) .bp-sponsor .bp-kicker { color: var(--bp-cherry); }
+:where(body.boopickleball-page) .bp-sponsor :is(h2, h3) {
+	margin: 0;
+	color: var(--bp-cherry);
+	font: 500 clamp(2rem, 4.2vw, 3.45rem)/1.08 var(--bp-serif);
+	letter-spacing: -.04em;
+	text-wrap: balance;
+}
+:where(body.boopickleball-page) .bp-sponsor-brand .bp-sponsor-logo {
+	display: block;
+	width: clamp(160px, 25vw, 240px);
+	height: auto;
+	margin-top: clamp(10px, 2vw, 24px);
+}
+:where(body.boopickleball-page) .bp-sponsor-brand p.bp-sponsor-tagline { max-width: 34ch; color: var(--bp-muted); font-weight: 650; text-wrap: balance; }
+:where(body.boopickleball-page) .bp-sponsor-proof {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	align-items: center;
+	gap: clamp(20px, 5vw, 64px);
+	margin: clamp(32px, 5.8vw, 76px) auto clamp(24px, 4.2vw, 55px);
+}
+:where(body.boopickleball-page) .bp-sponsor-proof h3 { margin-top: 12px; font-size: clamp(1.8rem, 3.6vw, 2.8rem); }
+:where(body.boopickleball-page) .bp-sponsor-quote { margin: 0; text-align: right; }
+:where(body.boopickleball-page) .bp-sponsor-quote blockquote {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: var(--bp-muted);
+	font: inherit;
+	font-weight: 650;
+}
+:where(body.boopickleball-page) .bp-sponsor-quote blockquote::before,
+:where(body.boopickleball-page) .bp-sponsor-quote blockquote::after { content: none; }
+:where(body.boopickleball-page) .bp-sponsor-stats {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: clamp(8px, 3vw, 34px);
+	margin: 0;
+	padding: clamp(18px, 3.5vw, 40px) clamp(10px, 4vw, 45px);
+	border: 1px solid var(--bp-line);
+	border-radius: 18px;
+	background: var(--bp-surface-gradient);
+	text-align: center;
+}
+:where(body.boopickleball-page) .bp-sponsor-stats > div { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+:where(body.boopickleball-page) .bp-sponsor-stats dt { color: var(--bp-muted); font-size: clamp(.75rem, 1.4vw, .95rem); line-height: 1.35; }
+:where(body.boopickleball-page) .bp-sponsor-stats dd { order: -1; margin: 0; color: var(--bp-cherry); font-size: clamp(1.45rem, 4vw, 3rem); font-weight: 800; line-height: 1.1; }
+@media (max-width: 767px) {
+	:where(body.boopickleball-page) .bp-sponsor-proof { grid-template-columns: 1fr; text-align: center; }
+	:where(body.boopickleball-page) .bp-sponsor-quote { text-align: center; }
+}

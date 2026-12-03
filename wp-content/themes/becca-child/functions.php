@@ -7,6 +7,8 @@ add_action(
 	static function ( $widgets_manager ) {
 		require_once get_stylesheet_directory() . '/inc/faq-widget.php';
 		$widgets_manager->register( new Boopickleball_FAQ_Widget() );
+		require_once get_stylesheet_directory() . '/inc/sponsor-widget.php';
+		$widgets_manager->register( new Boopickleball_Sponsor_Widget() );
 	}
 );
 

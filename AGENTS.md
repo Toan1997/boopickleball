@@ -40,7 +40,25 @@ Các shortcode và trang quản lý nằm trong `wp-content/themes/becca-child/i
 - Chỉnh nội dung trong Elementor qua widget **Boopickleball FAQ**. Widget có hai danh sách câu hỏi riêng **Bookings & Cancellation.** và **Equipments & Additional Players.**. Thêm, sửa, xóa hoặc kéo để đổi thứ tự các mục trong từng danh sách.
 - Widget dùng `wp-content/themes/becca-child/inc/faq-widget.php` và các class `.bp-home-faq` trong `style.css`. Giữ nguyên hai tiêu đề nhóm. Câu hỏi và câu trả lời lưu trong dữ liệu Elementor của trang chủ, nên cần đồng bộ dữ liệu trang khi đưa thay đổi nội dung lên server.
 
+## Nhà tài trợ và kinh nghiệm
+
+- Chỉnh widget **Boopickleball Sponsor & Experience** trong Elementor để thay logo, lời giới thiệu, trích dẫn và số liệu. Logo lấy từ Media Library. Dùng phiên bản màu chính thức và ghi đúng nguồn hoặc ngữ cảnh cho các số liệu, ví dụ ảnh chụp hồ sơ DUPR.
+
 ## Đồng bộ local và server
 
 - CSS, JavaScript, PHP thuộc theme con. Vị trí widget, nội dung Elementor và danh sách ảnh của gallery thuộc database. File ảnh thuộc `wp-content/uploads/`. Khi đưa thay đổi lên server, chuyển theo đúng phần đã sửa. Với gallery, đồng bộ dữ liệu Media Library và các ID đã chọn cùng file ảnh.
 - Dùng `home_url()`, `get_permalink()` và API Media của WordPress để tạo URL theo môi trường. Khi chuyển dữ liệu Elementor sang domain khác, dùng công cụ thay URL xử lý được dữ liệu WordPress đã serialize. Sao lưu database trước khi đồng bộ và giữ các chỉnh sửa chỉ có trên server.
+
+### Tự xuất SQL đã đổi URL qua WordPress
+
+1. Trên **web nguồn**, cài [WP Migrate Lite](https://wordpress.org/plugins/wp-migrate-db/) và mở **Tools → WP Migrate → Migrate → Export**. Chọn **Database** và **Tables → Export all tables with prefix `wp_odinbi`**. Bỏ các bộ lọc loại dữ liệu nếu muốn sao lưu đầy đủ. Tiền tố của bản dump hiện tại là `wp_odinbi` và có 76 bảng. Số bảng có thể thay đổi khi cài hoặc gỡ plugin.
+2. Điền **Standard Find & Replace** theo chiều cần chuyển. Dùng URL đầy đủ, không thêm dấu `/` ở cuối. Bấm **Export** để WordPress tạo SQL đã đổi URL trong bản xuất. [Hướng dẫn WP Migrate Lite](https://deliciousbrains.com/moving-wordpress-to-a-new-domain/)
+
+   | Chiều chuyển | Find | Replace |
+   | --- | --- | --- |
+   | Local → Server | `http://localhost:8888` | `https://boopickleball.com` |
+   | Server → Local | `https://boopickleball.com` | `http://localhost:8888` |
+
+3. Sao lưu database đích. Trong **phpMyAdmin**, chọn database đích rồi dùng **Import** để tải SQL lên. Nếu dùng database mới, cập nhật `wp-config.php` ở đích với thông tin kết nối và `$table_prefix = 'wp_odinbi';`. Giữ riêng cấu hình cho mỗi môi trường.
+4. Nếu hosting báo `#1273` với `utf8mb4_0900_ai_ci`, đổi riêng các khai báo `COLLATE` trong `CREATE TABLE` sang `utf8mb4_unicode_520_ci` trên bản sao SQL. Nếu file có `CREATE DATABASE` hoặc `USE` trỏ về database nguồn, bỏ hai dòng đó để phpMyAdmin dùng database đang chọn. Dùng **Find & Replace** của plugin cho URL trong dữ liệu thay vì thay chuỗi toàn file SQL.
+5. Chuyển ảnh và video mới trong `wp-content/uploads/` cùng phiên bản theme con. Mở trang chủ, kiểm tra ảnh, FAQ và gallery, rồi kiểm tra **Settings → General** để xác nhận hai URL của website đúng với môi trường đích.
