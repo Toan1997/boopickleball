@@ -73,6 +73,7 @@
 				source ||= control.href;
 				control.dataset.elementorOpenLightbox = 'no';
 			} else if (control.matches('.bp-guide-thumb')) {
+				source = control.dataset.bpGuideFull;
 				trigger = guideZoomButton(control);
 			} else {
 				return;

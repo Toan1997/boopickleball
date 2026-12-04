@@ -5,6 +5,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 abstract class Boopickleball_Video_List_Widget extends Boopickleball_Editable_Content_Widget {
+	protected const GRID_CLASS = 'bp-media-grid';
+
 	protected function legacy_defaults() {
 		$defaults = array();
 		foreach ( $this->definition()['groups'] as $section ) {
@@ -53,7 +55,7 @@ abstract class Boopickleball_Video_List_Widget extends Boopickleball_Editable_Co
 			return;
 		}
 		?>
-		<div class="bp-media-grid">
+		<div class="<?php echo esc_attr( static::GRID_CLASS ); ?>">
 			<?php foreach ( $videos as $video ) : ?>
 				<?php $this->render_video( $video, $grouped ); ?>
 			<?php endforeach; ?>
@@ -232,4 +234,9 @@ abstract class Boopickleball_Flat_Videos_Widget extends Boopickleball_Video_List
 
 class Boopickleball_Match_Videos_Widget extends Boopickleball_Flat_Videos_Widget {
 	protected const LAYOUT = 'match-videos';
+}
+
+class Boopickleball_Collaboration_Videos_Widget extends Boopickleball_Flat_Videos_Widget {
+	protected const LAYOUT     = 'collaboration-videos';
+	protected const GRID_CLASS = 'bp-media-grid bp-collab-videos';
 }

@@ -135,60 +135,7 @@
         <h2>{{section_7_heading_1}}</h2>
         <p>{{section_7_paragraph_1}}</p>
       </div>
-      <div class="bp-pv-package-grid">
-        <article class="bp-pv-package bp-pv-package-quick">
-          <span class="bp-pv-package-tag">{{package_1_badge}}</span>
-          <h3>{{package_1_title}}</h3>
-          <h4>{{package_1_length}}</h4>
-          <p class="bp-pv-package-description">{{package_1_description}}</p>
-          <p class="bp-pv-price">{{package_1_price}}</p>
-          <p class="bp-pv-price-note">{{package_1_price_note}}</p>
-          <a class="bp-pv-button" href="{{package_1_button_1_url}}">{{package_1_button_1_label}}</a>
-          <ul>
-            <li>{{package_1_benefit_1}}</li>
-            <li>{{package_1_benefit_2}}</li>
-            <li>{{package_1_benefit_3}}</li>
-            <li>{{package_1_benefit_4}}</li>
-            <li>{{package_1_benefit_5}}</li>
-          </ul>
-        </article>
-        <article class="bp-pv-package bp-pv-package-popular">
-          <span class="bp-pv-package-tag">{{package_2_badge}}</span>
-          <h3>{{package_2_title}}</h3>
-          <h4>{{package_2_length}}</h4>
-          <p class="bp-pv-package-description">{{package_2_description}}</p>
-          <p class="bp-pv-price">{{package_2_price}}</p>
-          <p class="bp-pv-price-note">{{package_2_price_note}}</p>
-          <a class="bp-pv-button" href="{{package_2_button_1_url}}">{{package_2_button_1_label}}</a>
-          <ul>
-            <li>{{package_2_benefit_1}}</li>
-            <li>{{package_2_benefit_2}}</li>
-            <li>{{package_2_benefit_3}}</li>
-            <li>{{package_2_benefit_4}}</li>
-            <li>{{package_2_benefit_5}}</li>
-            <li>{{package_2_benefit_6}}</li>
-            <li>{{package_2_benefit_7}}</li>
-          </ul>
-        </article>
-        <article class="bp-pv-package bp-pv-package-value">
-          <span class="bp-pv-package-tag">{{package_3_badge}}</span>
-          <h3>{{package_3_title}}</h3>
-          <h4>{{package_3_length}}</h4>
-          <p class="bp-pv-package-description">{{package_3_description}}</p>
-          <p class="bp-pv-price">{{package_3_price}}</p>
-          <p class="bp-pv-price-note">{{package_3_price_note}}</p>
-          <a class="bp-pv-button" href="{{package_3_button_1_url}}">{{package_3_button_1_label}}</a>
-          <ul>
-            <li>{{package_3_benefit_1}}</li>
-            <li>{{package_3_benefit_2}}</li>
-            <li>{{package_3_benefit_3}}</li>
-            <li>{{package_3_benefit_4}}</li>
-            <li>{{package_3_benefit_5}}</li>
-            <li>{{package_3_benefit_6}}</li>
-            <li>{{package_3_benefit_7}}</li>
-          </ul>
-        </article>
-      </div>
+      {{private_packages}}
       <p class="bp-pv-package-footnote">{{section_7_footnote}}</p>
     </section>
     <section class="bp-pv-location">
@@ -233,7 +180,10 @@
       <p class="bp-pv-kicker">{{section_10_kicker}}</p>
       <h2>{{section_10_heading_1}}</h2>
       <p>{{section_10_paragraph_1}}</p>
-      <a class="bp-pv-button" href="{{section_10_button_1_url}}">{{section_10_button_1_label}}</a>
+      <div class="bp-booking-actions">
+        <a class="bp-pv-button" data-bp-contact="whatsapp" data-bp-contact-message="Hi Coach Bo, I’d like to ask about private pickleball coaching.">Book via WhatsApp</a>
+        <a class="bp-pv-text-link" href="{{section_10_button_1_url}}">{{section_10_button_1_label}}</a>
+      </div>
     </section>
   </main>
   <footer class="bp-pv-footer">

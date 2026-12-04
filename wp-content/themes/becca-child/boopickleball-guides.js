@@ -1,5 +1,6 @@
 document.querySelectorAll('.bp-guide-library').forEach((library) => {
 	const filters = library.querySelector('.bp-guide-filters');
+	if (!filters) return;
 	const buttons = [...filters.querySelectorAll('button[data-guide-filter]')];
 	const cards = [...library.querySelectorAll('article[data-guide-category]')];
 	const result = library.querySelector('.bp-guide-results');

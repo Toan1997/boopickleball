@@ -40,6 +40,12 @@ Các shortcode và trang quản lý nằm trong `wp-content/themes/becca-child/i
 - Với một bộ ảnh riêng, kéo **Boopickleball Gallery** vào trang trong Elementor, chọn **Custom Gallery**, nhập **Gallery title**, chọn **Layout** (**Grid** hoặc **Slider**) rồi thêm, bỏ hoặc sắp xếp ảnh trong **Gallery images**. Khi dùng lại section, có thể đổi danh sách ảnh ngay trong widget mới. Mỗi widget lưu danh sách riêng.
 - **Autoplay photos** mặc định tắt cho mọi slider ảnh. Bật riêng từng mục tại **Boopickleball Gallery → Content → Gallery** cho **Activities**, **Player Feedback** và **Custom Gallery** ở chế độ **Slider**, hoặc **Student Testimonials → Content → Slider**. Khi bật, `boopickleball-reviews.js` chuyển ảnh sau mỗi 5 giây trong vùng xem, có nút dừng và chạy tiếp, tạm dừng khi tương tác hoặc xem ảnh lớn và tôn trọng cài đặt giảm chuyển động.
 
+### Lọc ảnh và video trong Media Library
+
+- Trong **Media → Library** hoặc cửa sổ **Media Library** khi chọn tệp ở Elementor, dùng **All media groups** để lọc theo **Training**, **Match Play**, **Activities** hoặc **Feedback**. Có thể kết hợp với ô tìm kiếm và bộ lọc loại tệp của WordPress. Ở dạng danh sách, chọn nhóm rồi bấm **Filter**.
+- Chọn hoặc sửa một ảnh hoặc video, rồi tích các nhóm tại **Media groups** trong chi tiết tệp. Có thể chọn nhiều nhóm cho cùng một tệp. Ở trang **Edit Media**, bấm **Update** để lưu.
+- Nhóm dùng taxonomy `bp_media_group` và gắn với ID tệp trong Media Library. Khi quản trị viên lần đầu mở Media Library trên một database chưa được phân nhóm, theme gắn nhóm theo các gallery và widget video hiện có. Media tải lên sau đó chọn nhóm trong chi tiết tệp. Nếu ảnh bìa cũ chỉ có trên FTP, cần có bản ghi Media Library của ảnh đó để lọc theo nhóm. Chuyển các bản ghi Media cùng dữ liệu nhóm khi đồng bộ giữa local và server.
+
 ## Chỉnh nội dung trong Elementor
 
 Mở trang với **Edit with Elementor**, chọn widget rồi vào **Content**. Chỉnh tiêu đề của widget **Heading** tại **Content → Title**.
@@ -48,12 +54,12 @@ Mở trang với **Edit with Elementor**, chọn widget rồi vào **Content**. 
 | --- | --- | --- |
 | Home | Homepage Buttons, Training Shortcuts | Nhãn và đích của các nút |
 | Home | Personalized Pro Drill Videos, Practice Plyometric Videos | Thêm, xóa và sắp xếp nhóm hoặc video. Chỉnh tiêu đề, mô tả, ảnh bìa, thời lượng và trạng thái mở sẵn. |
-| Home | Match Play Videos | Thêm, xóa và sắp xếp video. Chỉnh tiêu đề, mô tả, ảnh bìa và thời lượng. |
-| Home | Pro Athlete Collaboration Videos | Nội dung thẻ, video, ảnh bìa và thời lượng |
+| Home | Match Play Videos, Pro Athlete Collaboration Videos | Thêm, xóa và sắp xếp video. Chỉnh tiêu đề, mô tả, ảnh bìa và thời lượng. |
 | Home | Student Testimonials | Tiêu đề, lời nhận xét, tên, dòng **From** và ảnh học viên |
 | Home | Meet Coach Bo | Tiêu đề, nội dung và ảnh của các tab **Coach**, **Player**, **Organizer**, cùng video thi đấu |
-| Home | Let’s Connect | Tiêu đề, mô tả, nhãn và đích liên hệ của từng thẻ |
-| Private Coaching | Private Coaching Content | Hero, nội dung buổi học, video, các gói học, giá, quyền lợi, FAQ, đặt lịch và liên kết điều hướng |
+| Home | Let’s Connect | Tiêu đề, mô tả, nhãn nút và tin nhắn WhatsApp của từng thẻ. Đích liên hệ lấy từ **Settings → Boopickleball Contact**. |
+| Private Coaching | Private Coaching Content | Nội dung giới thiệu, video, FAQ và điều hướng. Chỉnh tiêu đề trang, thời lượng và gói học tại **Settings → Programs & Pricing**. |
+| Introduction to Pickleball, 3-Day Pickleball Camp | Boopickleball Course Accordion | Thêm, xóa và sắp xếp các mục. Chỉnh tiêu đề, nội dung định dạng và trạng thái mở sẵn. |
 
 - Với video hoặc ảnh, chọn tệp trong Media Library. Khi thay ảnh bìa hoặc ảnh nội dung, cập nhật mô tả ảnh trong cùng nhóm nếu có.
 - Các widget dùng bố cục cố định đọc cấu hình ô chỉnh sửa từ `wp-content/themes/becca-child/inc/content-layouts/fields.json` và dùng mẫu `.html` trong cùng thư mục. Dùng đường dẫn nội bộ hoặc ID Media cho dữ liệu mặc định.
@@ -66,7 +72,7 @@ Mở trang với **Edit with Elementor**, chọn widget rồi vào **Content**. 
 | Bố cục | Cách làm trong Elementor |
 | --- | --- |
 | Ảnh dạng lưới hoặc slider | Thêm **Boopickleball Gallery → Custom Gallery**. Chọn **Layout** và dùng **Gallery images** để thêm, bỏ hoặc kéo sắp xếp. Nếu có nhiều nhóm ảnh riêng, đặt một widget **Custom Gallery** cho mỗi nhóm. |
-| Danh sách video dạng thẻ | Dùng **Match Play Videos → Content → Videos → Add Video**. Chọn **Video**, thêm **Poster image** và nhập tiêu đề, mô tả, thời lượng khi có. Kéo để sắp xếp hoặc bấm **×** để bỏ một video khỏi danh sách. |
+| Danh sách video dạng thẻ | Dùng **Match Play Videos** hoặc **Pro Athlete Collaboration Videos**, rồi vào **Content → Videos → Add Video**. Chọn **Video**, thêm **Poster image** và nhập tiêu đề, mô tả, thời lượng khi có. Kéo để sắp xếp hoặc bấm **×** để bỏ một video khỏi danh sách. |
 | Video chia nhóm đóng mở | Dùng **Personalized Pro Drill Videos** hoặc **Practice Plyometric Videos**. Vào **Content → Groups → Add Group** rồi mở nhóm và chọn **Videos → Add Video**. Mỗi nhóm có **Open by default**. Bấm **×** trên nhóm để bỏ cả nhóm khỏi widget. |
 
 - Khi tạo biến thể video mới trong theme con, kế thừa `Boopickleball_Flat_Videos_Widget` cho danh sách video hoặc `Boopickleball_Training_Videos_Widget` cho nhóm đóng mở. Hai lớp nằm trong `wp-content/themes/becca-child/inc/training-videos-widget.php` và dùng chung thẻ video `.bp-media-item`, nút `.bp-play` và `boopickleball-video.js` để tải video khi người xem bấm phát. Khai báo tên và dữ liệu mặc định của layout trong `fields.json` rồi đăng ký lớp widget cùng các widget hiện có. Layout mới có thể bắt đầu với danh sách rỗng.
@@ -80,10 +86,13 @@ Mở trang với **Edit with Elementor**, chọn widget rồi vào **Content**. 
 | Home | Practice Plyometric | Mở sẵn **Beginner** theo thiết lập gốc. Các nhóm đóng mở độc lập. | **Practice Plyometric Videos → Content → Groups → chọn nhóm → Open by default**. Có thể bật cho nhiều nhóm. |
 | Home | Frequently Answered Questions, 7 câu trong 2 nhóm | FAQ cũ giữ câu hợp lệ đầu tiên mở sẵn. Các câu đóng mở độc lập. | **Boopickleball FAQ → Content → nhóm câu hỏi → Questions → Open by default**, ngay dưới **Answer**. Có thể bật cho nhiều câu hoặc tắt hết. |
 | Private Coaching | FAQ, 5 câu | Tất cả thu gọn. Các câu đóng mở độc lập. | Chỉnh nội dung trong **Private Coaching Content → Content → FAQ 1–5**. Trạng thái mặc định nằm trong `.bp-pv-faq-list` của `wp-content/themes/becca-child/inc/content-layouts/private-coaching.html`. |
-| Introduction to Pickleball | FAQ, 3 câu | Tất cả thu gọn. Các câu đóng mở độc lập. | **Elementor → HTML Code**, widget `a47124e2`, khối `.bp-detail-faq`. |
-| 3-Day Pickleball Camp | Thông tin và câu hỏi về camp, 4 nhóm | Mở sẵn **Camp Program Information**. Các nhóm đóng mở độc lập. | **Elementor → HTML Code**, widget `9d0a578d`, khối `.bp-camp-accordion`. |
+| Introduction to Pickleball | FAQ | Ban đầu tất cả thu gọn. Các câu đóng mở độc lập. | **Boopickleball Course Accordion → Content → Accordion → Items**. Dùng bố cục **Lesson FAQ**. |
+| 3-Day Pickleball Camp | Thông tin và câu hỏi về camp | Ban đầu mở **Camp Program Information**. Các nhóm đóng mở độc lập. | **Boopickleball Course Accordion → Content → Accordion → Items**. Dùng bố cục **Camp information**. |
 
 **Guides**, **Pickleball Kitchen Control Drill** và **Where to Play Pickleball in Da Nang** có nút **Menu** thu gọn trên mobile. Các trang trong bảng cũng có menu mobile riêng với trạng thái mặc định thu gọn.
+
+- Trong widget **Boopickleball Course Accordion**, chọn **Add Item** để thêm, bấm **×** để bỏ và kéo để đổi thứ tự. Mỗi mục có **Title**, **Content** hỗ trợ danh sách, chữ đậm và liên kết, cùng **Open by default**. Có thể bật mở sẵn cho nhiều mục.
+- Widget nằm trong `wp-content/themes/becca-child/inc/course-accordion-widget.php`. Sau khi cập nhật theme, mở từng trang cũ bằng Elementor để `inc/course-accordion-upgrade.php` chuyển khối HTML theo bố cục tương ứng. Quá trình chuyển giữ vị trí widget, nội dung và trạng thái mở hiện có.
 
 ## FAQ trang chủ
 
@@ -93,11 +102,40 @@ Mở trang với **Edit with Elementor**, chọn widget rồi vào **Content**. 
 ## Nhà tài trợ và kinh nghiệm
 
 - Chỉnh widget **Boopickleball Sponsor & Experience** trong Elementor để thay logo, lời giới thiệu, trích dẫn và số liệu. Logo lấy từ Media Library. Dùng phiên bản màu chính thức và ghi đúng nguồn hoặc ngữ cảnh cho các số liệu, ví dụ ảnh chụp hồ sơ DUPR.
+- Trong **Content → Experience → Metrics**, bấm **Add Metric**, nhập **Value** và **Label**, kéo để đổi thứ tự hoặc bấm **×** để xóa. Khung tự xuống hàng theo chiều rộng và chỉ hiển thị các mục có đủ giá trị và nhãn. Xóa hết mục để ẩn khung số liệu.
+
+## Guides tự cập nhật
+
+- Thêm hoặc sửa bài tại **Pages**. Tiêu đề thẻ lấy từ tiêu đề trang WordPress. Trong **Guides Library**, chọn **Guide topic**, nhập **Card summary** và dùng **Choose Cover** nếu muốn chọn ảnh riêng cho thẻ. Khi để trống ảnh riêng, thẻ dùng **Featured Image**.
+- Chọn **Pin to top of Guides** để đưa bài lên đầu. Trang **Guides** tự lấy trang đã xuất bản theo nhóm **Drills & Training** hoặc **Where to Play**. Chọn **Do not list in Guides** để bỏ thẻ khỏi danh sách. Khách vẫn vào được trang chi tiết bằng URL nếu trang còn xuất bản.
+- Khu vực danh sách dùng shortcode `[bp_guides_library]` trong Elementor. Phần nội dung bên trong shortcode là khối giới thiệu lớp học bên cạnh danh sách. Danh sách lấy dữ liệu từ meta `_bp_guide_card` trong WordPress. Hai bài cũ giữ URL, nhóm, ảnh bìa và mô tả hiện có khi nâng cấp.
+
+## Content Hub trong WordPress Admin
+
+- Mở **Boopickleball Content** trên thanh quản trị để tìm nhanh các trang chính, trang coaching, bài Guides, gallery ảnh, **Programs & Pricing**, thông tin liên hệ, Pages và Media Library.
+- Bấm **Edit with Elementor** để sửa nội dung và bố cục của trang; **Page settings** mở trình sửa trang WordPress; **View page** chỉ hiện với trang đã xuất bản. Trạng thái trang hiển thị cạnh tên.
+- Trong **Photo Galleries**, bấm **Manage gallery** để thêm, bỏ hoặc sắp xếp ảnh của Activities, Player Feedback hoặc Pro Player Collab Gallery. Thao tác Remove khỏi gallery không xóa tệp trong Media Library.
+- **Manage programs** và **Manage contact details** mở màn cài đặt chung. Menu ẩn các khu vực mà tài khoản hiện tại không có quyền sửa.
+- Các thẻ trang cho biết đủ hay thiếu **SEO title**, **SEO description**, **Featured image** và **Image alt text**. Mở **Page settings** rồi tìm hộp **Search & Social Preview** để sửa SEO title và description. Chỉnh alt text của ảnh trong Media Library.
+- Phần **Content readiness** phía đầu trang đếm số trang đạt checklist, số trang cần xem lại và tổng mục còn thiếu. **Recommended next steps** có nút **Open** dẫn tới trang WordPress hoặc tệp ảnh tương ứng. Đây là gợi ý kiểm tra thủ công, không tự thay đổi hay xuất bản nội dung.
+- Trang quản lý nằm trong `wp-content/themes/becca-child/inc/content-hub.php` và chỉ hiển thị trong Admin; dashboard không thay đổi giao diện công khai. Khi thêm trang hoặc gallery mới, cập nhật `bp_content_hub_page_groups()` hoặc danh sách Photo Galleries rồi cập nhật mục này.
 
 ## Footer chính sách
 
 - Chỉnh thứ tự hoặc nhãn liên kết tại **Appearance → Menus → Footer Policies**. Nội dung từng trang chỉnh tại **Pages** với mẫu **Boopickleball Policy**.
 - Menu dùng đích là trang WordPress. Người có quyền sửa trang có thể xem trước các bản nháp khi đăng nhập. Khách truy cập chỉ thấy liên kết tới các trang đã xuất bản.
+
+## Programs & Pricing
+
+- Chỉnh thẻ chương trình, giá, ảnh và đích đặt lịch tại **Settings → Programs & Pricing**. Trường **Display order** có số nhỏ hiển thị trước. Khi để trống **Homepage link**, nút trên trang chủ tự dùng URL của trang chi tiết. **Show on homepage** chỉ điều khiển thẻ trên trang chủ.
+- Trong **Private Coaching Packages**, dùng **Add Package**, **Remove Package** hoặc **Show this package**. Giá **From** lấy từ gói đang hiển thị có giá thấp nhất. Với **Introduction to Pickleball** và **3-Day Pickleball Camp**, giá nhập một lần áp dụng cho cả trang chủ và khu vực giá ở trang chi tiết.
+- Dữ liệu lưu trong option `bp_program_catalog`. Khi mở **Settings → Programs & Pricing** lần đầu trên một database chưa có option, theme đọc ba chương trình và ba gói hiện tại từ dữ liệu Elementor của môi trường đó. Khi đồng bộ giữa local và server, chuyển option cùng các bản ghi Media tương ứng nếu muốn dùng lại dữ liệu đã chỉnh.
+
+## Thông tin liên hệ và đặt lịch
+
+- Vào **WordPress Admin → Settings → Boopickleball Contact** để đổi số WhatsApp, URL Facebook và email công việc. Số Việt Nam bắt đầu bằng `0` được chuyển sang định dạng `84`. Để trống một kênh để tắt nút của kênh đó. Khi nâng cấp, trang lấy các liên kết hợp lệ đã lưu trong widget **Let’s Connect** làm giá trị ban đầu.
+- **Let’s Connect**, cụm nút nổi và nút liên hệ ở bước đặt lịch của **Private Coaching**, **Introduction to Pickleball** và **3-Day Pickleball Camp** dùng cài đặt chung. Đổi nội dung tin nhắn WhatsApp của từng thẻ trong **Let’s Connect → Content**. Các liên kết menu tới `#contact` và nút chọn gói dẫn người xem đến đúng mục trên trang.
+- Khi thêm nút liên hệ trong Elementor, dùng shortcode như `[boopickleball_contact channel="whatsapp" message="Hi Coach Bo, I’d like to book a lesson."]Book via WhatsApp[/boopickleball_contact]`. Các kênh là `whatsapp`, `facebook` và `email`. Code và option `bp_contact_settings` nằm trong `wp-content/themes/becca-child/inc/contact-settings.php`. Cài đặt được lưu theo từng website trong database.
 
 ## Đồng bộ local và server
 

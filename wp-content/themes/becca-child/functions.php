@@ -2,6 +2,14 @@
 
 require_once get_stylesheet_directory() . '/inc/activities-gallery.php';
 require_once get_stylesheet_directory() . '/inc/footer-policies.php';
+require_once get_stylesheet_directory() . '/inc/contact-settings.php';
+require_once get_stylesheet_directory() . '/inc/course-accordion-upgrade.php';
+require_once get_stylesheet_directory() . '/inc/media-groups.php';
+require_once get_stylesheet_directory() . '/inc/program-catalog.php';
+require_once get_stylesheet_directory() . '/inc/guides-library.php';
+if ( is_admin() ) {
+	require_once get_stylesheet_directory() . '/inc/content-hub.php';
+}
 
 add_action(
 	'elementor/controls/register',
@@ -24,6 +32,8 @@ add_action(
 	static function ( $widgets_manager ) {
 		require_once get_stylesheet_directory() . '/inc/faq-widget.php';
 		$widgets_manager->register( new Boopickleball_FAQ_Widget() );
+		require_once get_stylesheet_directory() . '/inc/course-accordion-widget.php';
+		$widgets_manager->register( new Boopickleball_Course_Accordion_Widget() );
 		require_once get_stylesheet_directory() . '/inc/sponsor-widget.php';
 		$widgets_manager->register( new Boopickleball_Sponsor_Widget() );
 		require_once get_stylesheet_directory() . '/inc/training-gallery-widget.php';
@@ -198,47 +208,50 @@ add_filter(
 	}
 );
 
+function boopickleball_page_id( $key ) {
+	static $pages = array();
+	if ( ! array_key_exists( $key, $pages ) ) {
+		$found = get_posts(
+			array(
+				'post_type'      => 'page',
+				'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future' ),
+				'meta_key'       => '_boopickleball_page_key',
+				'meta_value'     => $key,
+				'fields'         => 'ids',
+				'posts_per_page' => 1,
+				'no_found_rows'  => true,
+			)
+		);
+		$pages[ $key ] = (int) ( $found[0] ?? 0 );
+	}
+	return $pages[ $key ];
+}
+
+function boopickleball_page_url( $key, $anchor = '', $fallback = '' ) {
+	$page_id = boopickleball_page_id( $key );
+	$url     = '';
+	if ( $page_id && 'publish' === get_post_status( $page_id ) ) {
+		$url = get_permalink( $page_id );
+	} elseif ( $page_id && current_user_can( 'edit_post', $page_id ) ) {
+		$url = get_preview_post_link( $page_id );
+	}
+
+	$anchor = sanitize_title( $anchor );
+	if ( $url && $anchor ) {
+		return $url . '#' . $anchor;
+	}
+	return ! $url && $fallback ? '#' . sanitize_title( $fallback ) : $url;
+}
+
 add_shortcode(
 	'boopickleball_link',
 	static function ( $attributes, $label = '' ) {
-		static $pages = array();
 		$attributes   = shortcode_atts(
 			array( 'page' => '', 'anchor' => '', 'class' => '', 'fallback' => '', 'allow_html' => '' ),
 			$attributes,
 			'boopickleball_link'
 		);
-		$key = sanitize_key( $attributes['page'] );
-
-		if ( ! array_key_exists( $key, $pages ) ) {
-			$found = get_posts(
-				array(
-					'post_type'      => 'page',
-					'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future' ),
-					'meta_key'       => '_boopickleball_page_key',
-					'meta_value'     => $key,
-					'fields'         => 'ids',
-					'posts_per_page' => 1,
-					'no_found_rows'  => true,
-				)
-			);
-			$pages[ $key ] = (int) ( $found[0] ?? 0 );
-		}
-
-		$page_id = $pages[ $key ];
-		$url     = '';
-		if ( $page_id && 'publish' === get_post_status( $page_id ) ) {
-			$url = get_permalink( $page_id );
-		} elseif ( $page_id && current_user_can( 'edit_post', $page_id ) ) {
-			$url = get_preview_post_link( $page_id );
-		}
-
-		$anchor = sanitize_title( $attributes['anchor'] );
-		if ( $url && $anchor ) {
-			$url .= '#' . $anchor;
-		}
-		if ( ! $url && $attributes['fallback'] ) {
-			$url = '#' . sanitize_title( $attributes['fallback'] );
-		}
+		$url = boopickleball_page_url( sanitize_key( $attributes['page'] ), $attributes['anchor'], $attributes['fallback'] );
 
 		$content = '1' === $attributes['allow_html'] ? wp_kses_post( $label ) : esc_html( $label );
 		if ( ! $url ) {
@@ -316,11 +329,7 @@ add_action(
 			return;
 		}
 
-		printf(
-			'<div class="bp-float-facebook"><span class="bp-float-facebook-label">Connect with Coach Bo</span><a class="bp-float-whatsapp-icon" href="%2$s" target="_blank" rel="noopener noreferrer" aria-label="Connect with Coach Bo on WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M20.52 3.48A11.78 11.78 0 0 0 12.13 0C5.6 0 .28 5.3.28 11.83c0 2.08.55 4.1 1.59 5.88L0 24l6.46-1.69a11.82 11.82 0 0 0 5.66 1.44h.01c6.53 0 11.85-5.3 11.85-11.83 0-3.16-1.23-6.13-3.46-8.44ZM12.13 21.75c-1.77 0-3.51-.48-5.02-1.38l-.36-.22-3.83 1 1.02-3.73-.24-.38a9.82 9.82 0 0 1-1.51-5.21c0-5.43 4.43-9.85 9.88-9.85a9.8 9.8 0 0 1 6.99 2.9 9.77 9.77 0 0 1 2.89 6.96c0 5.43-4.43 9.85-9.88 9.85Zm5.42-7.38c-.3-.15-1.77-.87-2.05-.97-.28-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.18-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.03-1.05 2.5 0 1.48 1.07 2.9 1.22 3.1.15.2 2.1 3.22 5.1 4.52.72.32 1.28.5 1.72.65.72.22 1.37.2 1.89.12.57-.08 1.75-.72 2-1.42.25-.7.25-1.3.17-1.42-.08-.12-.28-.2-.58-.35Z"/></svg></a><a class="bp-float-facebook-icon" id="bp-float-facebook-link" href="%1$s" target="_blank" rel="noopener noreferrer" aria-label="Connect with Coach Bo on Facebook" title="Facebook"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M13.6 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6H17V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.5v3.2h2.8V21h3.3Z"/></svg></a><button class="bp-float-toggle" type="button" aria-label="Show Facebook link" aria-controls="bp-float-facebook-link" aria-expanded="false"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M13.6 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6H17V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.5v3.2h2.8V21h3.3Z"/></svg></button></div>',
-			esc_url( 'https://www.facebook.com/bo.ho.31542/' ),
-			esc_url( 'https://wa.me/84932553955' )
-		);
+		bp_contact_render_floating_links();
 		$uploads          = wp_upload_dir();
 		$player_dupr_image = trailingslashit( $uploads['baseurl'] ) . 'boopickleball/coach-phuc-doubles-dupr-profile.webp';
 		$guide_page_urls   = array(
@@ -401,12 +410,6 @@ add_action(
 					}, { passive: true });
 				}
 
-				const whatsappLink = Array.from(document.querySelectorAll('.bp-connect-button')).find((link) => link.textContent.trim() === 'WhatsApp Me');
-				if (whatsappLink && !whatsappLink.closest('.elementor-widget-boopickleball-content-connect')) {
-					whatsappLink.href = 'https://wa.me/84932553955';
-					whatsappLink.target = '_blank';
-					whatsappLink.rel = 'noopener noreferrer';
-				}
 			})();
 		</script>
 		<?php

@@ -351,22 +351,19 @@
         "card_1_title": ["text", "Card title", "Private Coaching"],
         "card_1_description": ["textarea", "Description", "Custom packages, group clinics, or specialized training."],
         "card_1_button_1_label": ["text", "Button 1 label", "WhatsApp Me"],
-        "card_1_button_1_url": ["link", "Button 1 link", {"url": "https://wa.me/84932553955"}]
+        "card_1_button_1_message": ["textarea", "WhatsApp message", ""]
       }},
       {"title": "Contact card 2", "fields": {
         "card_2_title": ["text", "Card title", "Business & Collab"],
         "card_2_description": ["textarea", "Description", "Sponsorships, court collaborations, or business inquiries."],
-        "card_2_button_1_label": ["text", "Button 1 label", "Send Email"],
-        "card_2_button_1_url": ["link", "Button 1 link", {"url": "#contact"}],
-        "card_2_button_1_tooltip": ["text", "Button 1 tooltip", "Business email link will be added later"]
+        "card_2_button_1_label": ["text", "Button 1 label", "Send Email"]
       }},
       {"title": "Contact card 3", "fields": {
         "card_3_title": ["text", "Card title", "Contact Coach Bo"],
         "card_3_description": ["textarea", "Description", "For coaching, partnerships, or questions, message Coach Bo directly."],
         "card_3_button_1_label": ["text", "Button 1 label", "WhatsApp"],
-        "card_3_button_1_url": ["link", "Button 1 link", {"url": "https://wa.me/84932553955"}],
-        "card_3_button_2_label": ["text", "Button 2 label", "Facebook"],
-        "card_3_button_2_url": ["link", "Button 2 link", {"url": "https://www.facebook.com/bo.ho.31542/"}]
+        "card_3_button_1_message": ["textarea", "WhatsApp message", ""],
+        "card_3_button_2_label": ["text", "Button 2 label", "Facebook"]
       }}
     ]
   },
@@ -555,7 +552,7 @@
       {"title": "Booking", "fields": {
         "section_10_kicker": ["text", "Intro label", "READY TO WORK ON YOUR GAME?"],
         "section_10_heading_1": ["text", "Heading", "Plan your next lesson."],
-        "section_10_paragraph_1": ["textarea", "Text 1", "Booking contact details will be added here. For now, review the programs or reach out through the contact information provided by Boopickleball."],
+        "section_10_paragraph_1": ["textarea", "Text 1", "Ask Coach Bo about availability or explore the other coaching programs."],
         "section_10_button_1_label": ["text", "Button 1 label", "Explore All Programs"],
         "section_10_button_1_url": ["link", "Button 1 link", {"url": "/#training"}]
       }}

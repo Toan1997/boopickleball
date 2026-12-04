@@ -37,10 +37,13 @@ class Boopickleball_Sponsor_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'metrics',
 			array(
-				'label'       => 'Metrics',
-				'type'        => \Elementor\Controls_Manager::REPEATER,
-				'fields'      => $metric->get_controls(),
-				'title_field' => '{{ label }}',
+				'label'         => 'Metrics',
+				'type'          => \Elementor\Controls_Manager::REPEATER,
+				'fields'        => $metric->get_controls(),
+				'title_field'   => '{{ label }}',
+				'button_text'   => 'Add Metric',
+				'prevent_empty' => false,
+				'save_default'  => true,
 			)
 		);
 		$this->end_controls_section();
@@ -50,6 +53,12 @@ class Boopickleball_Sponsor_Widget extends \Elementor\Widget_Base {
 		$settings = $this->get_settings_for_display();
 		$logo_id  = (int) ( $settings['sponsor_logo']['id'] ?? 0 );
 		$title_id = 'bp-sponsor-title-' . $this->get_id();
+		$metrics  = array_filter(
+			$settings['metrics'] ?? array(),
+			static function ( $item ) {
+				return '' !== trim( $item['value'] ?? '' ) && '' !== trim( $item['label'] ?? '' );
+			}
+		);
 		?>
 		<section class="bp-sponsor" aria-labelledby="<?php echo esc_attr( $title_id ); ?>">
 			<header class="bp-sponsor-brand">
@@ -76,10 +85,9 @@ class Boopickleball_Sponsor_Widget extends \Elementor\Widget_Base {
 				<?php endif; ?>
 			</div>
 
-			<?php if ( ! empty( $settings['metrics'] ) ) : ?>
+			<?php if ( $metrics ) : ?>
 				<dl class="bp-sponsor-stats">
-					<?php foreach ( $settings['metrics'] as $item ) : ?>
-						<?php if ( '' === ( $item['value'] ?? '' ) || '' === ( $item['label'] ?? '' ) ) { continue; } ?>
+					<?php foreach ( $metrics as $item ) : ?>
 						<div>
 							<dt><?php echo esc_html( $item['label'] ); ?></dt>
 							<dd><?php echo esc_html( $item['value'] ); ?></dd>
