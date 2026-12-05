@@ -450,8 +450,8 @@ Template: becca
 
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-rate {
 	padding: 11px 15px;
-	border-left: 3px solid var(--bp-blue);
-	background: #e6eefb;
+	border-left: 3px solid var(--bp-cherry);
+	background: color-mix(in srgb, var(--bp-cherry) 6%, var(--bp-paper));
 }
 
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-library { display: grid; gap: 10px; margin-top: 24px; }
@@ -2673,7 +2673,7 @@ html:has(.bp-photo-viewer[open]) { overflow: hidden; }
 :where(body.boopickleball-page) .bp-sponsor-quote blockquote::after { content: none; }
 :where(body.boopickleball-page) .bp-sponsor-stats {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(min(100%, max(140px, 28%)), 1fr));
+	grid-template-columns: repeat(4, minmax(0, 1fr));
 	gap: clamp(8px, 3vw, 34px);
 	margin: 0;
 	padding: clamp(18px, 3.5vw, 40px) clamp(10px, 4vw, 45px);
@@ -2687,6 +2687,7 @@ html:has(.bp-photo-viewer[open]) { overflow: hidden; }
 :where(body.boopickleball-page) .bp-sponsor-stats dt { color: var(--bp-muted); font-size: clamp(.75rem, 1.4vw, .95rem); line-height: 1.35; }
 :where(body.boopickleball-page) .bp-sponsor-stats dd { order: -1; margin: 0; color: var(--bp-cherry); font-size: clamp(1.45rem, 4vw, 3rem); font-weight: 800; line-height: 1.1; }
 @media (max-width: 767px) {
+	:where(body.boopickleball-page) .bp-sponsor-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	:where(body.boopickleball-page) .bp-sponsor-proof { grid-template-columns: 1fr; text-align: center; }
 	:where(body.boopickleball-page) .bp-sponsor-quote { text-align: center; }
 }

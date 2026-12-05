@@ -50,7 +50,7 @@ Các shortcode và trang quản lý nằm trong `wp-content/themes/becca-child/i
 
 - Chỉnh tiêu đề của ba gallery qua **Elementor → Boopickleball Gallery → Content → Gallery → Gallery title**. Các shortcode cũ `[bp_training_gallery]`, `[bp_activities_section]` và `[bp_player_feedback_gallery]` vẫn dùng cùng danh sách ảnh trong Media.
 - Với một bộ ảnh riêng, kéo **Boopickleball Gallery** vào trang trong Elementor, chọn **Custom Gallery**, nhập **Gallery title**, chọn **Layout** (**Grid** hoặc **Slider**) rồi thêm, bỏ hoặc sắp xếp ảnh trong **Gallery images**. Khi dùng lại section, có thể đổi danh sách ảnh ngay trong widget mới. Mỗi widget lưu danh sách riêng.
-- Bật/tắt **Autoplay photos** riêng từng mục tại **Boopickleball Gallery → Content → Gallery** cho **Activities**, **Player Feedback** và **Custom Gallery** ở chế độ **Slider**, hoặc **Student Testimonials → Content → Slider**. Khi bật, đặt **Slide interval (seconds)** từ 1–120 giây, mặc định 5 giây. Widget mới mặc định tắt; Activities trên trang chủ local đã bật ở mức 5 giây. Shortcode nhận `autoplay="yes" interval="5"`. `boopickleball-reviews.js` chỉ tự chuyển trong vùng xem, có nút dừng và chạy tiếp, tạm dừng khi trỏ chuột, tương tác hoặc xem ảnh lớn và tôn trọng cài đặt giảm chuyển động. Autoplay tạm dừng trong trình chỉnh sửa Elementor; kiểm tra chuyển ảnh ở Preview hoặc trang công khai. Các thiết lập được lưu riêng trong dữ liệu Elementor của mỗi widget.
+- Bật/tắt **Autoplay photos** riêng từng mục tại **Boopickleball Gallery → Content → Gallery** cho **Activities**, **Player Feedback** và **Custom Gallery** ở chế độ **Slider**, hoặc **Student Testimonials → Content → Slider**. Khi bật, đặt **Slide interval (seconds)** từ 1–120 giây, mặc định 5 giây. Widget mới mặc định tắt; Activities trên trang chủ local đã bật ở mức 5 giây. Shortcode nhận `autoplay="yes" interval="5"`. `boopickleball-reviews.js` chỉ tự chuyển trong vùng xem, không hiển thị nút Play/Pause trên slider ảnh, tạm dừng khi trỏ chuột, tương tác hoặc xem ảnh lớn và tôn trọng cài đặt giảm chuyển động. Autoplay tạm dừng trong trình chỉnh sửa Elementor; kiểm tra chuyển ảnh ở Preview hoặc trang công khai. Các thiết lập được lưu riêng trong dữ liệu Elementor của mỗi widget.
 
 ### Lọc ảnh và video trong Media Library
 
@@ -116,7 +116,8 @@ Mở trang với **Edit with Elementor**, chọn widget rồi vào **Content**. 
 ## Nhà tài trợ và kinh nghiệm
 
 - Chỉnh widget **Boopickleball Sponsor & Experience** trong Elementor để thay logo, lời giới thiệu, trích dẫn và số liệu. Logo lấy từ Media Library. Dùng phiên bản màu chính thức và ghi đúng nguồn hoặc ngữ cảnh cho các số liệu, ví dụ ảnh chụp hồ sơ DUPR.
-- Trong **Content → Experience → Metrics**, bấm **Add Metric**, nhập **Value** và **Label**, kéo để đổi thứ tự hoặc bấm **×** để xóa. Khung tự xuống hàng theo chiều rộng và chỉ hiển thị các mục có đủ giá trị và nhãn. Xóa hết mục để ẩn khung số liệu.
+- Trong **Content → Experience → Metrics**, bấm **Add Metric**, nhập **Value** và **Label**, kéo để đổi thứ tự hoặc bấm **×** để xóa. Khung chỉ hiển thị các mục có đủ giá trị và nhãn. Xóa hết mục để ẩn khung số liệu.
+- Khung số liệu **Coaching in Numbers** hiển thị 4 cột trên một hàng ở màn hình từ 768px; màn hình nhỏ hơn dùng 2 cột. Các mục thêm sau tự xuống hàng tiếp theo.
 
 ## Guides tự cập nhật
 

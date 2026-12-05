@@ -58,15 +58,8 @@ const bpInitializeGallerySlider = (slider) => {
 	const seconds = Number(slider.dataset.galleryInterval || 5);
 	const interval = (Number.isFinite(seconds) ? Math.max(1, Math.min(120, seconds)) : 5) * 1000;
 
-	const toggle = document.createElement('button');
-	toggle.type = 'button';
-	toggle.className = slider.classList.contains('bp-activities-slider') ? 'bp-activities-arrow' : 'bp-gallery-arrow';
-	toggle.setAttribute('data-gallery-playback', '');
-	controls.append(toggle);
-
 	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 	const counter = controls.querySelector('.bp-activities-count');
-	let playing = !reduceMotion.matches;
 	let visible = !('IntersectionObserver' in window);
 	let hovering = false;
 	let timer;
@@ -74,7 +67,7 @@ const bpInitializeGallerySlider = (slider) => {
 	const schedule = () => {
 		window.clearTimeout(timer);
 		const focus = document.activeElement;
-		if (!playing || !visible || document.hidden || hovering || (focus !== toggle && slider.contains(focus))) return;
+		if (reduceMotion.matches || !visible || document.hidden || hovering || slider.contains(focus)) return;
 
 		timer = window.setTimeout(() => {
 			if (!document.querySelector('.bp-photo-viewer[open]')) {
@@ -87,21 +80,12 @@ const bpInitializeGallerySlider = (slider) => {
 			schedule();
 		}, interval);
 	};
-	const updatePlayback = () => {
-		toggle.textContent = playing ? 'Ⅱ' : '▶';
-		toggle.setAttribute('aria-label', playing ? 'Pause automatic photo slideshow' : 'Play automatic photo slideshow');
-		counter?.setAttribute('aria-live', playing ? 'off' : 'polite');
+	const updateCounter = () => {
+		counter?.setAttribute('aria-live', reduceMotion.matches ? 'polite' : 'off');
 	};
 
-	toggle.addEventListener('click', () => {
-		playing = !playing;
-		updatePlayback();
-		schedule();
-	});
-	reduceMotion.addEventListener('change', (event) => {
-		if (!event.matches) return;
-		playing = false;
-		updatePlayback();
+	reduceMotion.addEventListener('change', () => {
+		updateCounter();
 		schedule();
 	});
 	slider.addEventListener('pointerenter', (event) => {
@@ -125,7 +109,7 @@ const bpInitializeGallerySlider = (slider) => {
 		}, { threshold: 0.25 });
 		observer.observe(slider);
 	}
-	updatePlayback();
+	updateCounter();
 	schedule();
 };
 
