@@ -270,26 +270,27 @@
         "heading_title": ["text", "Section title", "Quality & Trust"]
       }},
       {"title": "Slider", "fields": {
-        "autoplay_photos": ["switcher", "Autoplay photos", ""]
+        "autoplay_photos": ["switcher", "Autoplay photos", ""],
+        "autoplay_seconds": ["number", "Slide interval (seconds)", 5, {"min": 1, "max": 120, "step": 1, "condition": {"autoplay_photos": "yes"}}]
       }},
-      {"title": "Testimonial 1", "fields": {
-        "player_1_quote": ["textarea", "Testimonial", "Was able to get a one hour coaching with Coach Nguyen Ho and it was definitely one of the highlights of my visit in Da Nang. I wish I had more time to go back. Coach was very fluent in English so foreigners won’t have to worry about communicating. He focused on what I wanted to learn, and I was able to apply it when I came back to the Philippines. Would definitely come back if given the chance!"],
-        "player_1_name": ["text", "Player name", "Christine"],
-        "player_1_country": ["text", "Country line", "From Philippines 🇵🇭"],
+      {"title": "Coaching Focus 1", "fields": {
+        "player_1_quote": ["textarea", "Description", "Every player brings a different starting point to the court. Build your session around the skills you want to develop, whether that means finding a more consistent serve, feeling comfortable at the kitchen, or making better choices during a rally. Leave with a clear focus for your next practice."],
+        "player_1_name": ["text", "Card heading", "Practice with Purpose"],
+        "player_1_country": ["text", "Supporting line", ""],
         "player_1_photo": ["image", "Player photo", {"url": "/wp-content/uploads/boopickleball/collaboration-athletes-on-court.webp", "id": 0}],
         "player_1_photo_alt": ["text", "Player photo alt text", "Pickleball coaching with a player on court"]
       }},
-      {"title": "Testimonial 2", "fields": {
-        "player_2_quote": ["textarea", "Testimonial", "Had two 1 on 1 coaching sessions for 2 hrs with Coach Ho. Really great tips and will customize your session based on the areas you want to improve on. Perfect for players from the US around the 4.0-5.0 skill set. Coach Ho knows what he’s doing and can explain concepts well. Good price, great experience, and good courts as well."],
-        "player_2_name": ["text", "Player name", "Khang"],
-        "player_2_country": ["text", "Country line", "From USA 🇺🇸"],
+      {"title": "Coaching Focus 2", "fields": {
+        "player_2_quote": ["textarea", "Description", "Good feedback gives you something specific to work on. Break a shot down into manageable steps, understand why an adjustment matters, and take time to try it for yourself. The aim is to make each lesson easy to follow, with practical cues you can remember when you play again."],
+        "player_2_name": ["text", "Card heading", "Clarity in Every Lesson"],
+        "player_2_country": ["text", "Supporting line", ""],
         "player_2_photo": ["image", "Player photo", {"url": "/wp-content/uploads/boopickleball/collaboration-athlete-group-on-court.webp", "id": 0}],
         "player_2_photo_alt": ["text", "Player photo alt text", "Players after a pickleball coaching session"]
       }},
-      {"title": "Testimonial 3", "fields": {
-        "player_3_quote": ["textarea", "Testimonial", "Coach Ho’s ability to break down complex shot techniques is unmatched. He deeply analyses your gameplay and spots the tiny adjustments, like paddle angle or footwork tweaks, that make a massive difference. Professional, insightful, and highly effective!"],
-        "player_3_name": ["text", "Player name", "Victor"],
-        "player_3_country": ["text", "Country line", "From Singapore 🇸🇬"],
+      {"title": "Coaching Focus 3", "fields": {
+        "player_3_quote": ["textarea", "Description", "A useful drill should connect to a moment you recognise in a match. Bring footwork, shot placement, and court positioning together through focused practice and live rallies. Work towards a game that feels more deliberate, with a better sense of when to stay patient and when to take the opportunity."],
+        "player_3_name": ["text", "Card heading", "Take It into the Game"],
+        "player_3_country": ["text", "Supporting line", ""],
         "player_3_photo": ["image", "Player photo", {"url": "/wp-content/uploads/boopickleball/collaboration-athletes-after-training.webp", "id": 0}],
         "player_3_photo_alt": ["text", "Player photo alt text", "Pickleball players together after training"]
       }}

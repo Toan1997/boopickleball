@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Boopickleball pickleball mark</title>
+  <circle cx="32" cy="32" r="29" fill="#7a1835" stroke="#f8f5f2" stroke-width="1.5"/>
+  <g fill="#f8f5f2">
+    <circle cx="32" cy="16" r="4"/>
+    <circle cx="45.86" cy="24" r="4"/>
+    <circle cx="45.86" cy="40" r="4"/>
+    <circle cx="32" cy="48" r="4"/>
+    <circle cx="18.14" cy="40" r="4"/>
+    <circle cx="18.14" cy="24" r="4"/>
+    <circle cx="32" cy="32" r="4.5"/>
+  </g>
+</svg>

@@ -20,6 +20,18 @@ Dùng file này làm điểm tham chiếu khi thêm trang, section hoặc tính 
 - Giữ kiểu chữ của trang đang sửa. Giao diện chung dùng `--bp-serif` cho tiêu đề và Inter cho nội dung. Các mẫu Camp, Guides và Private có kiểu chữ riêng trong `style.css`.
 - Nội dung hiển thị trên website dùng tiếng Anh. Giữ một H1 mô tả trang, dùng H2 cho section và alt mô tả cho ảnh nội dung.
 
+### Logo, favicon và tiêu đề tab
+
+- Logo dùng biểu tượng bóng pickleball màu cherry, cùng chữ **Boopickleball**. Các file vector nằm trong `wp-content/themes/becca-child/assets/brand/`: `boopickleball-mark.svg` cho biểu tượng và `boopickleball-logo.svg` cho bản ngang. Class `.bp-brand` dùng biểu tượng SVG qua CSS cho cả header và footer, giữ tên thương hiệu dưới dạng chữ đọc được.
+- Bản PNG nền trong suốt `boopickleball-site-icon.png` có kích thước 512 × 512. Favicon được đăng ký qua option WordPress `site_icon` và Media Library để WordPress tạo icon cho tab, thiết bị di động và trang quản trị. Có thể thay tại **Appearance → Customize → Site Identity → Site Icon**. Khi đưa lên server, chuyển cả media và option cùng với theme.
+- Tên website trong **Settings → General** là **Boopickleball**. Tiêu đề tab trang chủ là **Boopickleball | Pickleball Coaching in Da Nang**, lưu tại `_boopickleball_seo_title`; sửa qua **Pages → Home → Search & Social Preview**. Các trang con giữ SEO title riêng. Dùng bộ thẻ SEO hiện có trong `functions.php`, tránh thêm một bộ `<title>` hoặc meta description khác.
+
+### Sitemap và lập chỉ mục
+
+- Dùng sitemap tự động của WordPress tại `/wp-sitemap.xml`; không tạo bản XML tĩnh. `inc/seo-sitemap.php` lọc bỏ các trang giỏ hàng, thanh toán, tài khoản và trang có mật khẩu, đồng thời bỏ sitemap tác giả. Trang cửa hàng được loại khi chưa có sản phẩm đã xuất bản, và tự được đưa lại vào sitemap khi có sản phẩm. Các trang tiện ích, cửa hàng rỗng, trang có mật khẩu và trang tác giả dùng `noindex` qua bộ thẻ robots của WordPress.
+- Giữ các trang nội dung đã xuất bản trong sitemap, bao gồm trang chính, chương trình coaching, Guides và các trang nội dung mới được xuất bản sau này. WordPress tự phân trang sitemap, tạo URL theo domain/permalink hiện tại và xuất `lastmod` từ ngày sửa bài. Không chặn các trang `noindex` bằng `robots.txt`, vì crawler cần đọc được thẻ này.
+- Sau khi đưa code và cấu hình lên domain thật, kiểm tra `/wp-sitemap.xml`, các sitemap con và `/robots.txt`, rồi gửi `https://boopickleball.com/wp-sitemap.xml` trong Google Search Console. Local không thể được Google thu thập. Việc chuẩn bị sitemap không tự gửi lên Google hoặc tự triển khai lên server. Khi website sẵn sàng lập chỉ mục, **Settings → Reading → Discourage search engines from indexing this site** phải tắt; nếu chủ website muốn tạm ngăn lập chỉ mục, cần giữ sitemap/robots nhất quán với lựa chọn đó.
+
 ## Ảnh và gallery
 
 - Dùng `wp-content/themes/becca-child/boopickleball-photo-viewer.js` cho khung xem ảnh lớn. Với nút mở ảnh riêng, đặt `data-bp-lightbox` bằng URL ảnh đầy đủ. Ảnh thường trong nội dung Elementor và liên kết tới file ảnh được script nhận diện.
@@ -38,7 +50,7 @@ Các shortcode và trang quản lý nằm trong `wp-content/themes/becca-child/i
 
 - Chỉnh tiêu đề của ba gallery qua **Elementor → Boopickleball Gallery → Content → Gallery → Gallery title**. Các shortcode cũ `[bp_training_gallery]`, `[bp_activities_section]` và `[bp_player_feedback_gallery]` vẫn dùng cùng danh sách ảnh trong Media.
 - Với một bộ ảnh riêng, kéo **Boopickleball Gallery** vào trang trong Elementor, chọn **Custom Gallery**, nhập **Gallery title**, chọn **Layout** (**Grid** hoặc **Slider**) rồi thêm, bỏ hoặc sắp xếp ảnh trong **Gallery images**. Khi dùng lại section, có thể đổi danh sách ảnh ngay trong widget mới. Mỗi widget lưu danh sách riêng.
-- **Autoplay photos** mặc định tắt cho mọi slider ảnh. Bật riêng từng mục tại **Boopickleball Gallery → Content → Gallery** cho **Activities**, **Player Feedback** và **Custom Gallery** ở chế độ **Slider**, hoặc **Student Testimonials → Content → Slider**. Khi bật, `boopickleball-reviews.js` chuyển ảnh sau mỗi 5 giây trong vùng xem, có nút dừng và chạy tiếp, tạm dừng khi tương tác hoặc xem ảnh lớn và tôn trọng cài đặt giảm chuyển động.
+- Bật/tắt **Autoplay photos** riêng từng mục tại **Boopickleball Gallery → Content → Gallery** cho **Activities**, **Player Feedback** và **Custom Gallery** ở chế độ **Slider**, hoặc **Student Testimonials → Content → Slider**. Khi bật, đặt **Slide interval (seconds)** từ 1–120 giây, mặc định 5 giây. Widget mới mặc định tắt; Activities trên trang chủ local đã bật ở mức 5 giây. Shortcode nhận `autoplay="yes" interval="5"`. `boopickleball-reviews.js` chỉ tự chuyển trong vùng xem, có nút dừng và chạy tiếp, tạm dừng khi trỏ chuột, tương tác hoặc xem ảnh lớn và tôn trọng cài đặt giảm chuyển động. Autoplay tạm dừng trong trình chỉnh sửa Elementor; kiểm tra chuyển ảnh ở Preview hoặc trang công khai. Các thiết lập được lưu riêng trong dữ liệu Elementor của mỗi widget.
 
 ### Lọc ảnh và video trong Media Library
 
@@ -55,7 +67,7 @@ Mở trang với **Edit with Elementor**, chọn widget rồi vào **Content**. 
 | Home | Homepage Buttons, Training Shortcuts | Nhãn và đích của các nút |
 | Home | Personalized Pro Drill Videos, Practice Plyometric Videos | Thêm, xóa và sắp xếp nhóm hoặc video. Chỉnh tiêu đề, mô tả, ảnh bìa, thời lượng và trạng thái mở sẵn. |
 | Home | Match Play Videos, Pro Athlete Collaboration Videos | Thêm, xóa và sắp xếp video. Chỉnh tiêu đề, mô tả, ảnh bìa và thời lượng. |
-| Home | Student Testimonials | Tiêu đề, lời nhận xét, tên, dòng **From** và ảnh học viên |
+| Home | Student Testimonials | Tiêu đề, mô tả phương pháp huấn luyện, tiêu đề thẻ, dòng phụ và ảnh |
 | Home | Meet Coach Bo | Tiêu đề, nội dung và ảnh của các tab **Coach**, **Player**, **Organizer**, cùng video thi đấu |
 | Home | Let’s Connect | Tiêu đề, mô tả, nhãn nút và tin nhắn WhatsApp của từng thẻ. Đích liên hệ lấy từ **Settings → Boopickleball Contact**. |
 | Private Coaching | Private Coaching Content | Nội dung giới thiệu, video, FAQ và điều hướng. Chỉnh tiêu đề trang, thời lượng và gói học tại **Settings → Programs & Pricing**. |
@@ -63,6 +75,7 @@ Mở trang với **Edit with Elementor**, chọn widget rồi vào **Content**. 
 
 - Với video hoặc ảnh, chọn tệp trong Media Library. Khi thay ảnh bìa hoặc ảnh nội dung, cập nhật mô tả ảnh trong cùng nhóm nếu có.
 - Các widget dùng bố cục cố định đọc cấu hình ô chỉnh sửa từ `wp-content/themes/becca-child/inc/content-layouts/fields.json` và dùng mẫu `.html` trong cùng thư mục. Dùng đường dẫn nội bộ hoặc ID Media cho dữ liệu mặc định.
+- Giữ nhãn **Student Testimonials** và tiêu đề **Quality & Trust** theo yêu cầu. Nội dung ba thẻ **Practice with Purpose**, **Clarity in Every Lesson**, **Take It into the Game** giới thiệu phương pháp huấn luyện. Widget giữ ID nội bộ `boopickleball-content-testimonials` để tương thích dữ liệu cũ. Không gắn tên hoặc quốc gia học viên vào nội dung tự viết như một lời đánh giá thật. Khi sửa dữ liệu trực tiếp, cập nhật cả trang chủ và autosave Elementor của trang đó, giữ các chỉnh sửa khác của bản nháp.
 - Tiêu đề FAQ chỉnh tại **Boopickleball FAQ → Content → Heading → Section title**. Tên nhà tài trợ và tiêu đề kinh nghiệm chỉnh trong các nhóm **Sponsor** và **Experience** của widget nhà tài trợ.
 
 ## Thêm section ảnh hoặc video
@@ -84,7 +97,7 @@ Mở trang với **Edit with Elementor**, chọn widget rồi vào **Content**. 
 | --- | --- | --- | --- |
 | Home | Personalized Pro Drill | Mở sẵn **Fast Exchanges** theo thiết lập gốc. Các nhóm đóng mở độc lập. | **Personalized Pro Drill Videos → Content → Groups → chọn nhóm → Open by default**. Có thể bật cho nhiều nhóm. |
 | Home | Practice Plyometric | Mở sẵn **Beginner** theo thiết lập gốc. Các nhóm đóng mở độc lập. | **Practice Plyometric Videos → Content → Groups → chọn nhóm → Open by default**. Có thể bật cho nhiều nhóm. |
-| Home | Frequently Answered Questions, 7 câu trong 2 nhóm | FAQ cũ giữ câu hợp lệ đầu tiên mở sẵn. Các câu đóng mở độc lập. | **Boopickleball FAQ → Content → nhóm câu hỏi → Questions → Open by default**, ngay dưới **Answer**. Có thể bật cho nhiều câu hoặc tắt hết. |
+| Home | Frequently Answered Questions, các nhóm và câu hỏi tùy chỉnh | FAQ cũ giữ trạng thái mở hiện có. Các câu đóng mở độc lập. | **Boopickleball FAQ → Content → Groups → chọn nhóm → Questions → Open by default**, ngay dưới **Answer**. Có thể bật cho nhiều câu hoặc tắt hết. |
 | Private Coaching | FAQ, 5 câu | Tất cả thu gọn. Các câu đóng mở độc lập. | Chỉnh nội dung trong **Private Coaching Content → Content → FAQ 1–5**. Trạng thái mặc định nằm trong `.bp-pv-faq-list` của `wp-content/themes/becca-child/inc/content-layouts/private-coaching.html`. |
 | Introduction to Pickleball | FAQ | Ban đầu tất cả thu gọn. Các câu đóng mở độc lập. | **Boopickleball Course Accordion → Content → Accordion → Items**. Dùng bố cục **Lesson FAQ**. |
 | 3-Day Pickleball Camp | Thông tin và câu hỏi về camp | Ban đầu mở **Camp Program Information**. Các nhóm đóng mở độc lập. | **Boopickleball Course Accordion → Content → Accordion → Items**. Dùng bố cục **Camp information**. |
@@ -96,8 +109,9 @@ Mở trang với **Edit with Elementor**, chọn widget rồi vào **Content**. 
 
 ## FAQ trang chủ
 
-- Chỉnh nội dung trong Elementor qua widget **Boopickleball FAQ**. Widget có hai danh sách câu hỏi riêng **Bookings & Cancellation.** và **Equipments & Additional Players.**. Thêm, sửa, xóa hoặc kéo để đổi thứ tự các mục trong từng danh sách.
-- Widget dùng `wp-content/themes/becca-child/inc/faq-widget.php` và các class `.bp-home-faq` trong `style.css`. Giữ nguyên hai tiêu đề nhóm. Câu hỏi và câu trả lời lưu trong dữ liệu Elementor của trang chủ, nên cần đồng bộ dữ liệu trang khi đưa thay đổi nội dung lên server.
+- Chỉnh nội dung trong Elementor qua widget **Boopickleball FAQ → Content → Groups**. Bấm **Add Group**, nhập **Group title**, rồi bấm **Add Question** trong nhóm để nhập **Question** và **Answer**. Bấm **Update** để lưu. Có thể thêm nhiều nhóm và câu hỏi, đổi tên nhóm, nhân bản, xóa hết hoặc kéo để đổi thứ tự ở từng cấp. **Open by default** điều khiển trạng thái mở ban đầu của từng câu. Mục **Heading** có hướng dẫn sử dụng.
+- Widget dùng `wp-content/themes/becca-child/inc/faq-widget.php` và các class `.bp-home-faq` trong `style.css`. Danh sách lưu ở `faq_groups`, mỗi nhóm có `group_title` và `questions`. Hai nhóm cũ **Bookings & Cancellation.** và **Equipments & Additional Players.** được chuyển sang danh sách mới, giữ câu hỏi, câu trả lời, ID và trạng thái mở hiện có. Danh sách nhóm đã xóa hết phải được lưu rỗng, không tự tạo lại nhóm cũ. Nhóm chỉ hiển thị khi có tiêu đề và ít nhất một câu hỏi, câu trả lời đầy đủ. Điều khiển lồng nhau dùng chung `bp_training_groups` và `boopickleball-training-editor.js` để thao tác thêm/sắp xếp câu hỏi không tác động lên danh sách nhóm.
+- Câu hỏi và câu trả lời lưu trong dữ liệu Elementor của trang chủ, nên cần đồng bộ dữ liệu trang khi đưa thay đổi nội dung lên server. Khi cập nhật trực tiếp, giữ nội dung khác của trang và mọi autosave hiện có.
 
 ## Nhà tài trợ và kinh nghiệm
 
@@ -139,6 +153,7 @@ Mở trang với **Edit with Elementor**, chọn widget rồi vào **Content**. 
 
 ## Đồng bộ local và server
 
+- Local dùng **Settings → Permalinks → Post name** (`/%postname%/`), ví dụ `http://localhost:8888/private-coaching/`, không có `/index.php/` trong URL công khai. Apache cần `mod_rewrite` và cho phép `.htaccess`; sau khi đổi permalink, lưu lại để WordPress tạo rewrite rules. WordPress chuyển hướng 301 từ URL trang cũ có `/index.php/` sang URL mới. Khi triển khai lên server, kiểm tra lại rewrite, chuyển hướng, canonical và sitemap theo domain đích; không tự coi cấu hình local đã được áp dụng lên server.
 - CSS, JavaScript, PHP thuộc theme con. Vị trí widget, nội dung Elementor và danh sách ảnh của gallery thuộc database. File ảnh thuộc `wp-content/uploads/`. Khi đưa thay đổi lên server, chuyển theo đúng phần đã sửa. Với gallery, đồng bộ dữ liệu Media Library và các ID đã chọn cùng file ảnh.
 - Dùng `home_url()`, `get_permalink()` và API Media của WordPress để tạo URL theo môi trường. Khi chuyển dữ liệu Elementor sang domain khác, dùng công cụ thay URL xử lý được dữ liệu WordPress đã serialize. Sao lưu database trước khi đồng bộ và giữ các chỉnh sửa chỉ có trên server.
 

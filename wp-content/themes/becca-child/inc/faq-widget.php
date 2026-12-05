@@ -13,11 +13,35 @@ class Boopickleball_FAQ_Widget extends \Elementor\Widget_Base {
 	);
 
 	public function __construct( $data = array(), $args = null ) {
-		if ( $data && 'yes' !== ( $data['settings']['question_open_states_initialized'] ?? '' ) ) {
-			$data['settings'] = self::initialize_open_states( $data['settings'] ?? array() );
+		if ( $data ) {
+			$data['settings'] = self::migrate_groups( $data['settings'] ?? array() );
 		}
 
 		parent::__construct( $data, $args );
+	}
+
+	private static function migrate_groups( array $settings ) {
+		// An explicitly empty list must stay empty after every group is removed.
+		if ( array_key_exists( 'faq_groups', $settings ) ) {
+			return $settings;
+		}
+
+		if ( 'yes' !== ( $settings['question_open_states_initialized'] ?? '' ) ) {
+			$settings = self::initialize_open_states( $settings );
+		}
+
+		$groups = array();
+		foreach ( self::GROUPS as $key => $title ) {
+			$groups[] = array(
+				'_id'         => 'faq' . $key,
+				'group_title' => $title,
+				'questions'   => array_values( (array) ( $settings[ $key ] ?? array() ) ),
+			);
+			unset( $settings[ $key ] );
+		}
+		$settings['faq_groups'] = $groups;
+
+		return $settings;
 	}
 
 	private static function initialize_open_states( array $settings ) {
@@ -68,6 +92,14 @@ class Boopickleball_FAQ_Widget extends \Elementor\Widget_Base {
 				'label_block' => true,
 			)
 		);
+		$this->add_control(
+			'questions_help',
+			array(
+				'type'            => \Elementor\Controls_Manager::RAW_HTML,
+				'raw'             => 'Open <strong>Groups</strong> below and click <strong>Add Group</strong> to create a category. Enter its <strong>Group title</strong>, then use <strong>Add Question</strong> inside that group. Drag groups or questions to reorder them, and click Update to save. A group appears on the page once it has a title and at least one complete question and answer.',
+				'content_classes' => 'elementor-panel-alert elementor-panel-alert-info',
+			)
+		);
 		$this->end_controls_section();
 
 		$repeater = new \Elementor\Repeater();
@@ -97,19 +129,49 @@ class Boopickleball_FAQ_Widget extends \Elementor\Widget_Base {
 			)
 		);
 
+		$groups = new \Elementor\Repeater();
+		$groups->add_control(
+			'group_title',
+			array(
+				'label'       => 'Group title',
+				'type'        => \Elementor\Controls_Manager::TEXT,
+				'label_block' => true,
+			)
+		);
+		$groups->add_control(
+			'questions',
+			array(
+				'label'         => 'Questions',
+				'type'          => \Elementor\Controls_Manager::REPEATER,
+				'fields'        => $repeater->get_controls(),
+				'title_field'   => '{{ question || "New question" }}',
+				'button_text'   => 'Add Question',
+				'description'   => 'Add as many questions as you need. Fill in both Question and Answer to display a question.',
+				'default'       => array(),
+				'prevent_empty' => false,
+				'save_default'  => true,
+			)
+		);
+
+		$default_groups = array();
 		foreach ( self::GROUPS as $key => $title ) {
-			$this->start_controls_section( $key . '_section', array( 'label' => $title ) );
-			$this->add_control(
-				$key,
-				array(
-					'label'       => 'Questions',
-					'type'        => \Elementor\Controls_Manager::REPEATER,
-					'fields'      => $repeater->get_controls(),
-					'title_field' => '{{ question }}',
-				)
-			);
-			$this->end_controls_section();
+			$default_groups[] = array( '_id' => 'faq' . $key, 'group_title' => $title, 'questions' => array() );
 		}
+		$this->start_controls_section( 'groups_section', array( 'label' => 'Groups' ) );
+		$this->add_control(
+			'faq_groups',
+			array(
+				'label'         => 'FAQ groups',
+				'type'          => Boopickleball_Training_Groups_Control::TYPE,
+				'fields'        => $groups->get_controls(),
+				'title_field'   => '{{ group_title || "New group" }}',
+				'button_text'   => 'Add Group',
+				'default'       => $default_groups,
+				'prevent_empty' => false,
+				'save_default'  => true,
+			)
+		);
+		$this->end_controls_section();
 	}
 
 	protected function render() {
@@ -121,17 +183,26 @@ class Boopickleball_FAQ_Widget extends \Elementor\Widget_Base {
 			<header class="bp-home-faq-heading">
 				<h2 id="<?php echo esc_attr( $title_id ); ?>"><?php echo esc_html( '' === $title ? self::TITLE : $title ); ?></h2>
 			</header>
-			<?php foreach ( self::GROUPS as $key => $title ) : ?>
+			<?php foreach ( (array) ( $settings['faq_groups'] ?? array() ) as $group ) : ?>
+				<?php
+				$title     = trim( (string) ( $group['group_title'] ?? '' ) );
+				$questions = array_filter(
+					(array) ( $group['questions'] ?? array() ),
+					static function ( $item ) {
+						return '' !== trim( (string) ( $item['question'] ?? '' ) ) && '' !== trim( (string) ( $item['answer'] ?? '' ) );
+					}
+				);
+				if ( '' === $title || ! $questions ) {
+					continue;
+				}
+				?>
 				<div class="bp-home-faq-group">
 					<h3><?php echo esc_html( $title ); ?></h3>
 					<div class="bp-home-faq-list">
-						<?php foreach ( (array) ( $settings[ $key ] ?? array() ) as $item ) : ?>
+						<?php foreach ( $questions as $item ) : ?>
 							<?php
 							$question = trim( (string) ( $item['question'] ?? '' ) );
 							$answer   = trim( (string) ( $item['answer'] ?? '' ) );
-							if ( '' === $question || '' === $answer ) {
-								continue;
-							}
 							?>
 							<details<?php if ( 'yes' === ( $item['open_by_default'] ?? '' ) ) : ?> open<?php endif; ?>>
 								<summary>

@@ -55,6 +55,8 @@ const bpInitializeGallerySlider = (slider) => {
 	});
 	const controls = slider.querySelector('[data-gallery-controls]');
 	if (slider.dataset.galleryAutoplay !== 'yes' || !controls || slides.length < 2 || window.elementorFrontend?.isEditMode()) return;
+	const seconds = Number(slider.dataset.galleryInterval || 5);
+	const interval = (Number.isFinite(seconds) ? Math.max(1, Math.min(120, seconds)) : 5) * 1000;
 
 	const toggle = document.createElement('button');
 	toggle.type = 'button';
@@ -83,7 +85,7 @@ const bpInitializeGallerySlider = (slider) => {
 				else goTo(wrap ? 0 : index + 1, wrap || reduceMotion.matches ? 'instant' : 'smooth');
 			}
 			schedule();
-		}, 5000);
+		}, interval);
 	};
 	const updatePlayback = () => {
 		toggle.textContent = playing ? 'Ⅱ' : '▶';
@@ -132,7 +134,7 @@ const bpBindGalleryPreview = () => {
 	const frontend = window.elementorFrontend;
 	if (!frontend?.isEditMode()) return;
 	frontend.hooks.addAction('frontend/element_ready/boopickleball-training-gallery.default', ($widget) => {
-		$widget[0].querySelectorAll('.bp-custom-gallery .bp-gallery-slider').forEach(bpInitializeGallerySlider);
+		$widget[0].querySelectorAll('.bp-gallery-slider').forEach(bpInitializeGallerySlider);
 	});
 };
 if (window.elementorFrontend?.hooks) bpBindGalleryPreview();

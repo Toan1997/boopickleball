@@ -4,6 +4,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+function bp_gallery_autoplay_seconds( $value ) {
+	return is_numeric( $value ) ? max( 1, min( 120, (int) $value ) ) : 5;
+}
+
 function bp_activities_gallery_ids() {
 	$ids = get_option( 'bp_activities_gallery_ids', array() );
 	$ids = array_map( 'absint', is_array( $ids ) ? $ids : array() );
@@ -20,7 +24,7 @@ function bp_activities_gallery_shortcode( $attributes = array() ) {
 		return '';
 	}
 
-	$attributes = shortcode_atts( array( 'title' => BP_ACTIVITIES_DEFAULT_TITLE, 'autoplay' => '' ), $attributes, 'bp_activities_section' );
+	$attributes = shortcode_atts( array( 'title' => BP_ACTIVITIES_DEFAULT_TITLE, 'autoplay' => '', 'interval' => 5 ), $attributes, 'bp_activities_section' );
 	$title      = trim( (string) $attributes['title'] );
 	$gallery_id = wp_unique_id( 'bp-activities-gallery-' );
 	$photos     = array();
@@ -55,7 +59,7 @@ function bp_activities_gallery_shortcode( $attributes = array() ) {
 				<h2 id="<?php echo esc_attr( $gallery_id ); ?>-title"><?php echo esc_html( '' === $title ? BP_ACTIVITIES_DEFAULT_TITLE : $title ); ?></h2>
 				<p>Meet professional athletes and international guests, share the court, and capture memorable moments together.</p>
 			</header>
-			<div class="bp-gallery-slider bp-activities-slider" id="<?php echo esc_attr( $gallery_id ); ?>" data-gallery-autoplay="<?php echo 'yes' === $attributes['autoplay'] ? 'yes' : ''; ?>">
+			<div class="bp-gallery-slider bp-activities-slider" id="<?php echo esc_attr( $gallery_id ); ?>" data-gallery-autoplay="<?php echo 'yes' === $attributes['autoplay'] ? 'yes' : ''; ?>" data-gallery-interval="<?php echo esc_attr( bp_gallery_autoplay_seconds( $attributes['interval'] ) ); ?>">
 				<div class="bp-activities-track-wrap">
 					<div class="bp-gallery-track bp-activities-track" tabindex="0" aria-label="Activity photos">
 						<?php foreach ( $photos as $index => $photo ) : ?>
@@ -99,7 +103,7 @@ function bp_player_feedback_gallery_shortcode( $attributes = array() ) {
 		return '';
 	}
 
-	$attributes = shortcode_atts( array( 'title' => BP_FEEDBACK_DEFAULT_TITLE, 'autoplay' => '' ), $attributes, 'bp_player_feedback_gallery' );
+	$attributes = shortcode_atts( array( 'title' => BP_FEEDBACK_DEFAULT_TITLE, 'autoplay' => '', 'interval' => 5 ), $attributes, 'bp_player_feedback_gallery' );
 	$title      = trim( (string) $attributes['title'] );
 	$gallery_id = wp_unique_id( 'bp-player-feedback-' );
 	ob_start();
@@ -110,7 +114,7 @@ function bp_player_feedback_gallery_shortcode( $attributes = array() ) {
 			<h2 id="<?php echo esc_attr( $gallery_id ); ?>-title"><?php echo esc_html( '' === $title ? BP_FEEDBACK_DEFAULT_TITLE : $title ); ?></h2>
 			<p>Messages, reviews, and memorable moments shared by players after training with Coach Bo.</p>
 		</div>
-		<div class="bp-gallery-slider bp-google-image-gallery" role="region" aria-label="Player feedback photo gallery" data-gallery-autoplay="<?php echo 'yes' === $attributes['autoplay'] ? 'yes' : ''; ?>">
+		<div class="bp-gallery-slider bp-google-image-gallery" role="region" aria-label="Player feedback photo gallery" data-gallery-autoplay="<?php echo 'yes' === $attributes['autoplay'] ? 'yes' : ''; ?>" data-gallery-interval="<?php echo esc_attr( bp_gallery_autoplay_seconds( $attributes['interval'] ) ); ?>">
 			<div class="bp-gallery-track" tabindex="0">
 				<?php foreach ( $ids as $index => $id ) : ?>
 					<?php $full = wp_get_attachment_image_url( $id, 'full' ); ?>

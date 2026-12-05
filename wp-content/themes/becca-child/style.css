@@ -140,9 +140,9 @@ Template: becca
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-brand {
 	display: inline-flex;
 	align-items: center;
-	gap: 11px;
+	gap: 10px;
 	color: inherit;
-	font-weight: 850;
+	font-weight: 800;
 	font-size: clamp(1rem, 2vw, 1.45rem);
 	letter-spacing: -.05em;
 	white-space: nowrap;
@@ -151,12 +151,10 @@ Template: becca
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-brand::before {
 	content: "";
 	display: block;
-	width: 27px;
-	height: 27px;
-	border-radius: 50%;
-	background: radial-gradient(circle at 34% 34%, var(--bp-navy) 0 1.8px, transparent 2.2px),
-		radial-gradient(circle at 64% 37%, var(--bp-navy) 0 1.8px, transparent 2.2px),
-		radial-gradient(circle at 48% 65%, var(--bp-navy) 0 1.8px, transparent 2.2px), var(--bp-lime);
+	flex: 0 0 auto;
+	width: clamp(30px, 3vw, 38px);
+	height: clamp(30px, 3vw, 38px);
+	background: url("assets/brand/boopickleball-mark.svg") center / contain no-repeat;
 }
 
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-nav-links,

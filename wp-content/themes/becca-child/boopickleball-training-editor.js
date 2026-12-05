@@ -2,7 +2,7 @@
 	const registerGroupControl = () => {
 		const repeater = elementor.getControlView('repeater');
 
-		// The outer repeater also receives delegated events from the video repeaters inside it.
+		// Keep add and sort events from nested video or FAQ lists inside their own list.
 		elementor.addControlView('bp_training_groups', repeater.extend({
 			onButtonAddRowClick(event) {
 				if (!this.ui.fieldContainer[0].contains(event.target)) {

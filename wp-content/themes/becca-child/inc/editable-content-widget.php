@@ -56,6 +56,7 @@ abstract class Boopickleball_Editable_Content_Widget extends \Elementor\Widget_B
 			'image'    => \Elementor\Controls_Manager::MEDIA,
 			'video'    => \Elementor\Controls_Manager::MEDIA,
 			'switcher' => \Elementor\Controls_Manager::SWITCHER,
+			'number'   => \Elementor\Controls_Manager::NUMBER,
 		);
 
 		foreach ( $this->editor_groups() as $index => $group ) {
@@ -78,7 +79,7 @@ abstract class Boopickleball_Editable_Content_Widget extends \Elementor\Widget_B
 					$args['return_value'] = 'yes';
 				}
 
-				$this->add_control( $key, $args );
+				$this->add_control( $key, array_merge( $args, $group['fields'][ $key ][3] ?? array() ) );
 			}
 
 			$this->end_controls_section();

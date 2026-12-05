@@ -64,6 +64,19 @@ class Boopickleball_Training_Gallery_Widget extends \Elementor\Widget_Base {
 				'label_block' => true,
 			)
 		);
+		$slider_conditions = array(
+			'relation' => 'or',
+			'terms'    => array(
+				array( 'name' => 'gallery_source', 'operator' => 'in', 'value' => array( 'activities', 'feedback' ) ),
+				array(
+					'relation' => 'and',
+					'terms'    => array(
+						array( 'name' => 'gallery_source', 'operator' => '===', 'value' => 'custom' ),
+						array( 'name' => 'custom_gallery_layout', 'operator' => '===', 'value' => 'slider' ),
+					),
+				),
+			),
+		);
 		$this->add_control(
 			'gallery_autoplay',
 			array(
@@ -71,17 +84,23 @@ class Boopickleball_Training_Gallery_Widget extends \Elementor\Widget_Base {
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => '',
-				'conditions'   => array(
-					'relation' => 'or',
+				'conditions'   => $slider_conditions,
+			)
+		);
+		$this->add_control(
+			'gallery_autoplay_seconds',
+			array(
+				'label'      => 'Slide interval (seconds)',
+				'type'       => \Elementor\Controls_Manager::NUMBER,
+				'default'    => 5,
+				'min'        => 1,
+				'max'        => 120,
+				'step'       => 1,
+				'conditions' => array(
+					'relation' => 'and',
 					'terms'    => array(
-						array( 'name' => 'gallery_source', 'operator' => 'in', 'value' => array( 'activities', 'feedback' ) ),
-						array(
-							'relation' => 'and',
-							'terms'    => array(
-								array( 'name' => 'gallery_source', 'operator' => '===', 'value' => 'custom' ),
-								array( 'name' => 'custom_gallery_layout', 'operator' => '===', 'value' => 'slider' ),
-							),
-						),
+						array( 'name' => 'gallery_autoplay', 'operator' => '===', 'value' => 'yes' ),
+						$slider_conditions,
 					),
 				),
 			)
@@ -100,6 +119,7 @@ class Boopickleball_Training_Gallery_Widget extends \Elementor\Widget_Base {
 		$attributes = array(
 			'title'    => $this->get_settings_for_display( 'gallery_title' ),
 			'autoplay' => $this->get_settings_for_display( 'gallery_autoplay' ),
+			'interval' => $this->get_settings_for_display( 'gallery_autoplay_seconds' ),
 		);
 		$renderers  = array(
 			'training'   => 'bp_training_gallery_shortcode',
@@ -143,7 +163,7 @@ class Boopickleball_Training_Gallery_Widget extends \Elementor\Widget_Base {
 		<section class="bp-row bp-custom-gallery" aria-labelledby="<?php echo esc_attr( $gallery_id ); ?>">
 			<h2 id="<?php echo esc_attr( $gallery_id ); ?>"><?php echo esc_html( '' === $title ? 'Photo Gallery' : $title ); ?></h2>
 			<?php if ( $slider ) : ?>
-				<div class="bp-gallery-slider" data-gallery-autoplay="<?php echo $many_photos && 'yes' === $settings['gallery_autoplay'] ? 'yes' : ''; ?>">
+				<div class="bp-gallery-slider" data-gallery-autoplay="<?php echo $many_photos && 'yes' === $settings['gallery_autoplay'] ? 'yes' : ''; ?>" data-gallery-interval="<?php echo esc_attr( bp_gallery_autoplay_seconds( $settings['gallery_autoplay_seconds'] ) ); ?>">
 			<?php endif; ?>
 			<div class="<?php echo $slider ? 'bp-gallery-track' : 'bp-collab-photos'; ?>" <?php if ( $slider && $many_photos ) : ?>tabindex="0" role="group" aria-label="Gallery photos"<?php endif; ?>>
 				<?php foreach ( array_values( $photos ) as $index => $photo ) : ?>
