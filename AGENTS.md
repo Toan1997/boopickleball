@@ -2,6 +2,11 @@
 
 Dùng file này làm điểm tham chiếu khi thêm trang, section hoặc tính năng. Các đường dẫn dưới đây tính từ thư mục gốc của repo. Khi đổi quy ước chung, cập nhật cả mã đang chạy và file này.
 
+## Tài liệu cho người quản trị
+
+- Hướng dẫn chỉnh sửa nội dung hằng ngày bằng tiếng Việt nằm tại `docs/huong-dan-su-dung.md`, ảnh thao tác thật có đánh số nằm trong `docs/images/`. Tài liệu dành cho người dùng, giữ thao tác nội dung/ảnh/video/FAQ/giá/liên hệ; không đưa các bước triển khai, database, cấu hình hệ thống hoặc sửa mã vào tài liệu này. Giữ đường dẫn ảnh tương đối khi chuyển hoặc convert tài liệu. `docs/README.md` là trang bắt đầu đọc.
+- Khi thay đổi giao diện hoặc chức năng quản trị, cập nhật mục hướng dẫn và ảnh liên quan. Gallery dùng chung trong Media hiện không kéo thả trực tiếp các thẻ; có thể bỏ khỏi danh sách chưa lưu rồi chọn lại theo thứ tự, giữ Cmd/Ctrl để chọn nhiều ảnh, xác nhận và Save. Custom Gallery của Elementor có màn chỉnh gallery riêng.
+
 ## Theme và giao diện
 
 - Sửa giao diện trong theme **Becca Child** tại `wp-content/themes/becca-child/`. `functions.php` nạp CSS, JavaScript và shortcode. Dùng các component có sẵn trong theme con để giữ giao diện nhất quán.
