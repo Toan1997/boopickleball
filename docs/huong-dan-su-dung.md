@@ -14,7 +14,7 @@
 10. [Toàn bộ section trang Private Coaching](#10-toàn-bộ-section-trang-private-coaching)
 11. [Introduction to Pickleball](#11-introduction-to-pickleball)
 12. [3-Day Express Pickleball Camp](#12-3-day-express-pickleball-camp)
-13. [Guides và hai bài hướng dẫn hiện có](#13-guides-và-hai-bài-hướng-dẫn-hiện-có)
+13. [Guides và các bài hướng dẫn](#13-guides-và-các-bài-hướng-dẫn)
 14. [Liên hệ và các nút đặt lịch](#14-liên-hệ-và-các-nút-đặt-lịch)
 15. [Chính sách, menu và footer](#15-chính-sách-menu-và-footer)
 16. [Đổi tên website và favicon](#16-đổi-tên-website-và-favicon)
@@ -232,6 +232,8 @@ Các section còn lại được hướng dẫn đầy đủ tại chương 5–
 3. Mở file → xem **Media groups**, tích các nhóm phù hợp; một file có thể thuộc nhiều nhóm.
 4. Với ảnh nội dung, nhập **Alternative Text / Alt Text** mô tả đúng ảnh bằng tiếng Anh.
 5. Nếu đang ở trang **Edit Media**, bấm **Update**. Trong cửa sổ chi tiết, kiểm tra trạng thái lưu trước khi đóng.
+
+Khi thay ảnh hero hoặc ảnh minh họa bài, cập nhật Alt Text theo ảnh mới. Poster video có thể lấy Alt Text từ tệp ảnh trong Media Library; nút phát đã có tên video. Hình đại diện đặt cạnh tên và ảnh chỉ trang trí có thể để trống Alt Text.
 
 ![Thư viện Media và bộ lọc](images/04-media/02-thu-vien.png)
 
@@ -729,13 +731,23 @@ Ba bước thuộc bố cục cố định. Muốn thay thứ tự nội dung, t
 
 ![Giới thiệu Packages](images/10-private-coaching/09-packages-intro.png)
 
-### 10.10. Location
+### 10.10. Premium Location
 
-1. Mở **Location**.
-2. Sửa Intro label, Heading, Text 1, City, Country và nút liên kết.
-3. Lưu, thử nút để chắc chắn đưa tới đúng vị trí hoặc phần đặt lịch.
+1. Mở **Premium Location** để sửa nhãn giới thiệu, tiêu đề, mô tả và tên sân.
+2. Sửa **Street address**, **City** và **Country**. Bản đồ lấy vị trí từ các trường này và tên sân.
+3. Cập nhật **Google Maps / reviews link** để khách mở đúng hồ sơ sân. Nút **Get Directions** lấy vị trí từ tên sân và địa chỉ.
+4. Sửa **Venue rating (out of 5)** theo điểm Google Maps hiện tại của sân. Xóa giá trị để ẩn điểm đánh giá. Khi đổi sân, cập nhật cả điểm và nguồn đánh giá.
+5. Sửa **Amenities note** để ghi chú phí hoặc điều kiện sử dụng tiện ích.
+6. Mở **Premium Location Amenities**. Bấm **Add Amenity** để thêm, sửa Title và Description, kéo để sắp xếp hoặc bấm **×** để bỏ tiện ích.
+7. Lưu Elementor rồi xem trang công khai, thử bản đồ, nút **Get Directions** và nút đặt lịch.
 
-![Location](images/10-private-coaching/10-location.png)
+![Chỉnh tên sân, liên kết Google Maps và điểm đánh giá](images/10-private-coaching/10-location.png)
+
+**Trong ảnh:** ② tên sân; ③ liên kết Google Maps; ④ điểm đánh giá của sân.
+
+![Thêm, xóa và sắp xếp tiện ích sân](images/10-private-coaching/10-location-amenities.png)
+
+**Trong ảnh:** ① thẻ tiện ích; ② Add Amenity.
 
 ### 10.11. FAQs và FAQ 1–5
 
@@ -841,7 +853,7 @@ Bấm **Save Changes** khi sửa Programs & Pricing; bấm **Update** khi sửa 
 
 Ảnh lớn, Camp Overview, nội dung lịch Day 1–3 và Schedule Options đang dùng bố cục cố định. Khi cần đổi những phần này, gửi ảnh/nội dung/khung giờ mới cho người hỗ trợ. Giá, thời lượng và Highlights vẫn tự sửa được tại mục 12.1.
 
-## 13. Guides và hai bài hướng dẫn hiện có
+## 13. Guides và các bài hướng dẫn
 
 ### 13.1. Trang danh sách Guides
 
@@ -850,6 +862,8 @@ Bấm **Save Changes** khi sửa Programs & Pricing; bấm **Update** khi sửa 
 3. Lưu Elementor và xem lại trang.
 
 Danh sách bài tự cập nhật theo các trang đã xuất bản và nhóm được chọn trong Guides Library. Để thêm bài, làm theo mục 13.2. Phần giới thiệu coaching bên cạnh danh sách có bố cục cố định; nhờ hỗ trợ nếu cần thay nội dung đó.
+
+![Danh sách Guides trên trang công khai sau khi bổ sung bài mới](images/13-guides/01-danh-sach-guides.png)
 
 ### 13.2. Tạo một bài Guides mới
 
@@ -860,7 +874,7 @@ Danh sách bài tự cập nhật theo các trang đã xuất bản và nhóm đ
 5. Điền **Card summary** ngắn gọn.
 6. Chọn **Choose Cover** nếu muốn ảnh thẻ khác ảnh đại diện. **Use Featured Image** bỏ ảnh thẻ riêng để quay lại ảnh đại diện.
 7. Tích **Pin to top of Guides** nếu muốn ghim lên đầu.
-8. Preview, kiểm tra nội dung và Publish.
+8. Preview, kiểm tra nội dung và Publish. Mở lại trang bằng Edit, tìm **Search & Social Preview** để cập nhật SEO title và Meta description. Nếu bỏ trống description, bài Guides dùng Card summary khi có.
 9. Mở trang Guides để xác nhận thẻ mới xuất hiện, bấm thẻ để kiểm tra trang chi tiết.
 
 Trang mới có thể dùng trình soạn WordPress thông thường. Để có bố cục bài giống chính xác hai bài mẫu hiện có, cần dùng mẫu bố cục phù hợp; không mặc định một trang trống sẽ tự có header/footer bài mẫu khi chọn topic.
@@ -878,13 +892,20 @@ Trang mới có thể dùng trình soạn WordPress thông thường. Để có 
 - Chuyển trang sang Draft để dừng xuất bản; dùng Trash để đưa vào thùng rác; Pages → Trash → Restore để lấy lại.
 - Không xóa vĩnh viễn một trang đang được menu hoặc bài khác liên kết tới mà chưa cập nhật các đích liên quan.
 
-### 13.4. Hai bài Guides đang có
+### 13.4. Sửa các bài Guides
 
-Hai bài hiện có là **The Ultimate 4-Step Pickleball Drill for Consistent Kitchen Control** và **Best Pickleball Courts in Da Nang: 2026 Ultimate Guide & Fees**.
+Hai bài cũ là **The Ultimate 4-Step Pickleball Drill for Consistent Kitchen Control** và **Best Pickleball Courts in Da Nang: 2026 Ultimate Guide & Fees**. Sáu bài mới phục vụ khách quốc tế gồm hướng dẫn đi chơi pickleball khi du lịch Đà Nẵng, chi phí lớp học, du khách đi một mình, lịch trình huấn luyện ba ngày, bài học đầu tiên và footwork. Tìm bài trong **Pages** hoặc **Boopickleball Content → Guide Articles**.
 
 - Đổi tên trang tại **Pages → Edit**; nếu bài có tiêu đề Heading riêng trong Elementor, cập nhật cả Heading đó.
 - Đổi nhóm, mô tả thẻ, ảnh thẻ và ghim tại **Guides Library**, theo mục 13.2–13.3.
-- Phần thân bài và ảnh lớn của hai bài này chưa có ô chỉnh nội dung đơn giản. Khi cần đổi, gửi nội dung hoặc ảnh mới cho người hỗ trợ.
+- Với hai bài cũ, phần thân bài và ảnh lớn dùng bố cục có sẵn. Khi cần đổi, gửi nội dung hoặc ảnh mới cho người hỗ trợ.
+- Với sáu bài mới, mở **Edit with Elementor**, chọn Heading để sửa tiêu đề, Image để thay ảnh bìa, Text Editor để sửa các đoạn văn, tiêu đề phụ, danh sách hoặc chèn liên kết. Chọn Media Library để thay ảnh và nhớ cập nhật Alt Text nếu ảnh mới chưa có mô tả. Ảnh trên thẻ Guides lấy từ Featured Image hoặc Card cover trong màn Page settings.
+- Bài **How Much Do Pickleball Lessons in Da Nang Cost?** có phần giá lấy tự động từ **Settings → Programs & Pricing**. Sau khi thay giá hoặc gói học, bài hướng dẫn giá sẽ tự nhận giá mới. Phần văn bản giải thích bên cạnh vẫn chỉnh được trong Text Editor.
+- Dùng **Search & Social Preview** tại Page settings để chỉnh SEO title và Meta description bằng tiếng Anh. Hai nhóm Guide topic vẫn là **Drills & Training** và **Where to Play**.
+
+![Chỉnh nội dung bài Guides mới bằng Text Editor](images/13-guides/06-guide-text-editor.png)
+
+**Trong ảnh:** ① vùng soạn nội dung ở tab **Visual**. Chọn đoạn văn trong khung bên phải để mở đúng widget, chỉnh nội dung và bấm **Update**.
 
 ## 14. Liên hệ và các nút đặt lịch
 
@@ -997,6 +1018,19 @@ Các mục như Programs & Pricing, Contact, Guides và Back to top đang đư�
 **Trong ảnh:** ① Site Title; ② Site Icon; ③ Publish/Published.
 
 Logo trên đầu và cuối trang được quản lý riêng. Khi muốn thay logo, gửi file logo mới cho người hỗ trợ.
+
+### 16.1. Sửa nội dung hiển thị khi tìm kiếm
+
+1. Vào **Pages → Edit** hoặc **Boopickleball Content → Page settings**.
+2. Mở hộp **Search & Social Preview**. Nhập **SEO title** bằng tiếng Anh, mô tả đúng chủ đề trang.
+3. Điền **Meta description** ngắn gọn giúp khách quốc tế hiểu lớp học hoặc bài hướng dẫn. Mỗi trang nên có nội dung riêng.
+4. Bấm **Save/Update**. Tiêu đề trên tab sẽ cập nhật theo SEO title. Tiêu đề lớn trên trang sửa trong Elementor Heading hoặc **Settings → Programs & Pricing → Detail title** với ba chương trình.
+
+![SEO title và Meta description của bài Guides](images/14-thuong-hieu-seo/04-seo-trang.png)
+
+**Trong ảnh:** ① SEO title; ② Meta description.
+
+Các trang có khối liên kết liên quan phía cuối nội dung. Khi cần chuyển hoặc xóa khối này, chọn widget Shortcode chứa `[bp_related_content]` trong Elementor. Trang Private Coaching dùng khối liên kết tự động bên trong widget Private Coaching Content.
 
 ## 17. Các tình huống thường gặp khi sửa nội dung
 

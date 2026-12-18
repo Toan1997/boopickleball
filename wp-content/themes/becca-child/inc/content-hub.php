@@ -18,7 +18,7 @@ function bp_content_hub_page_groups() {
 		'Guide Articles'   => array(
 			'guide-drills' => 'Pickleball Kitchen Control Drill',
 			'guide-courts' => 'Where to Play Pickleball in Da Nang',
-		),
+		) + array_map( static fn( $article ) => $article['title'], bp_guide_content_articles() ),
 	);
 }
 
@@ -167,10 +167,10 @@ function bp_content_hub_seo_metabox( $page ) {
 	$title       = get_post_meta( $page->ID, '_boopickleball_seo_title', true );
 	$description = get_post_meta( $page->ID, '_boopickleball_seo_description', true );
 	?>
-	<p>These values supply the page’s search description and social sharing title. Leave a field blank to use the WordPress page title or omit the description.</p>
+	<p>These values supply the page’s search description and social sharing title. Leave the title blank to use the WordPress page title. A guide may use its card summary when the description is blank.</p>
 	<p>
-		<label for="bp-content-hub-seo-title"><strong>SEO title</strong></label><br>
-		<input class="large-text" type="text" id="bp-content-hub-seo-title" name="bp_content_hub_seo_title" maxlength="70" value="<?php echo esc_attr( $title ); ?>">
+		<label for="bp-content-hub-seo-title-input"><strong>SEO title</strong></label><br>
+		<input class="large-text" type="text" id="bp-content-hub-seo-title-input" name="bp_content_hub_seo_title" maxlength="70" value="<?php echo esc_attr( $title ); ?>">
 	</p>
 	<p>
 		<label for="bp-content-hub-seo-description"><strong>Meta description</strong></label><br>
@@ -183,7 +183,7 @@ function bp_content_hub_seo_metabox( $page ) {
 add_action(
 	'add_meta_boxes_page',
 	static function ( $page ) {
-		if ( '' !== get_post_meta( $page->ID, '_boopickleball_page_key', true ) ) {
+		if ( '' !== get_post_meta( $page->ID, '_boopickleball_page_key', true ) || bp_guide_card_settings( $page->ID )['topic'] ) {
 			add_meta_box( 'bp-content-hub-seo', 'Search & Social Preview', 'bp_content_hub_seo_metabox', 'page', 'normal', 'default' );
 		}
 	}
@@ -198,7 +198,7 @@ add_action(
 			|| wp_is_post_autosave( $post_id )
 			|| wp_is_post_revision( $post_id )
 			|| ! current_user_can( 'edit_post', $post_id )
-			|| '' === get_post_meta( $post_id, '_boopickleball_page_key', true ) ) {
+			|| ( '' === get_post_meta( $post_id, '_boopickleball_page_key', true ) && ! bp_guide_card_settings( $post_id )['topic'] ) ) {
 			return;
 		}
 

@@ -396,7 +396,7 @@
       {"title": "Hero", "fields": {
         "section_1_kicker": ["text", "Intro label", "BOOPICKLEBALL · DA NANG, VIETNAM"],
         "section_1_paragraph_1": ["textarea", "Text 1", "Personal coaching, built around your game."],
-        "section_1_heading_1": ["text", "Heading", "Elite Private Pickleball Coaching"],
+        "section_1_heading_1": ["text", "Heading", "Private Pickleball Lessons in Da Nang"],
         "section_1_paragraph_2": ["textarea", "Text 2", "A personalized progression plan to sharpen your shots, improve your decisions, and bring more confidence to every point."],
         "section_1_point_1": ["text", "Point 1", "60-minute session"],
         "section_1_point_2": ["text", "Point 2", "One-on-one or small group"],
@@ -517,12 +517,18 @@
         "package_3_benefit_6": ["text", "Benefit 6", "Advanced Live-Drill Match Simulations"],
         "package_3_benefit_7": ["text", "Benefit 7", "Shareable with your friends"]
       }},
-      {"title": "Location", "fields": {
-        "section_8_kicker": ["text", "Intro label", "TRAIN WITH BOOPICKLEBALL"],
-        "section_8_heading_1": ["text", "Heading", "Personal coaching in Da Nang."],
-        "section_8_paragraph_1": ["textarea", "Text 1", "Private pickleball coaching is available in Da Nang, Vietnam. Contact details, court location, and availability can be confirmed when scheduling."],
-        "section_8_city": ["text", "City", "DA NANG"],
-        "section_8_country": ["text", "Country", "VIETNAM"],
+      {"title": "Premium Location", "fields": {
+        "section_8_kicker": ["text", "Intro label", "PREMIUM LOCATION"],
+        "section_8_heading_1": ["text", "Heading", "Train on indoor courts near My Khe Beach."],
+        "section_8_paragraph_1": ["textarea", "Description", "Enjoy purposeful private pickleball coaching in Da Nang with comfortable indoor courts and facilities for your training session."],
+        "section_8_venue": ["text", "Venue name", "Picklehead My Khe Beach Club"],
+        "section_8_street": ["text", "Street address", "84 Che Lan Vien, Ngu Hanh Son"],
+        "section_8_city": ["text", "City", "Da Nang"],
+        "section_8_country": ["text", "Country", "Vietnam"],
+        "section_8_maps_url": ["link", "Google Maps / reviews link", {"url": "https://www.google.com/maps/search/?api=1&query=Picklehead+My+Khe+Beach+Club&query_place_id=ChIJudHbUwAXQjERFpVv-0mzocU"}],
+        "section_8_rating": ["number", "Venue rating (out of 5)", 5, {"min": 1, "max": 5, "step": 0.1, "description": "Use the current rating of the training venue on Google Maps. Clear this field to hide the rating."}],
+        "section_8_rating_note": ["text", "Rating source label", "Google Maps venue rating (snapshot)"],
+        "section_8_footnote": ["textarea", "Amenities note", "Ice bath access depends on availability and may require an additional fee at the club."],
         "section_8_button_1_label": ["text", "Button 1 label", "Check Booking Details"],
         "section_8_button_1_url": ["link", "Button 1 link", {"url": "#booking"}]
       }},

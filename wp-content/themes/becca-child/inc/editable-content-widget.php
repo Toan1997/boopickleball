@@ -180,7 +180,47 @@ class Boopickleball_Private_Coaching_Widget extends Boopickleball_Editable_Conte
 		if ( 'Booking contact details will be added here. For now, review the programs or reach out through the contact information provided by Boopickleball.' === ( $data['settings']['section_10_paragraph_1'] ?? '' ) ) {
 			unset( $data['settings']['section_10_paragraph_1'] );
 		}
+		$old_location_defaults = array(
+			'section_8_kicker'      => 'TRAIN WITH BOOPICKLEBALL',
+			'section_8_heading_1'   => 'Personal coaching in Da Nang.',
+			'section_8_paragraph_1' => 'Private pickleball coaching is available in Da Nang, Vietnam. Contact details, court location, and availability can be confirmed when scheduling.',
+			'section_8_city'        => 'DA NANG',
+			'section_8_country'     => 'VIETNAM',
+		);
+		foreach ( $old_location_defaults as $key => $value ) {
+			if ( $value === ( $data['settings'][ $key ] ?? null ) ) {
+				unset( $data['settings'][ $key ] );
+			}
+		}
 		parent::__construct( $data, $args );
+	}
+
+	protected function register_controls() {
+		parent::register_controls();
+		$this->start_controls_section( 'location_amenities_section', array( 'label' => 'Premium Location Amenities' ) );
+		$amenity = new \Elementor\Repeater();
+		$amenity->add_control( 'title', array( 'label' => 'Title', 'type' => \Elementor\Controls_Manager::TEXT, 'label_block' => true ) );
+		$amenity->add_control( 'description', array( 'label' => 'Description', 'type' => \Elementor\Controls_Manager::TEXTAREA ) );
+		$this->add_control(
+			'location_amenities',
+			array(
+				'label'         => 'Amenities',
+				'type'          => \Elementor\Controls_Manager::REPEATER,
+				'fields'        => $amenity->get_controls(),
+				'title_field'   => '{{ title }}',
+				'button_text'   => 'Add Amenity',
+				'prevent_empty' => false,
+				'save_default'  => true,
+				'default'       => array(
+					array( 'title' => 'Weather Protection', 'description' => 'Indoor courts allow you to train in rain or sunshine.' ),
+					array( 'title' => 'Airflow', 'description' => 'Practice in a spacious, ventilated training environment.' ),
+					array( 'title' => 'Quality Courts', 'description' => 'A dedicated pickleball surface for drills and match play.' ),
+					array( 'title' => 'Club Facilities', 'description' => 'Changing areas, showers and refreshments on-site.' ),
+					array( 'title' => 'Ice Bath', 'description' => 'An optional cold-water recovery facility at the club.' ),
+				),
+			)
+		);
+		$this->end_controls_section();
 	}
 
 	protected function editor_groups() {
@@ -210,6 +250,77 @@ class Boopickleball_Private_Coaching_Widget extends Boopickleball_Editable_Conte
 			$tokens['{{section_1_point_1}}']   = esc_html( $program['duration'] );
 		}
 		$tokens['{{private_packages}}'] = bp_program_private_cards( $catalog['packages'] ?? bp_program_legacy_packages( $settings ) );
+		$tokens['{{private_breadcrumb}}'] = bp_seo_breadcrumb_html( get_queried_object_id() );
+		$tokens['{{private_related_content}}'] = bp_seo_related_links_html( get_queried_object_id() );
+		$tokens['{{location_amenities}}'] = $this->render_amenities( $settings['location_amenities'] ?? array() );
+		$venue = array_map( 'trim', array(
+			'name'    => $settings['section_8_venue'] ?? '',
+			'street'  => $settings['section_8_street'] ?? '',
+			'city'    => $settings['section_8_city'] ?? '',
+			'country' => $settings['section_8_country'] ?? '',
+		) );
+		$map_query = implode( ', ', array_filter( $venue ) );
+		$tokens['{{venue_map_embed}}'] = esc_url( 'https://www.google.com/maps?q=' . rawurlencode( $map_query ) . '&hl=en&output=embed' );
+		$tokens['{{venue_directions_url}}'] = esc_url( 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode( $map_query ) );
+		$maps_url = $this->resolve_control_url( $settings['section_8_maps_url'] ?? array() );
+		if ( ! $maps_url ) {
+			$maps_url = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $map_query );
+		}
+		$tokens['{{venue_rating}}'] = $this->render_venue_rating( $settings, $maps_url );
+		$tokens['{{venue_schema}}'] = $this->venue_schema( $venue, $maps_url );
 		return $tokens;
+	}
+
+	private function render_amenities( array $amenities ) {
+		$cards = '';
+		foreach ( $amenities as $amenity ) {
+			$title = trim( $amenity['title'] ?? '' );
+			$description = trim( $amenity['description'] ?? '' );
+			if ( '' === $title || '' === $description ) {
+				continue;
+			}
+			$cards .= '<article><span class="bp-pv-amenity-icon" aria-hidden="true">✓</span><h3>' . esc_html( $title ) . '</h3><p>' . esc_html( $description ) . '</p></article>';
+		}
+		return $cards ? '<div class="bp-pv-amenities">' . $cards . '</div>' : '';
+	}
+
+	private function render_venue_rating( array $settings, $maps_url ) {
+		$rating = (float) ( $settings['section_8_rating'] ?? 0 );
+		if ( $rating < 1 || $rating > 5 ) {
+			return '';
+		}
+		$stars = 5.0 === $rating ? '★★★★★' : '★';
+		return sprintf(
+			'<a class="bp-pv-venue-rating" href="%s" target="_blank" rel="noopener noreferrer"><span class="bp-pv-venue-stars" aria-hidden="true">%s</span><strong>%s / 5</strong><span class="bp-pv-rating-source">%s</span></a>',
+			esc_url( $maps_url ),
+			esc_html( $stars ),
+			esc_html( number_format( $rating, 1, '.', '' ) ),
+			esc_html( $settings['section_8_rating_note'] ?? 'Google Maps venue rating (snapshot)' )
+		);
+	}
+
+	private function venue_schema( array $venue, $maps_url ) {
+		$page_id = boopickleball_current_page_id();
+		if ( ! $page_id || 'private' !== get_post_meta( $page_id, '_boopickleball_page_key', true ) || 'publish' !== get_post_status( $page_id ) || is_preview() || post_password_required( $page_id ) ) {
+			return '';
+		}
+		$data = array( '@context' => 'https://schema.org' ) + bp_seo_service_schema( $page_id, bp_seo_page_label( $page_id ), get_post_meta( $page_id, '_boopickleball_seo_description', true ) );
+		if ( ! in_array( '', $venue, true ) ) {
+			$data['availableChannel'] = array(
+				'@type'           => 'ServiceChannel',
+				'serviceLocation' => array(
+					'@type'   => 'SportsActivityLocation',
+					'name'    => $venue['name'],
+					'hasMap'  => $maps_url,
+					'address' => array(
+						'@type'           => 'PostalAddress',
+						'streetAddress'   => $venue['street'],
+						'addressLocality' => $venue['city'],
+						'addressCountry'  => $venue['country'],
+					),
+				),
+			);
+		}
+		return '<script type="application/ld+json">' . wp_json_encode( $data, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES ) . '</script>';
 	}
 }

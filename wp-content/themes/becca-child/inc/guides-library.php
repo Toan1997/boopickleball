@@ -28,7 +28,7 @@ function bp_guide_legacy_cards() {
 
 function bp_guide_card_supported_page( WP_Post $page ) {
 	$key = get_post_meta( $page->ID, '_boopickleball_page_key', true );
-	return '' === $key || isset( bp_guide_legacy_cards()[ $key ] );
+	return '' === $key || str_starts_with( $key, 'guide-' );
 }
 
 function bp_sanitize_guide_card( $input ) {
@@ -145,8 +145,10 @@ function bp_render_guide_card( array $card ) {
 	$cover = wp_attachment_is_image( $card['cover'] ) ? $card['cover'] : get_post_thumbnail_id( $page );
 	$image = $cover ? wp_get_attachment_image( $cover, 'medium_large', false, array( 'loading' => 'lazy', 'decoding' => 'async' ) ) : '';
 	$full  = $cover ? wp_get_attachment_image_url( $cover, 'full' ) : '';
+	$size = $cover ? wp_get_attachment_metadata( $cover ) : array();
+	$portrait = ( $size['height'] ?? 0 ) > ( $size['width'] ?? 0 );
 	?>
-	<article class="bp-guide-card" data-guide-category="<?php echo esc_attr( $card['topic'] ); ?>">
+	<article class="bp-guide-card<?php echo $portrait ? ' bp-guide-card-portrait' : ''; ?>" data-guide-category="<?php echo esc_attr( $card['topic'] ); ?>">
 		<?php if ( $image ) : ?>
 			<a class="bp-guide-thumb" href="<?php echo esc_url( $url ); ?>" aria-label="<?php echo esc_attr( $title ); ?>" data-bp-guide-full="<?php echo esc_url( $full ); ?>">
 				<?php echo $image; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>

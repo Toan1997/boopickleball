@@ -41,7 +41,14 @@ Dùng file này làm điểm tham chiếu khi thêm trang, section hoặc tính 
 
 - Logo dùng biểu tượng bóng pickleball màu cherry, cùng chữ **Boopickleball**. Các file vector nằm trong `wp-content/themes/becca-child/assets/brand/`: `boopickleball-mark.svg` cho biểu tượng và `boopickleball-logo.svg` cho bản ngang. Class `.bp-brand` dùng biểu tượng SVG qua CSS cho cả header và footer, giữ tên thương hiệu dưới dạng chữ đọc được.
 - Bản PNG nền trong suốt `boopickleball-site-icon.png` có kích thước 512 × 512. Favicon được đăng ký qua option WordPress `site_icon` và Media Library để WordPress tạo icon cho tab, thiết bị di động và trang quản trị. Có thể thay tại **Appearance → Customize → Site Identity → Site Icon**. Khi đưa lên server, chuyển cả media và option cùng với theme.
-- Tên website trong **Settings → General** là **Boopickleball**. Tiêu đề tab trang chủ là **Boopickleball | Pickleball Coaching in Da Nang**, lưu tại `_boopickleball_seo_title`; sửa qua **Pages → Home → Search & Social Preview**. Các trang con giữ SEO title riêng. Dùng bộ thẻ SEO hiện có trong `functions.php`, tránh thêm một bộ `<title>` hoặc meta description khác.
+- Tên website trong **Settings → General** là **Boopickleball**. Tiêu đề tab trang chủ là **Pickleball Coaching in Da Nang, Vietnam | Coach Bo**, lưu tại `_boopickleball_seo_title`; sửa qua **Pages → Home → Search & Social Preview**. Các trang con giữ SEO title riêng. Dùng bộ thẻ SEO hiện có trong `functions.php`, tránh thêm một bộ `<title>` hoặc meta description khác.
+
+### Nội dung SEO và liên kết nội bộ
+
+- Nhắm đến khách quốc tế tìm dịch vụ pickleball tại Da Nang. Trang chủ dùng H1 **Pickleball Coaching in Da Nang, Vietnam**; tiêu đề trang Private, Introduction và Camp lấy tại **Settings → Programs & Pricing → Detail title**. SEO title và description sửa riêng trong **Search & Social Preview**. Bài Guides mới có topic sẽ tự tham gia bộ Schema và dùng Card summary khi bỏ trống SEO description.
+- `inc/seo-content.php` cung cấp một graph `Organization`, `Person`, `WebSite`, `WebPage`, `BreadcrumbList`, `Service`, `CollectionPage` hoặc `Article` theo loại trang. Riêng Service của Private Coaching được render trong widget để lấy đúng địa điểm đang hiển thị, dùng cùng `@id` với liên kết từ graph. Logo, URL, tác giả và liên hệ lấy từ dữ liệu website. Chỉ dùng `VideoObject` khi có dữ liệu video hợp lệ; trang hiện có chủ yếu dùng video minh họa trong nội dung huấn luyện. Không tạo rating hoặc ngày đăng giả.
+- Dùng `[bp_breadcrumb]` cho điều hướng cấp trang và `[bp_related_content]` để hiển thị các liên kết tới chương trình, Guides và bài liên quan. Dùng URL từ `boopickleball_page_url()`, loại trang chưa xuất bản khỏi link công khai. Có thể chuyển hoặc xóa widget shortcode liên kết trong Elementor; Private Coaching dùng khối trong template riêng. Khi thêm trang nội dung chính, bổ sung mapping nếu có link liên quan phù hợp. Hai bài Guides hiện có dùng `[bp_article_meta]` lấy ngày xuất bản thật và thông tin tác giả.
+- `inc/seo-upgrade.php` áp dụng một lần khi quản trị viên mở WordPress Admin sau khi cập nhật theme; option `bp_seo_content_version` theo dõi phiên bản. Migration thay các giá trị mặc định cũ, giữ giá trị đã tùy chỉnh, cập nhật Elementor và autosave nếu có. Khi deploy riêng source lên server, mở Admin để thực hiện cập nhật rồi xóa LiteSpeed Cache và kiểm tra nội dung tại domain đích. Không cần ghi đè toàn bộ database chỉ để nhận các thay đổi SEO mặc định này.
 
 ### Sitemap và lập chỉ mục
 
@@ -53,6 +60,7 @@ Dùng file này làm điểm tham chiếu khi thêm trang, section hoặc tính 
 ## Ảnh và gallery
 
 - Dùng `wp-content/themes/becca-child/boopickleball-photo-viewer.js` cho khung xem ảnh lớn. Với nút mở ảnh riêng, đặt `data-bp-lightbox` bằng URL ảnh đầy đủ. Ảnh thường trong nội dung Elementor và liên kết tới file ảnh được script nhận diện.
+- Nhập alt tiếng Anh mô tả ảnh thật tại Media Library, hoặc trường alt riêng của widget. Poster video dùng alt Media Library nếu có; ảnh chỉ trang trí trong liên kết đã có nhãn Play và avatar cạnh tên có thể để `alt=""` để tránh đọc lặp. Ảnh hero hoặc ảnh minh họa nội dung cần alt phù hợp với ảnh đã chọn.
 - Khung xem dùng `object-fit: contain` để hiển thị trọn ảnh. Khi có nhiều ảnh, chuyển bằng nút ← / → hoặc phím mũi tên trong cùng gallery hoặc section. Ảnh bìa video vẫn là nút phát. Với ảnh thẻ Guides, nút `+` mở ảnh lớn và ảnh dẫn vào bài viết.
 - **Pro Player Collab Gallery** hiển thị toàn bộ ảnh theo lưới, 5 cột trên màn hình lớn và 3 cột trên mobile. Nút chuyển ảnh chỉ có trong khung xem lớn. **Activities** và **Player Feedback** dùng slider ảnh thu nhỏ và có thể mở từng ảnh để xem lớn.
 - Lưu gallery bằng ID ảnh của WordPress Media Library. Dùng `wp_get_attachment_image()` cho ảnh thu nhỏ và URL bản đầy đủ cho khung xem. Người quản trị thay ảnh gallery dùng chung trong menu Media. Nút **Remove** chỉ bỏ ảnh khỏi gallery đang sửa và giữ ảnh trong Media Library.
@@ -88,13 +96,19 @@ Mở trang với **Edit with Elementor**, chọn widget rồi vào **Content**. 
 | Home | Student Testimonials | Tiêu đề, mô tả phương pháp huấn luyện, tiêu đề thẻ, dòng phụ và ảnh |
 | Home | Meet Coach Bo | Tiêu đề, nội dung và ảnh của các tab **Coach**, **Player**, **Organizer**, cùng video thi đấu |
 | Home | Let’s Connect | Tiêu đề, mô tả, nhãn nút và tin nhắn WhatsApp của từng thẻ. Đích liên hệ lấy từ **Settings → Boopickleball Contact**. |
-| Private Coaching | Private Coaching Content | Nội dung giới thiệu, video, FAQ và điều hướng. Chỉnh tiêu đề trang, thời lượng và gói học tại **Settings → Programs & Pricing**. |
+| Private Coaching | Private Coaching Content | Nội dung giới thiệu, video, địa điểm sân, tiện ích, FAQ và điều hướng. Chỉnh tiêu đề trang, thời lượng và gói học tại **Settings → Programs & Pricing**. |
 | Introduction to Pickleball, 3-Day Pickleball Camp | Boopickleball Course Accordion | Thêm, xóa và sắp xếp các mục. Chỉnh tiêu đề, nội dung định dạng và trạng thái mở sẵn. |
 
 - Với video hoặc ảnh, chọn tệp trong Media Library. Khi thay ảnh bìa hoặc ảnh nội dung, cập nhật mô tả ảnh trong cùng nhóm nếu có.
 - Các widget dùng bố cục cố định đọc cấu hình ô chỉnh sửa từ `wp-content/themes/becca-child/inc/content-layouts/fields.json` và dùng mẫu `.html` trong cùng thư mục. Dùng đường dẫn nội bộ hoặc ID Media cho dữ liệu mặc định.
 - Giữ nhãn **Student Testimonials** và tiêu đề **Quality & Trust** theo yêu cầu. Nội dung ba thẻ **Practice with Purpose**, **Clarity in Every Lesson**, **Take It into the Game** giới thiệu phương pháp huấn luyện. Widget giữ ID nội bộ `boopickleball-content-testimonials` để tương thích dữ liệu cũ. Không gắn tên hoặc quốc gia học viên vào nội dung tự viết như một lời đánh giá thật. Khi sửa dữ liệu trực tiếp, cập nhật cả trang chủ và autosave Elementor của trang đó, giữ các chỉnh sửa khác của bản nháp.
 - Tiêu đề FAQ chỉnh tại **Boopickleball FAQ → Content → Heading → Section title**. Tên nhà tài trợ và tiêu đề kinh nghiệm chỉnh trong các nhóm **Sponsor** và **Experience** của widget nhà tài trợ.
+
+## Địa điểm huấn luyện
+
+- Trang Private Coaching có section **Premium Location** sau bảng giá. Chỉnh tiêu đề, tên sân, địa chỉ, liên kết Maps, điểm đánh giá của sân và ghi chú tại **Private Coaching Content → Content → Premium Location**. Bản đồ Google Maps lấy địa điểm từ tên sân và địa chỉ, dùng iframe `loading="lazy"`. Khi đổi địa điểm, cập nhật liên kết Maps và rating cùng lúc. Xóa giá trị **Venue rating (out of 5)** để ẩn điểm đánh giá.
+- Tại **Premium Location Amenities**, dùng **Add Amenity**, kéo sắp xếp hoặc bấm **×** để xóa thẻ tiện ích. Mỗi thẻ có tiêu đề và mô tả; danh sách rỗng sẽ ẩn lưới.
+- Điểm Google Maps hiển thị là điểm của sân Picklehead My Khe Beach Club, kèm liên kết về hồ sơ sân; đây là giá trị tại thời điểm cập nhật, không đồng bộ tự động. Dữ liệu có cấu trúc `Service` liên kết `SportsActivityLocation` theo thông tin địa điểm đang hiển thị. Chỉ khai báo `AggregateRating` khi có dữ liệu đánh giá trực tiếp và đủ điều kiện theo Google Review Snippet. Sitemap không quyết định việc Google hiển thị sao.
 
 ## Thêm section ảnh hoặc video
 
@@ -142,6 +156,8 @@ Mở trang với **Edit with Elementor**, chọn widget rồi vào **Content**. 
 - Thêm hoặc sửa bài tại **Pages**. Tiêu đề thẻ lấy từ tiêu đề trang WordPress. Trong **Guides Library**, chọn **Guide topic**, nhập **Card summary** và dùng **Choose Cover** nếu muốn chọn ảnh riêng cho thẻ. Khi để trống ảnh riêng, thẻ dùng **Featured Image**.
 - Chọn **Pin to top of Guides** để đưa bài lên đầu. Trang **Guides** tự lấy trang đã xuất bản theo nhóm **Drills & Training** hoặc **Where to Play**. Chọn **Do not list in Guides** để bỏ thẻ khỏi danh sách. Khách vẫn vào được trang chi tiết bằng URL nếu trang còn xuất bản.
 - Khu vực danh sách dùng shortcode `[bp_guides_library]` trong Elementor. Phần nội dung bên trong shortcode là khối giới thiệu lớp học bên cạnh danh sách. Danh sách lấy dữ liệu từ meta `_bp_guide_card` trong WordPress. Hai bài cũ giữ URL, nhóm, ảnh bìa và mô tả hiện có khi nâng cấp.
+- Sáu bài Guides dành cho khách quốc tế được tạo từ `inc/guides-content.php` và các bài tiếng Anh trong `inc/guide-content/`. Sau khi mở WordPress Admin trên môi trường mới, seeder tạo trang Elementor Canvas, ảnh từ Media Library, SEO title, description, topic, byline Boopickleball và liên kết nội bộ. Option `bp_guide_content_seeded_v1` lưu trạng thái; bài đã tạo được sửa độc lập trong Elementor, không ghi đè nội dung hoặc tạo lại bài đã xóa khi deploy lại. Bài giới thiệu khách quốc tế được ghim đầu Guides, sửa/ bỏ ghim tại **Guides Library**. Các bài mới dùng key `guide-*` để nhận giao diện và Article Schema như các bài cũ.
+- Với sáu bài này, sửa Heading trong phần đầu, Image để thay ảnh bìa, Text Editor để chỉnh nội dung định dạng, và Search & Social Preview để chỉnh SEO. Đổi cả tên trang và Heading nếu cần đổi tiêu đề. Bài giá dùng shortcode `[bp_guide_prices]` lấy mức giá chương trình và gói học đang hiển thị từ `bp_program_catalog`, không nhập lại giá trong bài. Các liên kết nội bộ dùng shortcode `boopickleball_link` theo key của trang, và khối liên quan dùng `[bp_related_content]`. Khi thêm bài mới, ưu tiên câu hỏi thực tế của khách quốc tế, ảnh thật, dữ liệu nội bộ và nguồn chính thức cho luật chơi/địa điểm; giá, ngôn ngữ, lịch và phụ phí cần xác nhận theo thông tin đang có.
 
 ## Content Hub trong WordPress Admin
 

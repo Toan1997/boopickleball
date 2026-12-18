@@ -32,7 +32,7 @@ function bp_can_trim_frontend_assets() {
 	}
 	preg_match_all( '/' . get_shortcode_regex() . '/s', $content, $shortcodes );
 	foreach ( $shortcodes[2] as $tag ) {
-		if ( ! in_array( $tag, array( 'boopickleball_link', 'boopickleball_share_bar', 'boopickleball_contact', 'bp_catalog_button', 'bp_guides_library', 'bp_training_gallery', 'bp_activities_section', 'bp_player_feedback_gallery' ), true ) ) {
+		if ( ! in_array( $tag, array( 'boopickleball_link', 'boopickleball_share_bar', 'boopickleball_contact', 'bp_catalog_button', 'bp_guides_library', 'bp_training_gallery', 'bp_activities_section', 'bp_player_feedback_gallery', 'bp_breadcrumb', 'bp_article_meta', 'bp_related_content', 'bp_guide_prices' ), true ) ) {
 			return false;
 		}
 	}

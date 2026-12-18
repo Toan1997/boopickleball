@@ -7,7 +7,10 @@ require_once get_stylesheet_directory() . '/inc/course-accordion-upgrade.php';
 require_once get_stylesheet_directory() . '/inc/media-groups.php';
 require_once get_stylesheet_directory() . '/inc/program-catalog.php';
 require_once get_stylesheet_directory() . '/inc/guides-library.php';
+require_once get_stylesheet_directory() . '/inc/guides-content.php';
 require_once get_stylesheet_directory() . '/inc/seo-sitemap.php';
+require_once get_stylesheet_directory() . '/inc/seo-content.php';
+require_once get_stylesheet_directory() . '/inc/seo-upgrade.php';
 require_once get_stylesheet_directory() . '/inc/frontend-performance.php';
 require_once get_stylesheet_directory() . '/inc/local-fonts.php';
 if ( is_admin() ) {
@@ -84,7 +87,7 @@ add_filter(
 add_filter(
 	'language_attributes',
 	static function ( $attributes ) {
-		if ( boopickleball_current_page_id() ) {
+		if ( bp_seo_current_page_id() ) {
 			$attributes = preg_replace( '/\blang="[^"]*"/', 'lang="en"', $attributes );
 		}
 
@@ -95,7 +98,7 @@ add_filter(
 add_filter(
 	'pre_get_document_title',
 	static function ( $title ) {
-		$page_id = boopickleball_current_page_id();
+		$page_id = bp_seo_current_page_id();
 
 		return $page_id ? ( get_post_meta( $page_id, '_boopickleball_seo_title', true ) ?: $title ) : $title;
 	}
@@ -104,13 +107,16 @@ add_filter(
 add_action(
 	'wp_head',
 	static function () {
-		$page_id = boopickleball_current_page_id();
+		$page_id = bp_seo_current_page_id();
 		if ( ! $page_id ) {
 			return;
 		}
 
 		$title       = wp_get_document_title();
 		$description = get_post_meta( $page_id, '_boopickleball_seo_description', true );
+		if ( ! $description && bp_guide_card_settings( $page_id )['topic'] ) {
+			$description = bp_guide_card_settings( $page_id )['summary'];
+		}
 		$image_id    = get_post_thumbnail_id( $page_id );
 		$image       = $image_id ? wp_get_attachment_image_url( $image_id, 'full' ) : false;
 
@@ -119,7 +125,9 @@ add_action(
 			printf( '<meta property="og:description" content="%s">' . "\n", esc_attr( $description ) );
 		}
 		printf( '<meta property="og:title" content="%s">' . "\n", esc_attr( $title ) );
-		echo '<meta property="og:type" content="website">' . "\n";
+		$key = get_post_meta( $page_id, '_boopickleball_page_key', true );
+		$is_guide = str_starts_with( $key, 'guide-' ) || ( '' === $key && bp_guide_card_settings( $page_id )['topic'] );
+		printf( '<meta property="og:type" content="%s">' . "\n", $is_guide ? 'article' : 'website' );
 		echo '<meta property="og:site_name" content="Boopickleball">' . "\n";
 
 		if ( $image ) {
@@ -131,16 +139,7 @@ add_action(
 		if ( 'publish' === get_post_status( $page_id ) && ! is_preview() ) {
 			printf( '<meta property="og:url" content="%s">' . "\n", esc_url( get_permalink( $page_id ) ) );
 
-			if ( is_front_page() ) {
-				$data = array(
-					'@context' => 'https://schema.org',
-					'@type'    => 'WebSite',
-					'name'     => 'Boopickleball',
-					'url'      => home_url( '/' ),
-				);
-
-				echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
-			}
+			bp_seo_print_graph( $page_id, $title, $description );
 		}
 	},
 	5
@@ -169,7 +168,7 @@ add_action(
 		}
 
 		$key = get_post_meta( $page_id, '_boopickleball_page_key', true );
-		if ( in_array( $key, array( 'camp', 'guides', 'guide-drills', 'guide-courts', 'private' ), true ) ) {
+		if ( in_array( $key, array( 'camp', 'guides', 'private' ), true ) || str_starts_with( $key, 'guide-' ) ) {
 			wp_enqueue_style(
 				'boopickleball-template-fonts',
 				'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Overpass:ital,wght@0,400;0,600;0,700;0,800;1,400;1,700&display=swap',

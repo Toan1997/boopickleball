@@ -14,6 +14,7 @@
   <main>
     <section class="bp-pv-hero">
       <div class="bp-pv-hero-copy">
+        {{private_breadcrumb}}
         <p class="bp-pv-kicker">{{section_1_kicker}}</p>
         <p class="bp-pv-signature">{{section_1_paragraph_1}}</p>
         <h1>{{section_1_heading_1}}</h1>
@@ -138,15 +139,27 @@
       {{private_packages}}
       <p class="bp-pv-package-footnote">{{section_7_footnote}}</p>
     </section>
-    <section class="bp-pv-location">
-      <div class="bp-pv-location-mark">{{section_8_city}}<br><span>{{section_8_country}}</span>
-      </div>
-      <div>
+    <section class="bp-pv-premium-location" id="location">
+      <div class="bp-pv-location-head">
         <p class="bp-pv-kicker">{{section_8_kicker}}</p>
         <h2>{{section_8_heading_1}}</h2>
         <p>{{section_8_paragraph_1}}</p>
-        <a class="bp-pv-button bp-pv-button-light" href="{{section_8_button_1_url}}">{{section_8_button_1_label}}</a>
       </div>
+      {{location_amenities}}
+      <p class="bp-pv-location-note">{{section_8_footnote}}</p>
+      <div class="bp-pv-venue">
+        <div class="bp-pv-venue-info">
+          <h3>{{section_8_venue}}</h3>
+          <address>{{section_8_street}}<br>{{section_8_city}}, {{section_8_country}}</address>
+          {{venue_rating}}
+          <div class="bp-pv-venue-actions">
+            <a class="bp-pv-button" href="{{venue_directions_url}}" target="_blank" rel="noopener noreferrer">Get Directions</a>
+            <a class="bp-pv-text-link" href="{{section_8_button_1_url}}">{{section_8_button_1_label}}</a>
+          </div>
+        </div>
+        <iframe class="bp-pv-venue-map" src="{{venue_map_embed}}" title="Map of {{section_8_venue}}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      {{venue_schema}}
     </section>
     <section class="bp-pv-faq" id="faq">
       <div class="bp-pv-section-head">
@@ -185,6 +198,7 @@
         <a class="bp-pv-text-link" href="{{section_10_button_1_url}}">{{section_10_button_1_label}}</a>
       </div>
     </section>
+    {{private_related_content}}
   </main>
   <footer class="bp-pv-footer">
     <a class="bp-brand" href="{{footer_button_brand_url}}">{{footer_button_brand_label}}</a>

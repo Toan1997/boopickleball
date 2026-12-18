@@ -72,11 +72,13 @@ abstract class Boopickleball_Video_List_Widget extends Boopickleball_Editable_Co
 		$title  = trim( (string) ( $video['video_title'] ?? '' ) );
 		$title  = '' === $title ? 'Training video' : $title;
 		$poster = esc_url( $this->resolve_control_url( $video['poster'] ?? array() ) );
+		$poster_id = (int) ( $video['poster']['id'] ?? 0 );
+		$poster_alt = $poster_id ? get_post_meta( $poster_id, '_wp_attachment_image_alt', true ) : '';
 		?>
 		<article class="bp-media-item">
 			<a class="bp-play" href="<?php echo $file; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>" data-bp-video="<?php echo esc_attr( $title ); ?>" aria-label="<?php echo esc_attr( sprintf( 'Play %s', $title ) ); ?>">
 				<?php if ( '' !== $poster ) : ?>
-					<img loading="lazy" decoding="async" width="640" height="400" src="<?php echo $poster; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>" alt="">
+				<img loading="lazy" decoding="async" width="640" height="400" src="<?php echo $poster; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>" alt="<?php echo esc_attr( $poster_alt ); ?>">
 				<?php endif; ?>
 				<span aria-hidden="true">▶</span>
 				<?php if ( ! empty( $video['duration'] ) ) : ?>
