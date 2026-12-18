@@ -1,2 +1,4 @@
 .history/*
 wp-config.php
+/.htaccess.bk
+/wp-content/litespeed/

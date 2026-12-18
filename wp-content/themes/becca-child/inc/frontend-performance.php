@@ -93,6 +93,18 @@ add_action( 'wp_enqueue_scripts', 'bp_trim_frontend_assets', 100 );
 add_action( 'wp_print_styles', 'bp_trim_frontend_assets', 100 );
 add_action( 'wp_print_footer_scripts', 'bp_trim_frontend_assets', 0 );
 
+// These settings can affect several published pages without saving a page itself.
+function bp_purge_shared_content_cache() {
+	do_action( 'litespeed_purge_all', 'Boopickleball shared content updated' );
+}
+
+foreach ( array( 'bp_program_catalog', 'bp_contact_settings', 'bp_activities_gallery_ids', 'bp_player_feedback_gallery_ids', 'bp_training_gallery_ids' ) as $bp_content_option ) {
+	add_action( 'add_option_' . $bp_content_option, 'bp_purge_shared_content_cache', 10, 0 );
+	add_action( 'update_option_' . $bp_content_option, 'bp_purge_shared_content_cache', 10, 0 );
+	add_action( 'delete_option_' . $bp_content_option, 'bp_purge_shared_content_cache', 10, 0 );
+}
+add_action( 'wp_update_nav_menu', 'bp_purge_shared_content_cache', 10, 0 );
+
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
