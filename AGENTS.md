@@ -21,7 +21,7 @@ Dùng file này làm điểm tham chiếu khi thêm trang, section hoặc tính 
 | Nền thẻ | `--bp-card-surface` | `#fff` |
 | Chữ phụ và đường viền | `--bp-muted`, `--bp-line` | `#674650`, `#e8dfdc` |
 
-- Dùng tiền tố `bp-` cho class mới và giới hạn CSS vào trang Boopickleball (`body.boopickleball-page`). Section dùng `.bp-row` có vùng nội dung tối đa `1240px` và khoảng lề ngang `--bp-inset`. Dùng `--bp-space` cho khoảng cách dọc giữa các section. Mốc mobile phổ biến là `767px`. Dùng nút `.bp-action` cho CTA chung và giữ trạng thái focus dễ nhận ra khi dùng bàn phím.
+- Dùng tiền tố `bp-` cho class mới và giới hạn CSS vào trang Boopickleball (`body.boopickleball-page`). Section dùng `.bp-row` có vùng nội dung tối đa `1240px` và khoảng lề ngang `--bp-inset`. Dùng `--bp-space` cho khoảng cách dọc giữa các section. Mốc mobile phổ biến là `767px`; các trang có menu dài chuyển sang menu thu gọn từ `1399px` trở xuống để tránh mục điều hướng xuống dòng hoặc chồng lên nội dung. Dùng nút `.bp-action` cho CTA chung và giữ trạng thái focus dễ nhận ra khi dùng bàn phím.
 - Giữ kiểu chữ của trang đang sửa. Giao diện chung dùng `--bp-serif` cho tiêu đề và Inter cho nội dung. Các mẫu Camp, Guides và Private có kiểu chữ riêng trong `style.css`.
 - Nội dung hiển thị trên website dùng tiếng Anh. Giữ một H1 mô tả trang, dùng H2 cho section và alt mô tả cho ảnh nội dung.
 

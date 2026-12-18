@@ -200,6 +200,50 @@ Template: becca
 	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-mobile > div a { padding: 10px 12px; color: var(--bp-cherry); font-size: .92rem; font-weight: 650; }
 }
 
+/* Keep longer page-specific navigation on one line by switching to the compact menu. */
+@media (min-width: 861px) and (max-width: 1399px) {
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-nav-links,
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-nav nav { display: none; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-mobile-nav,
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-mobile { position: relative; display: block; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-mobile-nav > summary,
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-mobile summary {
+		padding: 7px 12px;
+		border: 1px solid currentColor;
+		border-radius: 99px;
+		background: #f8f5f24d;
+		color: var(--bp-cherry);
+		font-size: .95rem;
+		font-weight: 700;
+		list-style: none;
+		cursor: pointer;
+	}
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-mobile-nav > summary::-webkit-details-marker,
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-mobile summary::-webkit-details-marker { display: none; }
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-mobile-nav > div,
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-mobile > div {
+		position: absolute;
+		z-index: 5;
+		top: 45px;
+		right: 0;
+		display: grid;
+		min-width: 220px;
+		gap: 0;
+		padding: 9px;
+		border: 1px solid var(--bp-line);
+		border-radius: 12px;
+		background: #fff;
+		box-shadow: 0 15px 35px #06183130;
+	}
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-mobile-nav > div a,
+	:where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-private-mobile > div a {
+		padding: 10px 12px;
+		color: var(--bp-cherry);
+		font-size: .92rem;
+		font-weight: 650;
+	}
+}
+
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-row.bp-hero {
 	background: linear-gradient(180deg, #f8f5f2 0%, #f8f5f2 100%);
 	padding-block: clamp(112px, 11vw, 146px) clamp(34px, 4.5vw, 65px);
@@ -892,7 +936,7 @@ Template: becca
 
 /* --- 3-Day Camp Product Page --- */
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-product {
-	padding-block: clamp(28px, 4vw, 48px) clamp(24px, 3.5vw, 42px);
+	padding-block: clamp(76px, 7vw, 92px) clamp(24px, 3.5vw, 42px);
 }
 
 :where(body.boopickleball-page) .elementor:where([data-elementor-type="wp-page"]) .bp-camp-product > .elementor-container {
