@@ -9,19 +9,17 @@ if ( ! defined( 'ABSPATH' ) ) {
  * The shop becomes indexable automatically when products are published.
  */
 function bp_seo_excluded_page_ids() {
-	if ( ! function_exists( 'wc_get_page_id' ) ) {
-		return array();
-	}
-
 	$pages = array( 'cart', 'checkout', 'myaccount' );
-	$products = post_type_exists( 'product' ) ? wp_count_posts( 'product' ) : null;
+	$has_woocommerce = function_exists( 'wc_get_page_id' );
+	$products = $has_woocommerce && post_type_exists( 'product' ) ? wp_count_posts( 'product' ) : null;
 	if ( ! $products || ! (int) $products->publish ) {
 		$pages[] = 'shop';
 	}
 
 	$ids = array();
 	foreach ( $pages as $page ) {
-		$id = (int) wc_get_page_id( $page );
+		// WooCommerce retains these page IDs when it is deactivated.
+		$id = (int) ( $has_woocommerce ? wc_get_page_id( $page ) : get_option( 'woocommerce_' . $page . '_page_id', 0 ) );
 		if ( $id > 0 ) {
 			$ids[] = $id;
 		}
@@ -62,7 +60,7 @@ add_filter(
 	static function ( $robots ) {
 		$excluded = bp_seo_excluded_page_ids();
 		$utility_page = $excluded && is_page( $excluded );
-		$empty_shop = function_exists( 'is_shop' ) && is_shop()
+		$empty_shop = function_exists( 'wc_get_page_id' ) && function_exists( 'is_shop' ) && is_shop()
 			&& in_array( (int) wc_get_page_id( 'shop' ), $excluded, true );
 
 		if ( is_author() || $utility_page || $empty_shop || ( is_singular() && post_password_required() ) ) {

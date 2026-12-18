@@ -1,11 +1,5 @@
 # Hướng dẫn chỉnh sửa nội dung Boopickleball
 
-**Cập nhật:** 05/12/2026. **Dành cho:** người phụ trách nội dung website.
-
-Tài liệu hướng dẫn công việc hằng ngày: sửa chữ, thay ảnh/video, thêm/xóa/sắp xếp nội dung, cập nhật câu hỏi, giá gói học và thông tin liên hệ. Tên nút tiếng Anh được giữ nguyên để dễ tìm trên màn hình.
-
-“Section” là một khu vực của trang; “widget” là thành phần bên trong khu vực đó. Ảnh được chụp trên bản chạy tại máy, nên địa chỉ trong ảnh có thể khác website thật. Các số đỏ chỉ vị trí thao tác và được giải thích ngay dưới ảnh.
-
 ## Mục lục
 
 1. [Đăng nhập và tìm đúng nơi chỉnh sửa](#1-đăng-nhập-và-tìm-đúng-nơi-chỉnh-sửa)

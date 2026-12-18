@@ -8,6 +8,8 @@ require_once get_stylesheet_directory() . '/inc/media-groups.php';
 require_once get_stylesheet_directory() . '/inc/program-catalog.php';
 require_once get_stylesheet_directory() . '/inc/guides-library.php';
 require_once get_stylesheet_directory() . '/inc/seo-sitemap.php';
+require_once get_stylesheet_directory() . '/inc/frontend-performance.php';
+require_once get_stylesheet_directory() . '/inc/local-fonts.php';
 if ( is_admin() ) {
 	require_once get_stylesheet_directory() . '/inc/content-hub.php';
 }
